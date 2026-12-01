@@ -1,100 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796103523;
-	b=4XwBE2hXpkTjDUQzRnCzvQE4RePuYuQrvpEcCJ61j2jMOP9QIqhz3wwrsGF76LKjDyK1
-	 dau11u3w2hGYMR1NozDhfbgOzszt6evkXbO7ySEeOqSDOyFHHvteaKFdWGIwnLSlvjOIE
-	 AAv+YOVzKgetEvHpxtRz1IVXAPU0QiC44l9xceTPhobSEVCRuxUJ61EacrF1B8Tt/lE6H
-	 ojwKilbudpm0uLtp5Rl5e5iYFi3hNdtpxvwZz4T9TlYH1JqWcoUNb0EBitIkU7aLexw8e
-	 JJQQxFol7A26sCbHaVfOwfnpLFd6Qb/wB8xLl6EhPB7MMvspdOHRSuhEWzOrjUvHSuA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796103523;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.52
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796107408;
+	b=4CvB4oMADFovFSg/rLy8JIDYKEryWtGCoiAY1crDCVgBbovbSh83df+tyPq5iTVm+JBF
+	 0Sp43l45EG41npUOCjVCurSmkQo83/U0PI+xlyq75eTlbWIn+3iHYm0ZCP6LrGN/O5855
+	 ng4gMU6p17nhj0VqJc5/SEBNunddwNXtf0ZbPSgtFKzK7gUKsb4t5TG0lI4bcsU+lSAiu
+	 L6rSvg7HIkh8/U3Cr7iqrAuPQqqb1OlfB5AA4ur3s460IglUIuMYdbRY6x1utBSaXVCKr
+	 fjtSHCbK6kkiA2lvqUAGsMz4rpIyDD1wum9DXlOapr/AXcIfSMVGAmy12kRnGVMKO5Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796107408;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=PJnXiSISmrnXnnwVhguZm3HDZ/gnSwQlfi1VXAVhrgs=;
-	b=ynztzOryKgklaOIwQELEFdB2ajIVHXsvRAks3Nqs15EGXlUBwvwyrT1VnkrEuaP1HC/G
-	 F5v9G4dyFOVKdczPQXsih4MZSefTDKYULlg2Hsvmf08XVk1kADr1FRXNTOll7bG4ixl0N
-	 w8jsTrAjGiYjrU2SsbEyKBbSGBksOGM5QNxBYIeCbnlw97Crri6daTfI9qBFCK6oYP39R
-	 Q1kirm/l1EaFypZMaukC42Sv4WQvccs27aklOPp8sFNsaB5/MZnmle0k1feaWu4JWwUqi
-	 HDu/X0Kzbe4YgP0LC1eeir8qNJ2Vd2ILKOiCgjt/cIVL7oHH7mHndc/mdKStZF++sAw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=Qa0LYa4FLTwwxCyxETgN7vq3i07mu5npdXAqOD8OsmA=;
+	b=ESELDRafJIPq7xWtauCfIF8t6lYRONRLeOfw2RL9zN+4Bu3DGU8KXi3oUvFJiYGZqlbu
+	 NAu0Z7NxvSD5t6vkqu6qZw7bgnvqTCCgkpaLMme56CvaTMP//9NF6bHvPQ7XlT4yIvEb0
+	 QRuWfQNpHMwGSMGLWuzpMbkc3xKmStHCLwjM9BuupC1+dMXJ0crIyjnhoWExPh1+bWpWl
+	 xGSa+YAHcpDT/uC1BE1TvU63npo7cx+IW4FJQXXkOchoWybTaPu03mBIOs1RFlOYw5D86
+	 Z+gJ1K35EdFevvZCmBqbNPAYHGXpEPopffjeQ7w4kQXF4x0GJg9iqzVxZ4GAipFoj8w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wzKHKAkZ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.46
-Received: from mail-lf1-f46.google.com (mail-lf1-f46.google.com [209.85.167.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="vuyjS/Si";
+	arc=none smtp.remote-ip=209.85.216.52
+Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6449C606A327
-	for <sophgo@lists.linux.dev>; Tue,  1 Dec 2026 05:38:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6449C606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6006606A31A
+	for <sophgo@lists.linux.dev>; Tue,  1 Dec 2026 06:43:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6006606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wzKHKAkZ
-Received: by mail-lf1-f46.google.com with SMTP id 2adb3069b0e04-5c0f0e04628so971841e87.1
-        for <sophgo@lists.linux.dev>; Mon, 30 Nov 2026 21:38:43 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796103521; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Cm7thVcNgrf4TMB/ZlwmcrWyoWvDMbw/Uh2Kavdr3thyPtK6kxHEikQNoK+xdLSNN2
-         lpQq/vMv7hQ+ChM5m8LCVr5ShcDiONV3zFzn7FhAbKs4EZtCkO2I5tsSa9aIs+VIWid0
-         xA9eN4ul+UDE9gKoMANjGL18LkoSV5V2bvECUoArroAdGrVff02O3dAyuMEBBdEmO8eM
-         hOFKxLYCg89D+Kez360Uf03coTfqHO1ordF/LXCGDMF0HGuTjyXagoRHPv/jSTgYKGAM
-         p9600ecHeax8FZ00X92LXqstrDJg93HDN+s2GX7xQeRdPkWH+e4w56uqJ+h3DYNvFORY
-         LiYw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=PJnXiSISmrnXnnwVhguZm3HDZ/gnSwQlfi1VXAVhrgs=;
-        fh=KjiXo28JxfKl4fEXDtsuAPfDLYLLak7atbOAp5UCIM8=;
-        b=MIRQHjxkHmSFqPO+sfAlfXfnMY3V16RVMCk012wjnTnhFs2Q/yjqtOsUY6k2pAFXgp
-         +nJvuOen+FXWbWnd1OkDJsDrOzkMk7GmN1l8IK3PtFXNrufYg9rs8+t40NcI4m59Sq8j
-         tZF9mv1PUSQ+le8txtpguCzsOP3779qT0hGpzl232i5UEVcEzILRf1p963FwKw6aVklO
-         BOkMRi+MjvHpaYdf36wqyvQN0KHJs2NdJ+nkGYSBLrYkhvr1Q+6kZr8DAb6NxqXaStRD
-         5+LkOXhfDZrgiUWkVyZH/Rzilsa1yktd9upZzglMpv+OKAvL1zFSmS0GEOHLbWy+AtTN
-         /2Bw==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vuyjS/Si
+Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3b520f1604fso2152460a91.2
+        for <sophgo@lists.linux.dev>; Mon, 30 Nov 2026 22:43:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796103521; x=1796708321; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=PJnXiSISmrnXnnwVhguZm3HDZ/gnSwQlfi1VXAVhrgs=;
-        b=wzKHKAkZWS4m2L1+cQEk/SBTzOV2Rn4lb0FjQMPanDZGHKAFrEHRIfQbBc/ZcY4Qs0
-         dn6T6V0UPKFRpWQh4IUdmj25f8CqZOnczombnQfllSHJryvJC0zfzRyNCD+wRHCo7Tm1
-         K2ZIDhv1PuuJ+a6Dnz1KH/bMGKoyU9bOKDKIhfcehPGJB6UlpNna//RUKbemwzSNIv86
-         ZMyLcqwpDNXfI/W/NwOcTcr6pUVj1g/5Y08wHgJnsfj/96k/5DGI+vg64dAysJrlD2Hd
-         QPrPQauwewCKpds9vfNjW3i0FtviFM77QWrMlgVEClevpHamF+MJZKThTTj/l6oCHggr
-         HHxw==
+        d=gmail.com; s=20260707; t=1796107407; x=1796712207; darn=lists.linux.dev;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Qa0LYa4FLTwwxCyxETgN7vq3i07mu5npdXAqOD8OsmA=;
+        b=vuyjS/SitZyDHeiZk0rTc3T2tFl2ebbrL7nsI4g+OWMZPVwYuoM6oXQOAowe9/Yw0M
+         N3U/sN1KMRMoZfxAeC1WjF0ZSJhY98bRIGD+vlYCDf4A/QZBCVs5J9aXbf0b6JJRWnd8
+         0QOy1LF9lhZGoNAO7vYl66/z0bfvjdrPKM5Tib7GqfHkMzeCOu8RhOELpXbJlkBW6kby
+         2LgzLC/IEdPzicqPxLs29lbdtGhbmgzabe5bJ9s+X9Eq8G0/g0uVnKZcxyJq47lqJqOc
+         6+wbUoBHlsDG3zNVonsS8vrHjDupN+HVHw2WYtCstWC/sVPsV7/7FvpgfMf/NxX9ubK7
+         Vlzg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796103521; x=1796708321;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=PJnXiSISmrnXnnwVhguZm3HDZ/gnSwQlfi1VXAVhrgs=;
-        b=PyYD/DVYqzRyAyH5Cx5hyTnM/lAUwZIQt+xWsf9wpsuSDnYWeTg6TMrl/rHFhvmqDF
-         beV8dpBKwDhRXZZzixOH3V3FsV/Yiwe2WjC/DmF743DVCJ4pFRgqmRW096e4ZBjRoQVs
-         QhxPFCPHyIEsNOtW7YBL1rQBLNmSxPi1bkReZwFbSuqzTJ7mRPDRkKX36b7HuUPUXVMc
-         UD4S7EMsLNSoUic/bVsVQoc3gsPn/aVOckErFWlBO3tb7tVc9XW7ZSc5o/X6NUrGV8Jv
-         NnbhcvfmVxtdEQ1cPSzd39Xo7it5+dBL5pgMIvq4NOCIpW8UWn53sllXfLnMv/gm6651
-         aqPg==
-X-Forwarded-Encrypted: i=1; AL+hErH6anLCPPHav6g6SZsQguvCKcB6ELQ3gATfFdoiLeH62K5HgtbcG+1dFqvU/b1Rc7U5CRFSwfs=@lists.linux.dev
-X-Gm-Message-State: APuU4Z/AqPAlZ6rMG7u6TKS9dekADmHcCp1P35pL2Ru0YODrE1hw0GVa
-	mwf3mgGWyUBQYHFUM0/Iu2KYqAak7ZxpEaID8evICN7aCQCYMRviy43v/bU18yfJ7jT+PjoaCeT
-	PzfF4NqwHqwKJ3vx9QAyZLmgDLyYUfOA=
-X-Gm-Gg: AZFdTZepHXmn0HO/9mbPUS7yjLAnsjWf/KNKmaFcDv1RZVeZd7aXlCz/v0cnH8FFb7a
-	8mEO5CJcLkG9MiOT1jLiQ8XNPAJfyDC8ru3AkiTv2a+lwCOqj6yT/UTDd+dwh0ZYqDpkqJc4Xo2
-	he4wMTJvKl6EiqScMnCpwy7R/F6QqXtKDJm0F/6veSPc409JUIpaZUEV0xw8eUJyfDej3MrnElg
-	xqK3N8uO1Dz+wA4SiiEtr4BmiqF/kmWV3MVK/5dwJ4u/wRhrT9HcjoOaafa5z7I7n4LoT6s+LaT
-	0JMDoIC+BoEwzo1ladhi1dJQ8sS2iE++scK+qTBz6b8szhRWiYpnzw1tu7DeGS3Hh5gfGp8eZme
-	KWMwJzlgu1f2bYQVZ1ctI2MiAsedsk2HHSP5NZv1W2Wni8yxT6+7B36NwLJ8UKgDefErM2sNS0Q
-	H60jy1cSy0V8Is+JqkktJRusmAyGrtiDNMvKFdHf62
-X-Received: by 2002:a05:6512:31d5:b0:5bf:f87e:3d25 with SMTP id
- 2adb3069b0e04-5c1bc6b22b3mr13109791e87.2.1796103521322; Mon, 30 Nov 2026
- 21:38:41 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796107407; x=1796712207;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=Qa0LYa4FLTwwxCyxETgN7vq3i07mu5npdXAqOD8OsmA=;
+        b=tSWgZpHA14tgNqNpxwJFhvmwcWHRWZFy7Jrc4yeI2P0k7ppYh1607CLy8b1W5V3T9A
+         NU0jS6V+QVrs0MfQOaX8u1HaqvSsH/7AR7bY65SXdFPcc+mmp5PQvgo0qBoFLs3/P9Lb
+         QHX5SysgEW8gGflf5Cso4JJzqzgnVj/rLl7OkW4yr1ED6V5mYjHbmIuJCarFoOwidzNz
+         5Fnf2I5ZrMJ9xQ28MobM2GWCtHmGnu8U7cNMUBaLDs3vgL5r5tn4xCxWqcMIfWhFG3Li
+         iOVO8mnyzxYco6FE/v+/5j9cls4ZCIcGozZL9g054P4/h4OPUQsGrHI7OeiKZwC8uL1R
+         GI+w==
+X-Forwarded-Encrypted: i=1; AL+hErGndwm1rMBWo8XkLCyVbHEfiVv2mqtu+E/5RsUDnWtpJz8h3fH2KRe1PARgvPxnDsY6X225I1c=@lists.linux.dev
+X-Gm-Message-State: APuU4Z+MDD/FZg9Fk0io55ygpKfhYVeO7+SJlV0NIJmAekL2frt7FICV
+	IWX8DHi82DQi/NOU8brvRMYxA2gGx+GYwiWo0B1BU4WQERYREfIXY266
+X-Gm-Gg: AZFdTZcO9lunHmnHQzbioDuPIAGtEm/kcAFJfaRb8Nf5o158GE+n9IIPrIm11dp644L
+	e2pe11CeHnSdLSjSRyDYYEcD+SLtBFQs713d6jUrd0LdItElxoguJyHRGDJpQKNL4hwPGuSYpxT
+	L8YWljz2nkk/+IYvSKccMmuO2xjEjkM8dDgR5Gs7IWiKB2zIbtWQVT9vZbVg0SKhCBY5FoKmo52
+	y460V/v/2YSrcGrTG9ZxOKZ2SfjfKpuPYJdMV+HjK9CuvjfaEP9p4FqK6W65msUn+d537HTPJH2
+	+GRsZ3Bd8DW1sUtC9MWZOYFXRZx3PLaVa3KR/sdIaIN56cuoEpTAZS4yg9rPAdLN5epzi43Z+MH
+	IQDHST0h4v1kreWUORxyjQqYO/6vQfsirKo6SytpE1jImo40qOAjsGN8WY/qauyKy+GmmBYAfCj
+	pxJtZ4x1322rxU9RwD20EfzH91bkrMGZ57Po8Q5sV0DzeubFKzIzjoSG9nmRShiw2BtX+2kSKQd
+	h5Xugiiqvo10I42CdQSO7r4wQCs3FRWQUIvriBVhAOefHoJGM8VHITiSQtGLPg5Vt4Pp59qnTnG
+	f+AyguPBMKfnQVx7srgAR+qP7g==
+X-Received: by 2002:a17:90b:2651:b0:3b5:5c8a:985e with SMTP id 98e67ed59e1d1-3b55c8aa5f7mr6815990a91.63.1796107407283;
+        Mon, 30 Nov 2026 22:43:27 -0800 (PST)
+Received: from localhost ([2001:19f0:8000:4ce8:5400:7ff:fe0e:e6b2])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b41aab4729sm55808728a91.0.2026.11.30.22.43.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 22:43:27 -0800 (PST)
+Date: Tue, 1 Dec 2026 14:43:12 +0800
+From: Inochi Amaoto <inochiama@gmail.com>
+To: =?utf-8?B?6JGJ5a645L2R?= <chenyou910331@gmail.com>, 
+	hminas@synopsys.com, gregkh@linuxfoundation.org
+Cc: inochiama@gmail.com, linux-usb@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, sophgo@lists.linux.dev
+Subject: Re: [PATCH] usb: dwc2: Skip HCD PHY setup when a role switch is used
+Message-ID: <aw5r2RUIMrAfGTo9@inochi.infowork>
+References: <20261130144132.619573-1-chenyou910331@gmail.com>
+ <CAKspUhKS8=PAEsDjjWeH9eyZ4vD1KYyS6vP_m6NpKTULtZfsRA@mail.gmail.com>
 X-Mailing-List: sophgo@lists.linux.dev
 List-Id: <sophgo.lists.linux.dev>
 List-Post: <mailto:sophgo@lists.linux.dev>
@@ -104,43 +99,42 @@ List-Unsubscribe: <mailto:sophgo+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sophgo+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261130144132.619573-1-chenyou910331@gmail.com>
-In-Reply-To: <20261130144132.619573-1-chenyou910331@gmail.com>
-From: =?UTF-8?B?6JGJ5a645L2R?= <chenyou910331@gmail.com>
-Date: Tue, 1 Dec 2026 13:38:29 +0800
-X-Gm-Features: Aa3M54pC9KtWLDm1EDbtRSHU0cKZNRoZiqoAtOgiT4OHgBML3CxB_jNkuYee1c4
-Message-ID: <CAKspUhKS8=PAEsDjjWeH9eyZ4vD1KYyS6vP_m6NpKTULtZfsRA@mail.gmail.com>
-Subject: Re: [PATCH] usb: dwc2: Skip HCD PHY setup when a role switch is used
-To: hminas@synopsys.com, gregkh@linuxfoundation.org
-Cc: inochiama@gmail.com, linux-usb@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, sophgo@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAKspUhKS8=PAEsDjjWeH9eyZ4vD1KYyS6vP_m6NpKTULtZfsRA@mail.gmail.com>
 
-On Mon, Nov 30, 2026 at 02:59:03PM +0000, sashiko-bot@kernel.org wrote:
-> - [High] usb: dwc2: missing Signed-off-by trailer in commit message
->   above tearline
+On Tue, Dec 01, 2026 at 01:38:29PM +0800, 葉宸佑 wrote:
+> On Mon, Nov 30, 2026 at 02:59:03PM +0000, sashiko-bot@kernel.org wrote:
+> > - [High] usb: dwc2: missing Signed-off-by trailer in commit message
+> >   above tearline
+> 
+> Right. I wrote the notes for Inochi into the commit message itself, so
+> my Signed-off-by ended up below the "---" line and is dropped by git am.
+> I will fix this in v2.
+> 
+> > - [High] usb: dwc2: skipping HCD PHY setup in dwc2_hcd_init() without
+> >   DRD phy_set_mode()
+> 
+> This patch depends on Inochi's series [1]. Its patch 2/4 makes
+> dwc2_drd_init() and dwc2_drd_role_sw_set() call phy_set_mode().
+> Without that series, skipping the HCD PHY setup leaves the PHY mode
+> unset, so this patch must not be applied on its own. I only mentioned
+> the dependency below the "---" line. In v2, I will state it in the
+> commit message itself.
+> 
+> Greg, please do not apply this version.
+> 
+> Inochi, would you like to carry this patch in v2 of your series? That
+> would keep the dependency in one place. Otherwise, I will send v2 of
+> this patch on top of your v2 once it is out.
+> 
+> [1] https://lore.kernel.org/all/20261110070627.217946-1-inochiama@gmail.com/
 
-Right. I wrote the notes for Inochi into the commit message itself, so
-my Signed-off-by ended up below the "---" line and is dropped by git am.
-I will fix this in v2.
-
-> - [High] usb: dwc2: skipping HCD PHY setup in dwc2_hcd_init() without
->   DRD phy_set_mode()
-
-This patch depends on Inochi's series [1]. Its patch 2/4 makes
-dwc2_drd_init() and dwc2_drd_role_sw_set() call phy_set_mode().
-Without that series, skipping the HCD PHY setup leaves the PHY mode
-unset, so this patch must not be applied on its own. I only mentioned
-the dependency below the "---" line. In v2, I will state it in the
-commit message itself.
-
-Greg, please do not apply this version.
-
-Inochi, would you like to carry this patch in v2 of your series? That
-would keep the dependency in one place. Otherwise, I will send v2 of
-this patch on top of your v2 once it is out.
-
-[1] https://lore.kernel.org/all/20261110070627.217946-1-inochiama@gmail.com/
+Please treat it as a separated fix. This is a dangerous thing that
+I have dropped in my patch. This semantic change needs some check
+from DWC2 expert. As you know, the DWC3 has similar change, but it
+is not merged.
 
 Regards,
-Chen-Yu
+Inochi
