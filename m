@@ -1,85 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.45
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796240009;
-	b=i6n2xhF/0LnNEnYKlVU/pZYp9PMmX3guRPpTWrgvCXJH7a6TrkUS4LuJ4eQ8C5k4kc6K
-	 P3CLdqrTAbozPHnsg5ld1LWpZFzcOmXIRUuRZAysXFBijnFyLQBRYzshGuHu/B6G/IJSj
-	 U58Vj+jEZlcZJMBq3MUTAFiVD2juE7Bsah5tgMXWsj8Nlp4EiUQLQ7+VAXnSxrWhvYQmS
-	 M826FYiWlvuzvu0Ivbq2/zwrKiysFVZ6UFd8YPYKJwFF3A6eDaDpMzthRnmVQPU8ez5Ip
-	 y9Kou4zxxVrMOnu2kBv5LUkncuotsrVjuJM/jJUsZbKPI7CywXlxpFsfYNBbKGMjKjQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796240009;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
-	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=1c17NNB9an2nqqe/XZhcM9yTjxjh2SwV5bjNwxST7Yk=;
-	b=vXlxyCN6dUYgkaikjQiuefzlPSFCYWRiIDNnHco37iifLU9/5yajn9RsakCdrLTCnp//
-	 RTPEms2wVKODbNycNh61aEnNSR5cYpXwSt8d/Sprin6Az9MWxXmG/BqfXut22Szj+cXAw
-	 HDiBcTryCR1BEtXlKONfQa8kRXsvtFUIHWW8/HI/+R8KURyT8MkpThy2Vw0+cejhXD8e5
-	 jZ21/s143CalKBioJ2XHKNljSjOAI0sraABFQYfyltB+PToocZpiaOG040L6rOek1O/cR
-	 /9fhofZgTXw32pjl0B3uLNynzEU2l2eHhhDhJKOCuc5q/m8adro+z5quJKzwC4J0afA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=jO7T4S4Z;
-	arc=none smtp.remote-ip=209.85.208.45
-Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com [209.85.208.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.15
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796292157;
+	b=u6GwJXsJEl0gKW1Mg8RKNXCOTpe89PyCz5BcW2mbrhjlWAyoGyf7FJfLlU70P6qszRYX
+	 rCer67exOSYthGo7OPg/5YekXoW1maifgjNIqfZSAR9YK1VsoIw8eabdRR6BKDtbUteSb
+	 4zmlARwCYDRbgcUADwbQGXtAHrCzR33V72T//rRuxZ9P/KRjbxH77DT09CyEQWlmP3ri6
+	 0SCg+05lK9+1VVsfylldqFRVvPcHIBY7WaHUPTMZaf1D7C+SwjA0WScCc6Nxcgsz5V6bN
+	 x5lQGEpgPhu/rvolTI4fagIFugdKHR4RJLu3CClzHHr6/VvXF/pKhMYtkZxwtjveIjw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796292157;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version:X-ZohoMailClient;
+	bh=cSCOzc86aA6CBFpz9VpK4V/CwlW6OZJ6bxZnlVDPThQ=;
+	b=XUibuRfXl5rQ09Xi6z9xYBLlMF47KMOvEve7Vn/jwu1jmlp44SwjSONAOw97WWJX0ZdR
+	 Dy+qinUuDxIeYzaddlOvkINQ3hbKOEIrJ7IoKKsfHVR7rSCg9f2j8UH36Uh/Sb+0TB/xV
+	 DMntWIjrUToygUCrd3qqR8Mk3e1rdPHjqNpX6Jn4N7fiAluZcjln19ffaPb1zpfrAN4dG
+	 6qL7ifjnREwZSjPb6rkodigkGmBPwBGfxkADb7fYn88mqFb1pVwW6LEPY9XbMMCTtOcsK
+	 4LIBEfJP9h6YcpRd9HuYCw4ytrC1AUM0SnOVjZbIll3VNw7aqUawLoGHm9z/bjshG+w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=icenowy.me;
+	spf=pass smtp.mailfrom=icenowy.me;
+	dkim=pass header.d=icenowy.me header.i=@icenowy.me header.a=rsa-sha256 header.s=zmail2 header.b=Cpp3Z+dp;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.15
+Received: from sender6-op-o15.zoho.com (sender6-op-o15.zoho.com [165.173.180.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1E43606A32D
-	for <sophgo@lists.linux.dev>; Wed,  2 Dec 2026 19:33:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1E43606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03B27606A32C
+	for <sophgo@lists.linux.dev>; Thu,  3 Dec 2026 10:02:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03B27606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=icenowy.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icenowy.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=jO7T4S4Z
-Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6b894d9a075so14944312a12.2
-        for <sophgo@lists.linux.dev>; Wed, 02 Dec 2026 11:33:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796240007; x=1796844807; darn=lists.linux.dev;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=1c17NNB9an2nqqe/XZhcM9yTjxjh2SwV5bjNwxST7Yk=;
-        b=jO7T4S4ZxOkYGcQT4qeUJqJLkWuG3k4yMt8jX9rHR7GIhQ/AXTue40e1UtsqP155vH
-         g1A6nZMXNM0tj470Qnvn0gmrWnO5PrWYFyLgOOye8F2jF5cSJLimH8nA3OjfW/WeMG26
-         Q2PMy1IuMQfUch8jXRZLRzISa7D1lLz691eczrslm0gKasavQYwB4tZ9Al1zGmq32bUk
-         9fJ3mc5wQCH/4s5m3icsmeH1Rid1toY14eehyz7/Z2+ZEBo7g1LhtL6fphbqI1y2U1aO
-         tQkoDPpYdrWFfPmQ4thp+Zz9v/Kk1c6MdvOln03JaBA14HeVjA5+lRNfvLOGkS3ejQWk
-         erow==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796240007; x=1796844807;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1c17NNB9an2nqqe/XZhcM9yTjxjh2SwV5bjNwxST7Yk=;
-        b=ObyVgKTRztRnb99sH9nW5s2r0IvSgqDHBT8GauUc/3WWRxx2MQiT1ISU4GoTpat7f2
-         +feU2bi5zJjx9SB4y6fHXqgt7+wMCcQ6PsflelHQo4kWnHpUs/W7Vux4JqSqkqKE/1b1
-         RyGPgeFKbZK7uk7wIljrTaSbkpMpi8kulSUDYubiQx1DXlu1kQVWpG3IBphZVuqcn9SI
-         GqIe/TPoEORBcmqjeNcQciTUID62j4gatWZWR6bFl/L3StX0aa8h3n+4GDDSVuJ8UI52
-         lu9zsUwJSOkl3fnbj3/e/14lq8TDZM61i51FF7FBxDR/wmm6q68QzrBCweRcZ/O/c3Tr
-         o9KA==
-X-Forwarded-Encrypted: i=1; AL+hErHpBbRZz9vHEZG7KXYeY9fbmqQuwwqPiHHvKYU0E2gkPErksXpVlf6Yl4H/qNGvvH7FyGS/uuw=@lists.linux.dev
-X-Gm-Message-State: APuU4Z8FuIz9HSg+Zi9m2deXCS5DA0xMpOLivGg83d7lQad0+WUF5n9h
-	olW0zjRxoxCFFs6wWR2P9hvbhBV6D3eBdMJKVxd3v472iAMoFzmvY2NM0K6x0TUUcgQ=
-X-Gm-Gg: AZFdTZf3xjqPF6bMDkbe8mNKNqw6oynzC18o2Cq7fsMbfWkz1jHWADrOmNQ23nZvH+L
-	bpWTnzYUirk9Vz2oUXTX8Hc738SR4JRotH/Ojl7S+xg4KHRAkkksypxadpdP0ozTaQY/uMEf8R/
-	XbGPpYDHVsevON4s3Aa2CSnSJmmRC55Tu7SEmIbi/YXPulo3yw8UmNVTj2O1PLEuzXY2VtR8XhL
-	oE09lElGUqcJUPN1eJBdSZoFbq94a28kIH+YYrBAT6IKas3mR8SaUo1F+NO9cgk7Qmj5y7mVcQq
-	xYDveFrkLD3jyyLiCg11jW4cHCfZnfb9RqxX+atSs0TWAHwY+UIXGn+4oGNmiWI+97MaDNjtL1k
-	OVpQ2gT8IUYKdpetZD8HQY9mrPgKTbWhR5EPWzA1aemcQCCFvC/a3C5kOwVOgckpM+Ll0IgS0al
-	T1CpMnh26hI5u8QnCQKBGK7XCDWe7KWMhFXQst32jIe3zP4GJwsjkxlq1oAwE+dYd5ea4ABlaqc
-	Gm0haCcvDNLFKIx4HpuEN7oyZyEEd7FyV1BxMsAFs9I5B+axkfYYyLi3pWOgSOvHnRm1839MYfY
-	PpHpA0DZp3oryZ4b7haPWmLeTsAPVYKtBuqB+jZwCSALmgey
-X-Received: by 2002:aa7:db4d:0:b0:6b9:2910:423a with SMTP id 4fb4d7f45d1cf-6ba37c7bbfcmr22321851a12.2.1796240007240;
-        Wed, 02 Dec 2026 11:33:27 -0800 (PST)
-Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6ba370faeeasm17322258a12.22.2026.12.02.11.33.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 11:33:26 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=icenowy.me header.i=@icenowy.me header.a=rsa-sha256 header.s=zmail2 header.b=Cpp3Z+dp
+ARC-Seal: i=1; a=rsa-sha256; t=1796292146; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=k1evK2SyoFoCFrW+q2OoRnh4uocBTXcXivmBqPih2UnDYKaQu5M4aGPv6eX7dOg/bzPYLq24bGlUA9lei9LuYod4G7udIJlO9GPkdDZcRqWHOhi+fw0PvcKlHMXfUmUiTz27O1nHk3EYB5a2pKhooOA/vgXmeWknxuYaXC2e87k=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796292146; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=cSCOzc86aA6CBFpz9VpK4V/CwlW6OZJ6bxZnlVDPThQ=; 
+	b=K/m4RxI8K4WDfUKhdpi6Sc1RRw5uRQIhUDlIE1Zm1jWdThwPXpZbStTHcZz2FHWgvxVO8QRYy6joHUJyEKEQ8WDO20QIO7pI8X4916UtJOedguVNvpJUK1Jm8l4tcwcSWXqM9uewqe4UTLaf9RfaL66HR0Cktur3mp/r5ei9pYk=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=icenowy.me;
+	spf=pass  smtp.mailfrom=uwu@icenowy.me;
+	dmarc=pass header.from=<uwu@icenowy.me>
+DKIM-Signature: a=rsa-sha256; b=Cpp3Z+dpjYUYFceiyaTCJ4JG7LZhx0b3KmNJj8/JZfWvfow50200II5uXZ2Bh/H0pu6lUzXEqiauYHY3Z2xitShQDHRM8NV2EJpW5eHwy9UW98fU5kDQ6emZ0JEmPArnC/T/iWwajDTeCHv1yIEQ09Q00+Gv22xjP6rl8Zb9NEZx1U5CUauxuH5tc/8LnlwdqpXPaGY6BqgnjFICAW08S3rxv4YIiVr8lbj79i0LrfGmAKprdxDThyxcxXyt9J2dLan9E184ckCb7y2GpOklOuV+7IZjbDN8CskQXL1arXA0LeFltS/6+LydJXS/HMPfviIkZ0GOCeJYoPMXb46sFA==; c=relaxed/relaxed; s=zmail2; d=icenowy.me; v=1; bh=cSCOzc86aA6CBFpz9VpK4V/CwlW6OZJ6bxZnlVDPThQ=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796292143490401.7239404485641;
+	Thu, 3 Dec 2026 02:02:23 -0800 (PST)
+Message-ID: <d44440f519b68e9c9b4cb7c90eb7884fb9cd60fd.camel@icenowy.me>
+Subject: Re: [PATCH v2 0/2] clk: sophgo: sg2042: Keep gates used by firmware
+ enabled
+From: Icenowy Zheng <uwu@icenowy.me>
+To: Jerome Brunet <jbrunet@baylibre.com>
+Cc: Rob Herring <robh@kernel.org>, Han Gao <gaohan@iscas.ac.cn>, Stephen
+ Boyd	 <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, Jerome
+ Brunet	 <jbrunet+clk@baylibre.com>, Krzysztof Kozlowski
+ <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Chen Wang
+ <chen.wang@linux.dev>, Inochi Amaoto <inochiama@gmail.com>,  Yao Zi
+ <me@ziyao.cc>, Chen Wang <unicorn_wang@outlook.com>, Han Gao
+ <rabenda.cn@gmail.com>, 	linux-clk@vger.kernel.org,
+ devicetree@vger.kernel.org, sophgo@lists.linux.dev, 
+	linux-kernel@vger.kernel.org
+Date: Thu, 03 Dec 2026 18:02:14 +0800
+In-Reply-To: <179624000421.3767986.8173736547788472972.b4-reply@b4>
+References: <20261122-b4-sg2042-efi-rtc-v2-0-6d087e03e4e8@iscas.ac.cn>
+	 <179579169278.2788166.8963233310700352675.b4-review@b4>
+	 <20261202145034.GA768275-robh@kernel.org>
+	 <f295a9bf9e7d2a10e439c992053ea90ba1026f45.camel@icenowy.me>
+	 <179624000421.3767986.8173736547788472972.b4-reply@b4>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.58.3 
 X-Mailing-List: sophgo@lists.linux.dev
 List-Id: <sophgo.lists.linux.dev>
 List-Post: <mailto:sophgo@lists.linux.dev>
@@ -89,109 +80,118 @@ List-Unsubscribe: <mailto:sophgo+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sophgo+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH v2 0/2] clk: sophgo: sg2042: Keep gates used by
- firmware enabled
-From: Jerome Brunet <jbrunet@baylibre.com>
-To: Icenowy Zheng <uwu@icenowy.me>
-Cc: Rob Herring <robh@kernel.org>, Jerome Brunet <jbrunet@baylibre.com>, 
- Han Gao <gaohan@iscas.ac.cn>, Stephen Boyd <sboyd@kernel.org>, 
- Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Chen Wang <chen.wang@linux.dev>, 
- Inochi Amaoto <inochiama@gmail.com>, Yao Zi <me@ziyao.cc>, 
- Chen Wang <unicorn_wang@outlook.com>, Han Gao <rabenda.cn@gmail.com>, 
- linux-clk@vger.kernel.org, devicetree@vger.kernel.org, 
- sophgo@lists.linux.dev, linux-kernel@vger.kernel.org
-In-Reply-To: <f295a9bf9e7d2a10e439c992053ea90ba1026f45.camel@icenowy.me>
-References: <20261122-b4-sg2042-efi-rtc-v2-0-6d087e03e4e8@iscas.ac.cn>
- <179579169278.2788166.8963233310700352675.b4-review@b4>
- <20261202145034.GA768275-robh@kernel.org>
- <f295a9bf9e7d2a10e439c992053ea90ba1026f45.camel@icenowy.me>
-Date: Wed, 02 Dec 2026 20:33:24 +0100
-Message-Id: <179624000421.3767986.8173736547788472972.b4-reply@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3592; i=jbrunet@baylibre.com;
- h=from:subject:message-id; bh=CJzoZicZTSaWgD0YhUFtPGelbl9CVtU8IbuYqn/rEBs=;
- b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNkCRS2hrzYd3Sn19vAib/H8jGVSATe3PPn27KlQ8KFnO
- SblGS0tHaUsDGJcDLJiiiw13NXi7yS1vsyarnMbZg4rE8gQBi5OAZjIikKG/8EyzQkW/YtOZPiv
- VLp52jWq9qU0Z6n2Vq4VRTYunP94fjP8Zp9hYxTQLpmc+DwzxCxdv+K0eidvx5djRQxWTe3HnyS
- yAwA=
-X-Developer-Key: i=jbrunet@baylibre.com; a=openpgp;
- fpr=F29F26CF27BAE1A9719AE6BDC3C92AAF3E60AED9
+X-ZohoMailClient: External
 
-On 2026-12-03 00:29 +0800, Icenowy Zheng wrote:
-> 在 2026-12-02三的 08:50 -0600，Rob Herring写道：
-> > On Fri, Nov 27, 2026 at 04:01:32PM +0100, Jerome Brunet wrote:
-> > > > On Milk-V Pioneer, firmware uses I2C0 for the EFI RTC and the serial
-> > > > flash for its own image and EFI variables. Both sit behind clock gates
-> > > > shared with devices Linux drives, so runtime PM on the Linux side can
-> > > > turn them off under the firmware, and GetTime() returns EFI_NOT_READY.
-> > > > 
-> > > > Let firmware list such gates in protected-clocks on the clkgen node,
-> > > > and keep them enabled.
-> > > > 
-> > > > qcom, the only current user of protected-clocks, does not register such
-> > > > clocks at all. That would break the I2C controllers Linux uses, as the
-> > > > DesignWare driver needs the clock rate, so here they stay registered and
-> > > > are only kept on. I'm not sure this fits the intended use; suggestions
-> > > > welcome.
-> > > > 
-> > > > Tested on Milk-V Pioneer.
-> > > > 
-> > > > Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
-> > > > ---
-> > > > Changes in v2:
-> > > > - Drop the EFI MMIO patch, Ard is taking it through the EFI tree
-> > > > - Use protected-clocks instead of scanning reserved nodes under /soc
-> > > >   (Krzysztof)
-> > > 
-> > > Hey Krzysztof,
-> > > 
-> > > Using protected-clocks in the way proposed in this series would give it a different
-> > > behavior/meaning compared to what introduced it in Qcom:
-> > > 
-> > > - Qualcomm skips registering listed clocks. A consumer requesting a listed ID gets NULL.
-> > > - SG2042 still registers listed gates and marks them CLK_IS_CRITICAL.
-> > >   A consumer gets a valid clock handle, can read its rate, but releasing its enable
-> > >   reference won’t turn off the hardware gate.
-> > > 
-> > > Having different meaning for the same property is not ideal, is it ?
-> > > Eventually that might be something we could fold into the framework, but that can only
-> > > happen if the meaning is consistent.
-> 
-> Well in fact the purpose isn't the same on QCOM and SG2042 here:
-> 
-> - On Qualcomm platforms, all resources specified as "protected" in DT is
-> really protected by the TEE. If Linux even dare to touch these resources,
-> the TEE will consider this as tamper of TEE security and hang the system,
-> so these resources should never be touched by Linux.
-> - On SG2042, there's no security enforcement on these resources, and Linux
-> has the permission to access them. However this will render some part of
-> the EFI runtime service unavailable, so for the sake of EFI runtime service
-> availability these resources need to be kept on by Linux.
-> 
-> These two behaviors are not possible to be unified, although the latter
-> isn't restricted to SG2042 and is common on EFI-booted embedded systems.
-> 
-> Maybe a new name (instead of protected-*) could be chosen for the latter
-> behavior. Considering it would behaves like the `assigned-clock*` family
-> when in the clock framework, maybe something like `assigned-clock-on = <0>
-> /* doing nothing */, <1> /* keep the corresponding assigned-clocks entry on
-> */;` ?
+=E5=9C=A8 2026-12-02=E4=B8=89=E7=9A=84 20:33 +0100=EF=BC=8CJerome Brunet=E5=
+=86=99=E9=81=93=EF=BC=9A
+> On 2026-12-03 00:29 +0800, Icenowy Zheng wrote:
+> > =E5=9C=A8 2026-12-02=E4=B8=89=E7=9A=84 08:50 -0600=EF=BC=8CRob Herring=
+=E5=86=99=E9=81=93=EF=BC=9A
+> > > On Fri, Nov 27, 2026 at 04:01:32PM +0100, Jerome Brunet wrote:
+> > > > > On Milk-V Pioneer, firmware uses I2C0 for the EFI RTC and the ser=
+ial
+> > > > > flash for its own image and EFI variables. Both sit behind clock =
+gates
+> > > > > shared with devices Linux drives, so runtime PM on the Linux side=
+ can
+> > > > > turn them off under the firmware, and GetTime() returns EFI_NOT_R=
+EADY.
+> > > > >=20
+> > > > > Let firmware list such gates in protected-clocks on the clkgen no=
+de,
+> > > > > and keep them enabled.
+> > > > >=20
+> > > > > qcom, the only current user of protected-clocks, does not registe=
+r such
+> > > > > clocks at all. That would break the I2C controllers Linux uses, a=
+s the
+> > > > > DesignWare driver needs the clock rate, so here they stay registe=
+red and
+> > > > > are only kept on. I'm not sure this fits the intended use; sugges=
+tions
+> > > > > welcome.
+> > > > >=20
+> > > > > Tested on Milk-V Pioneer.
+> > > > >=20
+> > > > > Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
+> > > > > ---
+> > > > > Changes in v2:
+> > > > > - Drop the EFI MMIO patch, Ard is taking it through the EFI tree
+> > > > > - Use protected-clocks instead of scanning reserved nodes under /=
+soc
+> > > > >   (Krzysztof)
+> > > >=20
+> > > > Hey Krzysztof,
+> > > >=20
+> > > > Using protected-clocks in the way proposed in this series would giv=
+e it a different
+> > > > behavior/meaning compared to what introduced it in Qcom:
+> > > >=20
+> > > > - Qualcomm skips registering listed clocks. A consumer requesting a=
+ listed ID gets NULL.
+> > > > - SG2042 still registers listed gates and marks them CLK_IS_CRITICA=
+L.
+> > > >   A consumer gets a valid clock handle, can read its rate, but rele=
+asing its enable
+> > > >   reference won=E2=80=99t turn off the hardware gate.
+> > > >=20
+> > > > Having different meaning for the same property is not ideal, is it =
+?
+> > > > Eventually that might be something we could fold into the framework=
+, but that can only
+> > > > happen if the meaning is consistent.
+> >=20
+> > Well in fact the purpose isn't the same on QCOM and SG2042 here:
+> >=20
+> > - On Qualcomm platforms, all resources specified as "protected" in DT i=
+s
+> > really protected by the TEE. If Linux even dare to touch these resource=
+s,
+> > the TEE will consider this as tamper of TEE security and hang the syste=
+m,
+> > so these resources should never be touched by Linux.
+> > - On SG2042, there's no security enforcement on these resources, and Li=
+nux
+> > has the permission to access them. However this will render some part o=
+f
+> > the EFI runtime service unavailable, so for the sake of EFI runtime ser=
+vice
+> > availability these resources need to be kept on by Linux.
+> >=20
+> > These two behaviors are not possible to be unified, although the latter
+> > isn't restricted to SG2042 and is common on EFI-booted embedded systems=
+.
+> >=20
+> > Maybe a new name (instead of protected-*) could be chosen for the latte=
+r
+> > behavior. Considering it would behaves like the `assigned-clock*` famil=
+y
+> > when in the clock framework, maybe something like `assigned-clock-on =
+=3D <0>
+> > /* doing nothing */, <1> /* keep the corresponding assigned-clocks entr=
+y on
+> > */;` ?
+>=20
+>=20
+> For sure, It'd prefer if a property had single meaning regardless of the =
+SoC so
+> not protected-clocks please.
+>=20
+> I thought this reminded me of something and we have been down that road b=
+efore:
+> https://git.kernel.org/pub/scm/linux/kernel/git/clk/linux.git/tree/driver=
+s/clk/clk.c?h=3Dclk-next#n5600
 
+Well I think the real deprecated thing here is one-clock-per-node bindings
+instead of specifying critical clocks in the DT.
 
-For sure, It'd prefer if a property had single meaning regardless of the SoC so
-not protected-clocks please.
+/me remembered the transition of sunxi clock drivers to sunxi-ng clock
+drivers.
 
-I thought this reminded me of something and we have been down that road before:
-https://git.kernel.org/pub/scm/linux/kernel/git/clk/linux.git/tree/drivers/clk/clk.c?h=clk-next#n5600
+Thanks,
+Icenowy
 
-So apparently there was good reason not to do this 10y ago but I don't have
-the history on it. I'll try to dig.
-
--- 
-Jerome
-
+>=20
+> So apparently there was good reason not to do this 10y ago but I don't ha=
+ve
+> the history on it. I'll try to dig.
