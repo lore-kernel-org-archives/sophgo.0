@@ -1,55 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796351192;
-	b=K75gj6Um0nC/yQHlU8Rabs4+0o0FNmWZh6wPLfv2dQFJPJpuG5yfygjHAmp4muZJh9tW
-	 98P1HWLUFAVaAHuoiackaU7yOm2KN0h1T0Ck4fYLfMbI2pt/5g6LkF0urpaMG1f9hkm/D
-	 SZtEBPasHM0K0dJ7EGLXNEjxdHA7YMmNseS2ieOwZ2D7UhABMyR2rJ5uFaUEd521CTGMe
-	 BsJ7ReRrpm1hmdEs4E+1RlGFdv9FHVq6aU8FS1e+PHGOmvIRDEqMCfca19eXcdxMHZenT
-	 9SytKKTYuQjgvH2xDZ09a5gAJtqc75V7/ESCbLL8drZMwrt2YVd29mex7OuRAoTHx/w==
+	t=1796415933;
+	b=ErLHTpXXf0sHs18UbeKPpXfsNc3BJgoJCGFlbVzF70q6LRToDYaNjIGTLJi4W+rp8ift
+	 rF1wlG+CCb6vSvZEYgwHTUCprsy93Jigv19NCcz9E4edQR9BjWdsIj+6r78L90LKwYrIX
+	 Qhu8n8JLxzetMgmVQP+AT9lRJgWgZO2OPMgYGeVjOGxklntB03NeJa9wCisi5gav4T3wt
+	 oivM6xeTPYsCNmle2tq0bQI4gFtl92iAyNMhU372VY9uJkgr0DWwv3/5/rWImcDnou+ZG
+	 +mXj6AcP4pImd1LUzHMQM/stZ8SOr8fArJ2CMGeT7f9usmjB1JysoXwqT4MDBBPk+ag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796351192;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=5fJvAP+cfBbSEO/t0oOf5NyOQ1lbNLWZ32jhwfDtzeU=;
-	b=hRiAWI3WjnTJ22wxmieFbhqbldLQAi1QkMhPqsmDZ/Fv1FvZwBg1Bjn+24sK6fszIduP
-	 T01rkzI0k20grju4IxFa/PC49sKSVUlJCxoN0AJxTkz967F3kXNEUGW3/F+BeeTqw0Xk1
-	 14IsddklMyl4Ng3zXIksHroy9KeQW5nCN9m1DqYmcLtqqm/IUXQ3mCAPPqz7D4U50tOn5
-	 aHwxCKj+Fa8Vb2mylXGI6GgDFbCkjRzpdNZ8OAGgQgNd3dMeahYFA8pn+gY8eYz556a3U
-	 sD5tN7M8/Ktqfk/BTHvV3zpssqbCsqrx8l7zzfi17sxRbAy0ZG23hasPFNfe2j+Exig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796415933;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=MqbzPq2ktdS2VPwiH+qdXvMYye7GZ9OkOjz/zeVg8ek=;
+	b=cjuMqn6IbsMXcR/98SwN75pkhHEeMPZjVMoSOHLqOyyDpWUWsQw3PW4HvaRWysV+d7w4
+	 AsEIWAhRstl3SOuO5oYuOI+zVMZCyWLky2R8sPWuE5HvIKrFX/z4eWJHoJPOmyt4SeBG2
+	 q30gOdHtOw+WpJ/pNIb5zJTRJZZx6x1sLbzobbal5pvcK1R08r2NqL/dPBdJtaZhOlVyu
+	 GDBKc4xntvFWDPwWT9xxjbNAUzbQkfx0zV0Qs9xIJyZgpb69Jt2EkTsILL7Gw+Jjyeioj
+	 xHaaTG2Byp/1DHgNhPDtwIgYjQfhEIzeQRZkrcVt6hvuVAti6N523AseZIpv0n2HWaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PKg+NreA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gg4Pr0ma;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 955AB606A322
-	for <sophgo@lists.linux.dev>; Fri,  4 Dec 2026 02:26:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB640606A32C;
+	Fri,  4 Dec 2026 20:25:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PKg+NreA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FC4F1F00935
-	for <sophgo@lists.linux.dev>; Fri,  4 Dec 2026 02:26:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gg4Pr0ma
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60CBE1F00A06;
+	Fri,  4 Dec 2026 20:25:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796351192;
-	bh=5fJvAP+cfBbSEO/t0oOf5NyOQ1lbNLWZ32jhwfDtzeU=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=PKg+NreAVQrHszU5rcXFYIPBZI3xLFv61MDL8LiBV1ivTD+TN74ZJNzkk//zYEBcg
-	 TDeGMyzdJOzfCJaizf2w7Z5ggtNf9v+Lb9VY7t9svxkCCG5XSX33kPQpra9ZhPvzYJ
-	 XWNxV4/yOR+IYPgkLvqGeAZxwZ6CufzPHm9rkZmGbDIqKAOQm9QlOw/1V43ZxCKek7
-	 pLLagijNOeosP5U/5pcX1q7vetEySTxpFJlfX1stVWm9G/n/5QlzRo8Tj6liL0FsIh
-	 UHesOCTPBAqtV0OZ2cwYeKUe3g6x8sPyxlTxvhNj6vWxBfF5jQ8GmRwFJZ1AvKE1uC
-	 vfMMpOiGE+HXQ==
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bb70074ab2so1139865e9.0
-        for <sophgo@lists.linux.dev>; Thu, 03 Dec 2026 18:26:32 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEywhxM96yFSqw4dsc8JgQgCw3Hac3F6U0Y5caipoVKfD9+bd0KKTsBSwDmMPjKAHi2LyTs2qs=@lists.linux.dev
-X-Gm-Message-State: APuU4Z+JAKu9SGSHhBnjdbnwfbZF7W3tazoIYPNMqquTm55+lgCq+by4
-	QVcLCd7d1/apG7V60smvs34/qa5oNspAYiQBxUSPuoygipuSwHsQeluNViQ6FGLYvTyghuI20nl
-	AysyGB8PN9c1hJ/7jGqh1JcA33HBScwo=
-X-Received: by 2002:a05:600c:2289:b0:4bb:e25c:ea10 with SMTP id
- 5b1f17b1804b1-4bbeb8f6cf9mr5067285e9.32.1796351191167; Thu, 03 Dec 2026
- 18:26:31 -0800 (PST)
+	s=k20260515; t=1796415932;
+	bh=MqbzPq2ktdS2VPwiH+qdXvMYye7GZ9OkOjz/zeVg8ek=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=gg4Pr0mai+KMLdSC7TyGwaqIdSyCp76dJwHknC51TBSCQgle1bgEtNVO+3miBl8Fq
+	 v/GlPayPB7YvUX2aV7j6duh+bEUm5iUfuXoPC9pjQq4bd2faL3hThuAHAAIarQCE2v
+	 VkrH7Borl4HVESOrmwbLCjLdcRrQ+a8ahk9au3dPfmuzT7lfViWCr+ymI0uLIH3NEf
+	 zyhc0wEtJlxB2Uoa57U787QIRwgHAHUq7uyl2JcW8Z33OC8o8f8dvI3a3NB77/d2GP
+	 d8n+vp5mdmZFK/dIxDddf+9iTrSJ08pEYVWG8hgt7doURkC1roEw5oncLVL+pRj3qL
+	 plrzVGGWLm9/g==
+Date: Fri, 4 Dec 2026 14:25:30 -0600
+From: Rob Herring <robh@kernel.org>
+To: Jerome Brunet <jbrunet@baylibre.com>
+Cc: Yao Zi <me@ziyao.cc>, Icenowy Zheng <uwu@icenowy.me>,
+	Han Gao <gaohan@iscas.ac.cn>, Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Chen Wang <chen.wang@linux.dev>,
+	Inochi Amaoto <inochiama@gmail.com>,
+	Chen Wang <unicorn_wang@outlook.com>,
+	Han Gao <rabenda.cn@gmail.com>, linux-clk@vger.kernel.org,
+	devicetree@vger.kernel.org, sophgo@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 0/2] clk: sophgo: sg2042: Keep gates used by firmware
+ enabled
+Message-ID: <20261204202530.GA1014287-robh@kernel.org>
+References: <20261122-b4-sg2042-efi-rtc-v2-0-6d087e03e4e8@iscas.ac.cn>
+ <179579169278.2788166.8963233310700352675.b4-review@b4>
+ <20261202145034.GA768275-robh@kernel.org>
+ <f295a9bf9e7d2a10e439c992053ea90ba1026f45.camel@icenowy.me>
+ <axGvtPcYNBXVHOtK@pie>
+ <179632286978.3916230.15353016991874586858.b4-reply@b4>
 X-Mailing-List: sophgo@lists.linux.dev
 List-Id: <sophgo.lists.linux.dev>
 List-Post: <mailto:sophgo@lists.linux.dev>
@@ -59,113 +72,87 @@ List-Unsubscribe: <mailto:sophgo+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sophgo+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261130-write_once-v8-1-3e98413e2d4c@kernel.org> <awztAhy5Kj-EhUUe@thelio>
-In-Reply-To: <awztAhy5Kj-EhUUe@thelio>
-From: Guo Ren <guoren@kernel.org>
-Date: Fri, 4 Dec 2026 10:26:17 +0800
-X-Gmail-Original-Message-ID: <CAJF2gTThuyvU1qoz6JdDUG1+OfJkMr-tOO6DQrst2nY9t565mw@mail.gmail.com>
-X-Gm-Features: Aa3M54rfbTT1FQoJUawAob2e1O3VYUZr738PPluJTecMdxrtC-WCUP6XGHPpN_w
-Message-ID: <CAJF2gTThuyvU1qoz6JdDUG1+OfJkMr-tOO6DQrst2nY9t565mw@mail.gmail.com>
-Subject: Re: [PATCH v8] riscv: errata: Add C-SKY ERRATA WRITE_ONCE fixup
-To: Drew Fustini <fustini@kernel.org>
-Cc: Han Gao <gaohan@iscas.ac.cn>, Inochi Amaoto <inochiama@gmail.com>, 
-	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Alexandre Ghiti <alex@ghiti.fr>, Arnd Bergmann <arnd@arndb.de>, Chen Wang <chen.wang@linux.dev>, 
-	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	linux-arch@vger.kernel.org, sophgo@lists.linux.dev, 
-	Alexandre Ghiti <alexghiti@rivosinc.com>, Leonardo Bras <leobras@redhat.com>, Yao Zi <me@ziyao.cc>, 
-	Chen Wang <unicorn_wang@outlook.com>, Xiaoguang Xing <xiaoguang.xing@sophgo.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <179632286978.3916230.15353016991874586858.b4-reply@b4>
 
-On Mon, Nov 30, 2026 at 11:27=E2=80=AFAM Drew Fustini <fustini@kernel.org> =
-wrote:
->
-> On Mon, Nov 30, 2026 at 01:58:35AM +0000, GUO Ren (XuanTie) wrote:
-> > The early version of C-SKY C910 core has a store merge buffer
->
-> It is confusing to me that this now says C-SKY. If it is going to be
-> changed from the previous revision, then I think there needs to be an
-> explanation. It is not clear what the difference is between T-HEAD and
-> C-SKY.
->
-> > delay problem. The store merge buffer could improve the store queue
-> > performance by merging multi-store requests, but when there are not
-> > continued store requests, the prior single store request would be
-> > waiting in the store queue for a long time. That would cause
-> > significant problems for communication between multi-cores. This
-> > problem was found on sg2042 platform with the qspinlock lock torture
-> > test.
-> >
-> > So appending a fence w.o could immediately flush the store merge
-> > buffer and let other cores see the write result.
-> >
-> > This will apply the WRITE_ONCE errata to handle the non-standard
-> > behavior via appending a fence w.o instruction for WRITE_ONCE().
-> >
-> > This problem is only observed on the sg2042 hardware platform: it
-> > takes hours of locktorture stress testing to trigger the livelock
-> > once, and an interrupt can break the livelock. No user space
-> > application has been observed to hit this problem, so there is no
-> > need to modify user space WRITE_ONCE(). The vDSO code runs in user
-> > space context as well, so its WRITE_ONCE() does not need the errata
-> > fence either.
-> >
-> > Acked-by: Arnd Bergmann <arnd@arndb.de>
-> > Reviewed-by: Alexandre Ghiti <alexghiti@rivosinc.com>
-> > Reviewed-by: Leonardo Bras <leobras@redhat.com>
-> > Reviewed-by: Inochi Amaoto <inochiama@gmail.com>
-> > Tested-by: Han Gao <gaohan@iscas.ac.cn>
-> > Tested-by: Yao Zi <me@ziyao.cc>
-> > Cc: Chen Wang <unicorn_wang@outlook.com>
-> > Cc: Xiaoguang Xing <xiaoguang.xing@sophgo.com>
-> > Cc: Paul Walmsley <pjw@kernel.org>
-> > Cc: Drew Fustini <fustini@kernel.org>
-> > Co-developed-by: Han Gao <gaohan@iscas.ac.cn>
-> > Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
-> > Reviewed-by: Drew Fustini <fustini@kernel.org>
-> > Signed-off-by: GUO Ren (XuanTie) <guoren@kernel.org>
-> [..]
-> > diff --git a/arch/riscv/Kconfig.errata b/arch/riscv/Kconfig.errata
-> > index 4f77b3c6d7fd..dfa99f1cfd4e 100644
-> > --- a/arch/riscv/Kconfig.errata
-> > +++ b/arch/riscv/Kconfig.errata
-> > @@ -179,4 +179,22 @@ config ERRATA_THEAD_GHOSTWRITE
-> >
-> >         If you don't know what to do here, say "Y".
-> >
-> > +config ERRATA_THEAD_WRITE_ONCE
-> > +     bool "Apply C-SKY WRITE_ONCE errata"
->
-> Also, here it is ERRATA_THEAD_WRITE_ONCE but "C-SKY WRITE_ONCE"
+On Thu, Dec 03, 2026 at 07:34:29PM +0100, Jerome Brunet wrote:
+> On 2026-12-03 18:06 +0000, Yao Zi wrote:
+> > On Thu, Dec 03, 2026 at 12:29:33AM +0800, Icenowy Zheng wrote:
+> > > 在 2026-12-02三的 08:50 -0600，Rob Herring写道：
+> > > > On Fri, Nov 27, 2026 at 04:01:32PM +0100, Jerome Brunet wrote:
+> > > > > > On Milk-V Pioneer, firmware uses I2C0 for the EFI RTC and the serial
+> > > > > > flash for its own image and EFI variables. Both sit behind clock gates
+> > > > > > shared with devices Linux drives, so runtime PM on the Linux side can
+> > > > > > turn them off under the firmware, and GetTime() returns EFI_NOT_READY.
+> > > > > > 
+> > > > > > Let firmware list such gates in protected-clocks on the clkgen node,
+> > > > > > and keep them enabled.
+> > > > > > 
+> > > > > > qcom, the only current user of protected-clocks, does not register such
+> > > > > > clocks at all. That would break the I2C controllers Linux uses, as the
+> > > > > > DesignWare driver needs the clock rate, so here they stay registered and
+> > > > > > are only kept on. I'm not sure this fits the intended use; suggestions
+> > > > > > welcome.
+> > > > > > 
+> > > > > > Tested on Milk-V Pioneer.
+> > > > > > 
+> > > > > > Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
+> > > > > > ---
+> > > > > > Changes in v2:
+> > > > > > - Drop the EFI MMIO patch, Ard is taking it through the EFI tree
+> > > > > > - Use protected-clocks instead of scanning reserved nodes under /soc
+> > > > > >   (Krzysztof)
+> > > > > 
+> > > > > Hey Krzysztof,
+> > > > > 
+> > > > > Using protected-clocks in the way proposed in this series would give it a different
+> > > > > behavior/meaning compared to what introduced it in Qcom:
+> > > > > 
+> > > > > - Qualcomm skips registering listed clocks. A consumer requesting a listed ID gets NULL.
+> > > > > - SG2042 still registers listed gates and marks them CLK_IS_CRITICAL.
+> > > > >   A consumer gets a valid clock handle, can read its rate, but releasing its enable
+> > > > >   reference won’t turn off the hardware gate.
+> > > > > 
+> > > > > Having different meaning for the same property is not ideal, is it ?
+> > > > > Eventually that might be something we could fold into the framework, but that can only
+> > > > > happen if the meaning is consistent.
+> > > 
+> > > Well in fact the purpose isn't the same on QCOM and SG2042 here:
+> > > 
+> > > - On Qualcomm platforms, all resources specified as "protected" in DT is
+> > > really protected by the TEE. If Linux even dare to touch these resources,
+> > > the TEE will consider this as tamper of TEE security and hang the system,
+> > > so these resources should never be touched by Linux.
+> > > - On SG2042, there's no security enforcement on these resources, and Linux
+> > > has the permission to access them. However this will render some part of
+> > > the EFI runtime service unavailable, so for the sake of EFI runtime service
+> > > availability these resources need to be kept on by Linux.
+> > > 
+> > > These two behaviors are not possible to be unified, although the latter
+> > > isn't restricted to SG2042 and is common on EFI-booted embedded systems.
+> > > 
+> > > Maybe a new name (instead of protected-*) could be chosen for the latter
+> > > behavior. Considering it would behaves like the `assigned-clock*` family
+> > > when in the clock framework, maybe something like `assigned-clock-on = <0>
+> > > /* doing nothing */, <1> /* keep the corresponding assigned-clocks entry on
+> > > */;` ?
+> > 
+> > If we are introducing a property to protect clocks used by firmware,
+> > it should probably protect all its states from changing, e.g., rate.
+> > 
+> > The firmware might expect a specific rate for the clock, and if its rate
+> > is changed by requests to sibling clocks sharing the same parent, the
+> > firmware wouldn't be able to restore the expected state without racing
+> > with the kernel.
+> > 
+> > assigned-clock-rates/parents aren't a solution here, since they're only
+> > initial settings and not exclusive.
+> 
+> Maybe something on the same model as gpio-hog ? the use-case looks very similar.
 
-Thanks, Drew, for the feedback.
+gpio-hog tells the kernel to configure a GPIO a certain way when there 
+is no consumer to configure it. Doesn't seem similar to me.
 
-To clarify the naming change: XuanTie is the RISC-V processor brand.
-The early C910 (and related C9xx) cores were developed as part of the
-C-SKY lineage. After Alibaba acquired C-SKY Microsystems in 2018 and
-formed T-Head, the brand transitioned, but for these early silicon
-revisions the vendor identification remains tied to C-SKY. This is a
-legacy naming issue rather than a recent rebranding. Specifically:
-
- - XuanTie is the RISC-V processor brand of C-SKY Microsystems Co., Ltd.
- - JEDEC JEP106AB lists C-SKY Microsystems Co., Ltd. as the
-manufacturer associated with ID 0x5b7.
-
-That is why the commit message and Kconfig help text now say =E2=80=9CC-SKY=
-=E2=80=9D.
-The Kconfig symbol itself stays ERRATA_THEAD_WRITE_ONCE for
-consistency with the existing T-Head errata infrastructure (e.g.
-ERRATA_THEAD_GHOSTWRITE). I=E2=80=99ll update the commit log with this brie=
-f
-historical note and tighten the Kconfig description to make the
-C-SKY/XuanTie relationship explicit.
-
-References:
-[1] https://www.xrvm.com/product/xuantie/C930
-[2] https://www.xrvm.com/declaration
-[3] https://www.jedec.org/standards-documents/docs/jep-106ab
-
---
-Best Regards
- GUO Ren
+Rob
