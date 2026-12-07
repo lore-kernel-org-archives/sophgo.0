@@ -1,106 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796605975;
-	b=SUndWLd+KjC97Ao0xXUPuhvPAD/IuGyc5YYmin92pIaeDHt8HXnZRAnHuDKMVOAPTDQk
-	 Ejl5e0oYWhEFkgXfUE5MGvI6EyTcKdocJSJe/VKfSkFve0Vwp1y8SJdES71CfmhHxiRy/
-	 VmEH/dfyjCTLzbzntBPBCeuEoVJzpc/7zmP31I0Bk1pSym519n0u+1C5/zBJtkfy/FSZ9
-	 Iaijj+RGswzPkmTsfxMZZX4ZqPvJZeHrH5rYemZoVh+WpXAAcBFv+LqIrAbZDjOEwDm3q
-	 AgVdljFJCAmRU1pBr+vntAPOHQCP9xb9Fx8XG5ocUVbf4Nv2WLWbl7CCjREM59i70bA==
+	t=1796623415;
+	b=hn2Wkxwx9jmjFq2ronbKkb+TYcdHNiUPqUjBkBZcC5ExUkvF9+FAV+QSqXjaJMtvKk/z
+	 LFVhQqpmXMVYZ91Z0enLao2UWjP6Z8dckPG2wtMEOqrM7vUGA0Y/kEYQVCCvMKsHjpkFt
+	 j3jlLCxJcjAPwLIhYX0q49NQI/VZvDH/D7zhuq+bLEt+bYtnJ5S3WZFj/ANtFFC7ULoqU
+	 PdakJM+veoAZVNuR3sV5fRnm1PRX8werkvTrP2K9CHde/kavRIZp18XemVPKkeHCguS76
+	 9ZgvqmMkMt2FIk8QvSkxsukzn/VE5vixdDEBq5xn3uCg+sI6CueYNAtcqV/H5du7fJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796605975;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796623415;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=UjW56/fcnYCDwG5rw6Q/rk2Jj5lblYeOx5FK9iQ6RIU=;
-	b=S+7cj3P2VgzZ0UrxJwTSzmAYrKlxxboEk9p6gPAbiX4l6SNZbkWAZKNL+22G1SwgGpd6
-	 7HY/j7vLPUB8XQFcHSw6PnSIoPJk1rGkujQH9+KK25APUxDGadWBqMNrsuxEIzrVqcsme
-	 O2RFfeQEwU1IbXR+YJ/uS+4wF4CjvjqQKJk82ID4l5hkOCjJMFLffBeyyucT8tu0Q3XEB
-	 +ucR+RIKrKHUEbcVO8F9RPMLMG8IjcvBCBFtODvCq4AF25N7PxatYIg7ZrUeuGfARWvDT
-	 yCmznyO5g+hbCeRqvWdZmgrwhaAWT9EAiOyrlwbc+0Vjvmx0vgk53NricDMaSTBYqeQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=TGiIw4cqxvhoSyj+8cn0+Ff9XqnYqEvKlYNUtvwanME=;
+	b=f7Y5jqeS56qDqOudbU8TDHEew6YpmSxlLnyOh9kMpkPfQfRursx/kMPgyatZSQEUbzxg
+	 IjGXB+UzzqwX3Jh4/BxOO8HFohlm3sqwdNIm8aihez+OlVPILj+cH37zb2hLfyoXWCUZ9
+	 tPP6/H+GoSEmBgk0Z7AaOL7wU2GDVF9dO0RDVqPGHXDx74Vbse+CG3vVUCb0ZAs8acOiZ
+	 e6dg48l9QE9XMFv2BJ/4DbsQEcmUf24RCdqpG44NvKfptz8gPQJkbf3OTN5H73YtRUpHa
+	 iWReK9z86GX5xH+hg8l1wnYSefOx7dVzaDi9ROWkbsemYWpGT2CRofnZpNMENOBsCYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O5ESjl6D;
-	arc=none smtp.remote-ip=209.85.210.180
-Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com [209.85.210.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X6x3nDoj;
+	arc=none smtp.remote-ip=209.85.216.51
+Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D0E0606A322
-	for <sophgo@lists.linux.dev>; Mon,  7 Dec 2026 01:12:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D0E0606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74657606A31D
+	for <sophgo@lists.linux.dev>; Mon,  7 Dec 2026 06:03:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74657606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O5ESjl6D
-Received: by mail-pf1-f180.google.com with SMTP id d2e1a72fcca58-8e1a4dbdabfso265898b3a.2
-        for <sophgo@lists.linux.dev>; Sun, 06 Dec 2026 17:12:55 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X6x3nDoj
+Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3b5f0fe6f68so289905a91.2
+        for <sophgo@lists.linux.dev>; Sun, 06 Dec 2026 22:03:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796605975; x=1797210775; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=UjW56/fcnYCDwG5rw6Q/rk2Jj5lblYeOx5FK9iQ6RIU=;
-        b=O5ESjl6DM/iIlZ/mRR3y0feTZcjOkiWjlzKTcTeLy7o1UXh1RVzyZsH+VxBfI5SoBn
-         /s9KkkkZJMZdLU7wLPYCrXSvFV06NJWpxqL9dkT57XzbBv24waYAUCLiomIa4BKcYPi9
-         jqozYJWTMVDq9zqGiZTg7evz4JAl92wG5AsxfLF4YDnWBLkUFytCljRS2jokFJNhfKWm
-         Rq5YkdIu8CbIWzzSqBUMZGDEUoPqF+hCAPQPn9chWztD55oYXmYEJQ5ih37BjGLOmV08
-         HUOmQw8NovaPbKyax2X5jlaLOe3hiIdmtpSJzLgxtoVl+8ymyP6YwlLIAxLNl4/YG/6m
-         zS0g==
+        d=gmail.com; s=20260707; t=1796623415; x=1797228215; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=TGiIw4cqxvhoSyj+8cn0+Ff9XqnYqEvKlYNUtvwanME=;
+        b=X6x3nDoj5mUjmp/JPITuInyHveQ4rnCgbT8U2ikLbzqFCX62U9jDCtZCOY58fZ8rGy
+         VDotJjdD1eER6xz4JUR80W77Quu2+tbz65vkMKDvB96Nd5obOsxOVn2G0T/EAbus1zdn
+         Ku/MXAz5weCdgy4kkKBIv4iAgeY1PZ3fift41ZclVjljMTdINDEylq6V31DVtqVMznfu
+         yvmxaWCT0uzEL6CxsVG0tAnZ5D1stdFEKWsElXhZC0eFkT+uUJOuJTxBZmv2TWDabH+b
+         c2v3KOra0gCnsNybN1n8mwv6yM8ibG9+f9NON7hhL/MjEBgTh5BgjS+Fl9ecXPrDn1pF
+         p5Pg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796605975; x=1797210775;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=UjW56/fcnYCDwG5rw6Q/rk2Jj5lblYeOx5FK9iQ6RIU=;
-        b=umV83Bbd5NZLbaf/j+eypobTTl1uBKgMeuQ/5KFd2ScW/OMwaGUbcMe6ZuAWPpXCyL
-         IJRCI2jcjHYvFpKcBcFAJzOOurIJIdg2aV1GZc9IkTzydzkzI3n0FsdM3OdGltJEqxAd
-         QnMKmXscb77o6yeAxCub1aoKrvBUKpTzbnpu2CrXVs3xL/dZdKRuvxTuRi0Z1q8XvRBn
-         +f2fTsRrPmakNWvXBvAFHUe25x5BvYV1CeGLfm7twvwbBABYTpEQREHBcS5GgbS8/hBZ
-         HgMp93mXS0kDuxdqVUAtOtlphf+dYZ4MlpiAZE/bqsXXHzu/CmftcdTFL41SNA5xwkqX
-         4Kvg==
-X-Forwarded-Encrypted: i=1; AL+hErHIAIwhrith4L1j8uO+naqQgRjKprnh8h0PaYc6qzR4i5RkdavmVtEZOWpXX3+4XzfhVA1vX/Q=@lists.linux.dev
-X-Gm-Message-State: AB4q+uHVCOEtUZCi8+wLCHm3weQ+3Xz1/yxXzeWyKqwkJw96mRBcmb8i
-	SU3IBjWL+nZ+plB/IG5rhCg2ZssDywFE/7gJn6Eyb1V9fOVs07orpvygt5lc3g==
-X-Gm-Gg: AZFdTZdcAFjY4vl7SfYUCU15Y9AyEvAXj+lrQLbQfk2wSDvKH1Wyz5F/IM6VNenGQbW
-	nYX8QI7keny9Vq69byOp0IBffP5GHqZWUY9IlMNltAA9+GpqRRqQQmvoftHdFwC5z8Fu6B24sSh
-	FtrDYHm/A9ir7wJbOpgOOM095v7G8c61gIzEAWmyU9fBBhelgvJedolW+jHYrcad8FRkLQdbQYM
-	A9i4SJfpiZg+5x8hVA2G5gimirdg2oluu3o/oCGgyuC7DBHCmOfdbCccD7l5eMsQ2OIBi5qtwgR
-	lHlqb6gVRDB/5dztOX30zdivwCSIaz+8PNu5nRQKc5BUG9/OQ2Vq5iukB8+Mi85OQjJzQaynNeK
-	JWr1mMxMCuGIDLyuNG19UBVNCUqZ9D473bTxvpbREJC5npJhS1H6K9Tm//M1oBEG19ooa6mHMqA
-	RPFXvWAp7fhBUZK7YDzcJH3RwEyNVv/uHUpkhiIxbMaqCTR3AkNqSuQIJRgPvZhMOJCOQnrAicQ
-	hI2wiyGfc0VZGMr920UspeDhiUKaeQsI+Rya+FHwb5h9YGx0IVrLRuuDB4mUDpbfISUX06L87mJ
-	LW5yIQ6v/veGpVI5f+d8/p4F3T8=
-X-Received: by 2002:a17:90b:5845:b0:3ac:7556:8ee0 with SMTP id 98e67ed59e1d1-3b5e06492a8mr8515373a91.19.1796605974816;
-        Sun, 06 Dec 2026 17:12:54 -0800 (PST)
-Received: from localhost ([2001:19f0:8000:4ce8:5400:7ff:fe0e:e6b2])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d7a6b5sm19095264a91.14.2026.12.06.17.12.54
+        d=1e100.net; s=20260707; t=1796623415; x=1797228215;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=TGiIw4cqxvhoSyj+8cn0+Ff9XqnYqEvKlYNUtvwanME=;
+        b=RwCCrvSLe1/+hyyLfoNlCLSzkVrTKQYIJ4+UUbVB/NFZeLovUUkSAGPDFk0CAx2H8S
+         Vhx9HmNr01La//inemDEP5Ew21gKJct9iFw4asMVeflsQ2t7YpZPW7MtQ0UroZ2k1ftj
+         xSN8AQSwy9DeUCfe+o090+FPJHsKH0tnDH31yB4qNM19nx/9LpwtvtxxU3iV4arFYpDe
+         hA+WahZrabRRqAm3phAtpjxnDvO5J+bjBdm7ycvWHsTVRDrrpokgrOltzizxR1Kl0avf
+         m3afM8J3N6NNF69PEXFDZoT+7PW4hH56F5jEPsfhDPvqie4ECDMdfgOhooRSUgbGUivN
+         G2RA==
+X-Forwarded-Encrypted: i=1; AL+hErHIhf/wfUHOAklglfSHHIHzlXDYLBCP/PzmlZXVbScSgc1jViIFu0xB99H33N2HJcCR6gOtpiQ=@lists.linux.dev
+X-Gm-Message-State: AB4q+uHadWb9RuvEkqzlteIXBKtphraAwL0ovA+vpBCappThkhU0fDXT
+	sQDG/BnAvTeCX85QbE7qFed3Fq/99XqOVQ29DfdLy5b1knSTwWW58VHe
+X-Gm-Gg: AZFdTZfeqZ1VhmXxQ7X7+ZJUvzwXl/hZH7c7TD6bKReLf+RB4Qq6n9uGBO2p/osIy3j
+	sSipab2YyKXDnZo257JGc5/yL5G79yvnm5IrvOP9jUsUIHR6QFQd00RTHawxwPB7JjOYP2ffjtl
+	gJryErrFJ8pjcrhK4GUdgQ7o4jIojDRzOSto4L2A53Wv2ZEvrVnJP+Bw22YF3vLl5I52tun7IWW
+	v2bY9xfRBoLwR6ko/tG/50An+0v5m8ujweB39Gijer0KiJZS9uSJq1ZkFLj4XB/jssmWfrDfvou
+	dKfqbVrFjaFjG+vDBm41AawWmSID7SzqGo2L9KvwkEqg5sJ7RA5g9fIMvmhWCKnvtd0nZBSl3RV
+	gd3Uv+A/3Z+D/XjNZPVYNBS+5Haf3wdyjemzPzD+gdp+vp8Fpy6L1ruzo9mfy1KZ0dBnHh828h2
+	uB07Zpxj9lV+l2UbPe+tZUYtkXp9SN3T+xMZ538kfzDLt6Hg7DsEhzfWDVptVYrsuRONzM7tiF2
+	IlekHRZZzZ8dBiJAISpOufdW8KinpDgkQ5fiOiy/8aGb74pKDJLTH/BFtrh9YyQzkeDA1PopQPM
+	DrTm7GwfB2e8DZLOtgDqiszc1fHwJuFRBoy9W4tVeAUBuxrFO8GJiwRyImyzI5FYQNvML4Zi6mr
+	57Vz5j4XBhEl8
+X-Received: by 2002:a17:90b:2791:b0:3b0:9984:18c6 with SMTP id 98e67ed59e1d1-3b6112abd2amr10486490a91.3.1796623414566;
+        Sun, 06 Dec 2026 22:03:34 -0800 (PST)
+Received: from chenyou.. ([140.116.78.205])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d65000sm20454218a91.11.2026.12.06.22.03.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 17:12:54 -0800 (PST)
-From: Inochi Amaoto <inochiama@gmail.com>
-To: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Chen Wang <chen.wang@linux.dev>,
-	Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>,
-	Hiago De Franco <hfranco@baylibre.com>
-Cc: Inochi Amaoto <inochiama@gmail.com>,
-	Alexandre Ghiti <alex@ghiti.fr>,
-	Chen-Yu Yeh <chenyou910331@gmail.com>,
-	devicetree@vger.kernel.org,
-	linux-riscv@lists.infradead.org,
+        Sun, 06 Dec 2026 22:03:33 -0800 (PST)
+From: Chen-Yu Yeh <chenyou910331@gmail.com>
+To: Thinh.Nguyen@synopsys.com,
+	gregkh@linuxfoundation.org
+Cc: inochiama@gmail.com,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
 	sophgo@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/2] riscv: dts: sophgo: add cv1800b ethernet support overlay
-Date: Mon,  7 Dec 2026 09:12:39 +0800
-Message-ID: <179660593391.190466.10874045366777541106.b4-ty@b4>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261104-milkv-duo-eth-overlay-v2-0-e3d2d39cf229@baylibre.com>
-References: <20261104-milkv-duo-eth-overlay-v2-0-e3d2d39cf229@baylibre.com>
+	Chen-Yu Yeh <chenyou910331@gmail.com>
+Subject: [PATCH v2] usb: dwc2: Skip HCD PHY setup when a role switch is used
+Date: Mon,  7 Dec 2026 14:03:20 +0800
+Message-ID: <20261207060320.56248-1-chenyou910331@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: sophgo@lists.linux.dev
 List-Id: <sophgo.lists.linux.dev>
 List-Post: <mailto:sophgo@lists.linux.dev>
@@ -110,29 +99,118 @@ List-Unsubscribe: <mailto:sophgo+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sophgo+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-On Wed, 04 Nov 2026 11:52:32 -0300, Hiago De Franco wrote:
-> The first version of this patch added a board specific ethernet overlay
-> for the Milk-V Duo. During the review it was pointed out that the Milk-V
-> Duo 256M already has an identical overlay, because both boards just need
-> gmac0 and the mdio multiplexer from cv180x.dtsi to be enabled. Instead of
-> adding one overlay per board, this series makes that overlay shared.
-> 
-> 1/2 renames sg2002-milkv-duo256m-eth.dtso to cv18xx-eth.dtso. Only the
-> file name and its comment change, and the composed DTB for the Milk-V Duo
-> 256M keeps the sg2002-milkv-duo256m-eth.dtb name.
-> 
-> [...]
+When a USB role switch is registered, dwc2_drd_init() sets the PHY mode
+according to the default role. Later in probe, dwc2_hcd_init() calls
+usb_add_hcd(), which sets the same PHY to host mode unconditionally.
+This overrides the role chosen at boot.
 
-Applied to for-next, thanks!
+With role-switch-default-mode = "peripheral", the controller is forced
+into device mode while the PHY is left in host mode, so the gadget is
+never enumerated by the remote host:
 
-[1/2] riscv: dts: sophgo: make sg2002-milkv-duo256m-eth overlay generic
-      https://github.com/sophgo/linux/commit/fd3586faa44badd7feb50e52d9dcff06cd8ce2d6
-[2/2] riscv: dts: sophgo: add Milk-V Duo ethernet DTB
-      https://github.com/sophgo/linux/commit/a7bae38bd696f084365425ae57cd120355fb5ec0
+  phy phy-3000000.syscon:phy@48.0: set mode 6    <- dwc2_drd_init()
+  phy phy-3000000.syscon:phy@48.0: set mode 5    <- usb_add_hcd()
+  phy phy-3000000.syscon:phy@48.0: set mode 1    <- usb_add_hcd()
 
-Thanks,
-Inochi
+Set skip_phy_initialization when a role switch is registered and dwc2
+has a generic PHY of its own, so that the DRD code is the only place
+that sets the PHY mode. dwc2_lowlevel_hw_enable() has already
+initialized and powered on that PHY earlier in probe. The chipidea
+driver does the same when it manages the PHY itself.
+
+This relies on "usb: dwc2: drd: Sync the generic PHY mode with role
+requests", which makes the DRD code call phy_set_mode(). Without that
+change, nothing would set the PHY mode any more.
+
+Tested on a Milk-V Duo 256M (SG2002). The register below is the PHY
+control register at 0x03000048, where 0x3c0 forces device mode and 0x142
+forces host mode with VBUS on.
+
+With role-switch-default-mode = "peripheral", connected to a PC:
+
+  - Before: "set mode" 6, 5, 1 and register 0x142 after boot. The PC did
+    not see the gadget until the role was switched to host and back to
+    device through sysfs.
+  - After: only "set mode" 6 and register 0x3c0. The PC enumerated the
+    gadget (0525:a4a2) at boot, at high speed. In three rounds of
+    switching to host and back to device, the register followed the role
+    and the gadget was configured again each time.
+
+With this change and a hub with a USB stick attached:
+
+  - role-switch-default-mode = "host": only "set mode" 1 and register
+    0x142. Both devices enumerated at high speed at boot, and they were
+    enumerated again after each of two rounds of switching to device and
+    back to host.
+  - dr_mode = "host" without a role switch: still "set mode" 5, 1 and
+    register 0x142, so the HCD core sets up the PHY as before. Both
+    devices enumerated at high speed.
+
+Signed-off-by: Chen-Yu Yeh <chenyou910331@gmail.com>
+---
+
+Notes:
+    This applies on top of Inochi's "[PATCH v2 0/3] usb: dwc2: Add USB DRD
+    support on CV1800 Series SoC" [1], which is not merged yet. Greg, please
+    do not apply it before that series.
+    
+    Thinh, Inochi asked for a check by someone who knows dwc2 [2], since
+    this changes who controls the PHY. With the flag set, the HCD core no
+    longer initializes, powers, suspends or calibrates the PHY, and dwc2
+    alone does it. Do you see a case where dwc2 depends on the HCD core for
+    that?
+    
+    The in-tree boards I found that use dwc2 with usb-role-switch, besides
+    the Sophgo ones, are stm32mp135f-dk, stm32mp15xx-dkx and
+    stm32mp153c-lxa-fairytux2. Their PHY driver, phy-stm32-usbphyc, has no
+    .set_mode and no .calibrate. I do not have these boards, and I have not
+    tested system suspend.
+    
+    My mails on v1 spoke of a future v2 of Inochi's series. That was my
+    mistake, v2 had already been posted, with the is_host check fixed.
+    
+    Changes in v2:
+    - Only skip when dwc2 has a generic PHY (hsotg->phy).
+    - State the dependency on Inochi's series in the commit message.
+    - Move Signed-off-by above the "---" line.
+    - Rebase on usb-next plus v2 of Inochi's series, and test again.
+    
+    v1: https://lore.kernel.org/all/20261130144132.619573-1-chenyou910331@gmail.com/
+    
+    [1] https://lore.kernel.org/all/20261111055628.183891-1-inochiama@gmail.com/
+    [2] https://lore.kernel.org/all/aw5r2RUIMrAfGTo9@inochi.infowork/
+
+ drivers/usb/dwc2/hcd.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/drivers/usb/dwc2/hcd.c b/drivers/usb/dwc2/hcd.c
+index b2ad1313dbc7..805d8338c8e6 100644
+--- a/drivers/usb/dwc2/hcd.c
++++ b/drivers/usb/dwc2/hcd.c
+@@ -5334,6 +5334,16 @@ int dwc2_hcd_init(struct dwc2_hsotg *hsotg)
+ 	if (!IS_ERR_OR_NULL(hsotg->uphy))
+ 		otg_set_host(hsotg->uphy->otg, &hcd->self);
+ 
++	/*
++	 * With a role switch, the PHY mode is set by the dwc2 DRD code
++	 * according to the role. Without this flag, usb_add_hcd() would
++	 * set the PHY to host mode and override the role chosen at boot.
++	 * Skipping is safe because dwc2_lowlevel_hw_enable() already
++	 * initializes and powers on the PHY.
++	 */
++	if (hsotg->role_sw && hsotg->phy)
++		hcd->skip_phy_initialization = 1;
++
+ 	/*
+ 	 * Finish generic HCD initialization and start the HCD. This function
+ 	 * allocates the DMA buffer pool, registers the USB bus, requests the
+
+base-commit: 9357829ac604c28510b71b154cb6630af81226ff
+prerequisite-patch-id: 6bab4be78d6dbda3f88f103c853ba1f57ae2b1db
+prerequisite-patch-id: 1d67aff0f127cd00f4dd9860be35c09380f848dd
+prerequisite-patch-id: 8b1a018657023c38502c0d303100176f21318517
+-- 
+2.43.0
 
