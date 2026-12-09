@@ -1,62 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796655235;
-	b=ijXnegt0suMp6UYBnJ6FrfuynjdfczKma4ZSGlI02fYVEc4bl4cfBH7bUdkxmt9slU1b
-	 UR14jyGS3tGea3etF+YMUKqYBb1LyIw8a0QEpKIWC6mGed7PcPLrichSA6ywjBu70EMdY
-	 SfvDGh+K04TvYbS/Mb5o8a89y2fHlOjxiJxaQHzgvW6M73UC/gcvnZj/tl8WBWLGehXSQ
-	 ZK20JyU/tm5wz2W0QuOoWBaSVhKFN2Hvmur0d9x6vTfZ2mZsitcBvC4GBfTHEIqrQn2By
-	 m8IlaJEZkhi1OV2UBMhf5NThHw1pGZVqTC0U4lZf+hpgpw+3MoQshyOVAWh94F4uVvQ==
+	t=1796782886;
+	b=TkGglCyoS705cgtAvaO6xAcbP/7dZ2CSe+T+LS40BEvMaoH38bN+aFRk6ApQ+f3f1gZE
+	 JamLLwRU0MO61dxbT/UnxS16IsaS/yVZ+aUd/4mxa3yLxOyjhrBdrqVFWjZZa8mjpAlMT
+	 j28szYDb4NIv4k37ndQ8ou9E6vbWPJ32ihuRc6ujcVOduVwRuC+r6e2+EsQQ2+0OS2lre
+	 rpm3da0Qsid2UDi86iW8PzYSrWdiinEg27BIUnCtyyCAA5GSQNF8RMoHwcg2f45bdl41i
+	 V5hzhlYd6awQI+8IEPN9SqYPGNDFApgMLkogzyT9CDyRnzqlkbXV+c5P+jj7QIheTAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796655235;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=HbPpv0cymktIPhlj7kKw+0pj+qNm2IHSbhKxls7esSk=;
-	b=fU2nUbEidtgW1k7zHaIOPldD62oXLmqolcWAkVuNYDk7eYGkECRnjr0AkYZxZ8AN5fXx
-	 g7GdEuyJIt+6eVqOs5/mmRJLRe4+pB4o3FkudBwYAwMfL6HwBiFzIAV3zQQDmeYeTY2+F
-	 SvbB4/MjzAbRdasg3hDOWomLH/o0RplPSBfwWaTk/OIdGbEk/tJRHTJBC/UZ6BBqxk1Zi
-	 Kok3xuXLOfBmkhhdxC0MXU7cl2sxog6BVfVZNwwrPGyvgV27ULAwT6vfumoZmrxKLF52l
-	 D2iTJg6IcgwDUe8OFnQ7s+uOeJlW+5m+buT3IxiFWxbJSlkjA1nPtLS8NdSTOvC0YIg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796782886;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 To:Cc:From:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=0CpIZsV9rrd7vzMx9HQm6YHQV1QGKtw5T5oFzqnTFAc=;
+	b=jAB9g+A47u2o/A0Wa04d+a2sIW45WNJui2PNHp5bd4Cla6fY/k8ko1QM2ljEvirOuBuz
+	 3Xu4D7XACrGBCUEzglnAdIHKwONehs7tiRpsNvjYBmej+HhTbsLuiaO2jnsO2OUGt7d7x
+	 OHLyl32PoGU+VJXhru4i96orp9MzHDP9A9QNCBjiTIymMPptbgu2ByoQzwEPh+YMuZU9/
+	 bagJpOsuz4zTqKil4+cEbYXq0lkYwE6Up5fAsuG23B1IO1mfX44gxsmVdQ8mQn+CEjOXp
+	 lui4qn/j/d+j4XXQbK4NrdQj3Fq450UzXm02sAs2pQ+OUhP1yE8QZRcCLcIcugYp7Aw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WJcotQ12;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=K6bGRGP5;
+	arc=none smtp.remote-ip=91.218.175.200
+Received: from mta0.migadu.com (out-200.mta0.migadu.com [91.218.175.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7152606A31D;
-	Mon,  7 Dec 2026 14:53:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BBBA606A31D
+	for <sophgo@lists.linux.dev>; Wed,  9 Dec 2026 02:21:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BBBA606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WJcotQ12
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 27F781F00936;
-	Mon,  7 Dec 2026 14:53:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796655235;
-	bh=HbPpv0cymktIPhlj7kKw+0pj+qNm2IHSbhKxls7esSk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=WJcotQ12MpSuCzFj3o6jKyMqSYCopvMCJZE83LUoj70pwpsR4nDKq1CARkxiJAYjV
-	 eVG0L6rluj0gd/AHnpqIZJmAhaNInpxrRouj32DIDpVFJyByuLo+XjVipku1PuS093
-	 iwZA6mSVZtIaWNNGLZc1ByzVtasufEUppXP17mk7U4PNmgoXOYWvZ/30/USLinyvox
-	 BWbBokF3maIgDV6LuAVVY8dcnVQLu0DTPocnYt8Zu8Ip8aLcwrVW6roIe7coZkV680
-	 0tHExpFqJvEXcJPlp8fexzbKQNPK915Z5HED7LeE//98hzshCAok5r/uCrbSyLRmnG
-	 FSH+kly7iqdxg==
-Date: Mon, 7 Dec 2026 08:53:53 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Inochi Amaoto <inochiama@gmail.com>
-Cc: Paul Walmsley <pjw@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Albert Ou <aou@eecs.berkeley.edu>, Yixun Lan <dlan@gentoo.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Srinivas Kandagatla <srini@kernel.org>,
-	Alexandre Ghiti <alex@ghiti.fr>, Hangfan Li <lihangfan@iscas.ac.cn>,
-	sophgo@lists.linux.dev, linux-riscv@lists.infradead.org,
-	Longbin Li <looong.bin@gmail.com>, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Han Gao <gaohan@iscas.ac.cn>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Chen Wang <chen.wang@linux.dev>
-Subject: Re: [PATCH v2 1/3] dt-bindings: nvmem: Add SG2044 eFuse controller
-Message-ID: <179665523288.4052792.13219133263002258240.robh@kernel.org>
-References: <20261124072924.556678-1-inochiama@gmail.com>
- <20261124072924.556678-2-inochiama@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=K6bGRGP5
+X-Envelope-To: sophgo@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=teUAbOUHCXU8pI67f5Cp8Q72+rKVFFTXA4w+7SQS4x4=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796782883; v=1; x=1797387683;
+ b=K6bGRGP5Y2NcoC9GXHOV4LEIhqgbbGKl8omiLJiORPcrlhmyNS/q9XohZ28MMtpDEILLzU1w
+ gmzVVMcbrheA4CT8nDH/eenWMy5WuDAX4oCnWD62pk6PftDxjepScVu7g3ykjW4u0qzGKMCiwJC
+ KFHiFY4fDVJBpN62xEIn6xJw=
+X-Envelope-To: sophgo@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id 1d3db24e48ec3e68;
+	Wed, 09 Dec 2026 02:21:23 +0000
+X-Mizu-Trace-ID: 1d3db24e48ec3e68
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <eef5147c-f5e0-4337-aa16-b5a5f58e6e48@linux.dev>
+Date: Wed, 9 Dec 2026 10:21:18 +0800
 X-Mailing-List: sophgo@lists.linux.dev
 List-Id: <sophgo.lists.linux.dev>
 List-Post: <mailto:sophgo@lists.linux.dev>
@@ -66,21 +57,75 @@ List-Unsubscribe: <mailto:sophgo+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sophgo+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261124072924.556678-2-inochiama@gmail.com>
+User-Agent: Mozilla Thunderbird
+To: soc@kernel.org, Arnd Bergmann <arnd@arndb.de>
+Cc: Conor Dooley <conor+dt@kernel.org>, Inochi Amaoto <inochiama@gmail.com>,
+ linux-riscv <linux-riscv@lists.infradead.org>, Han Gao <gaohan@iscas.ac.cn>,
+ Hiago De Franco <hfranco@baylibre.com>,
+ "sophgo@lists.linux.dev" <sophgo@lists.linux.dev>
+From: Chen Wang <chen.wang@linux.dev>
+Subject: [GIT PULL] RISC-V Sophgo Devicetrees for v7.5
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
+Hey Arnd,
 
-On Tue, 24 Nov 2026 15:29:21 +0800, Inochi Amaoto wrote:
-> Sophgo SG2044 uses eFuses used to store factory-programmed data
-> such as ROM patch, public keys and other factory information.
-> 
-> Signed-off-by: Inochi Amaoto <inochiama@gmail.com>
-> ---
->  .../bindings/nvmem/sophgo,sg2044-efuse.yaml   | 59 +++++++++++++++++++
->  1 file changed, 59 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/nvmem/sophgo,sg2044-efuse.yaml
-> 
+Please pull this dt changes for RISC-V/Sophgo.
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Thanks,
+
+Chen
+
+The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
+
+   Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+
+are available in the Git repository at:
+
+   https://github.com/sophgo/linux.git tags/riscv-sophgo-dt-for-v7.5
+
+for you to fetch changes up to 3280c59d9c37d27f7fe0b327f1d54c9b932dc0c3:
+
+   riscv: dts: sophgo: sophgo-srd3-10: Increase PHY reset deassert delay 
+(2026-12-07 09:10:59 +0800)
+
+----------------------------------------------------------------
+RISC-V Devicetrees for v7.5
+
+Sophgo:
+
+For CV18xx serials:
+- Reuse the Ethernet overlay from the Duo 256M for
+   the Duo.
+
+For SG2042:
+- Enable the RTC on SG2042 EVB v1/v2.
+
+For SG2044:
+- For SRD3-10 board, increase reset-deassert-us
+   to 50 ms so that the PHY is ready before its
+   registers are accessed.
+
+Signed-off-by: Chen Wang <chen.wang@linux.dev>
+
+----------------------------------------------------------------
+Han Gao (3):
+       riscv: dts: sophgo: Enable the RTC on SG2042 EVB v1
+       riscv: dts: sophgo: Enable the RTC on SG2042 EVB v2
+       riscv: dts: sophgo: sophgo-srd3-10: Increase PHY reset deassert delay
+
+Hiago De Franco (2):
+       riscv: dts: sophgo: make sg2002-milkv-duo256m-eth overlay generic
+       riscv: dts: sophgo: add Milk-V Duo ethernet DTB
+
+  arch/riscv/boot/dts/sophgo/Makefile                 |  6 ++++--
+  ...g2002-milkv-duo256m-eth.dtso => cv18xx-eth.dtso} |  3 ++-
+  arch/riscv/boot/dts/sophgo/sg2042-evb-v1.dts        | 21 
++++++++++++++++++++++
+  arch/riscv/boot/dts/sophgo/sg2042-evb-v2.dts        | 21 
++++++++++++++++++++++
+  .../riscv/boot/dts/sophgo/sg2044-sophgo-srd3-10.dts |  2 +-
+  5 files changed, 49 insertions(+), 4 deletions(-)
+  rename arch/riscv/boot/dts/sophgo/{sg2002-milkv-duo256m-eth.dtso => 
+cv18xx-eth.dtso} (66%)
 
