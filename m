@@ -1,82 +1,82 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797618270;
-	b=oKzEBvLeztlbcVX7sGHLgmnVJ+zOlGeFbHVMNr86Q6PJdG/9biOsTF94VdRBlPYPT1Mt
-	 HpcVWuuApGPjj6CYl8NtmmhT4NhHcdTtlVqCMMnG6IGWzoMB9HSnSjnTTAHSif4Ks9IlK
-	 IgLwUMv5rdXkrMvm+KeAkUZd0J+chV9IikLx7UhByRhId+J0GAfhr1ZYmrJavZ9TWH1p/
-	 yHLLb4xtt5B8MXcDZBaKukkMf92Vr1P+az6UChWxiFDmYyGMc+IagjgskIGanvBi2tZHJ
-	 Ukp38DeUvvGLLXddJi5vy1zBLR/s0iiOH/Qk+vzVYlPPy927ypDGo6PoK97ERwW42yQ==
+	t=1797618272;
+	b=SDuNY8HSfabQryV69KpH9E1RPo2OZhXcpu9Lv2b4+aSGleroYLFowbJ8l86Vw38hT6gJ
+	 X1G41k+5OCQKOeYIJM4m8cpZ/8HEuuTUaWJq+fkaOZYA/Xf7QZpxKqRXa5iWL47zs/IMS
+	 vTHnpNE6DoyrRRQzoD7cxaat0hQWfKzOpCkJKC9qtxvn33GcNgXrjbE0RAmhwq2BZejsc
+	 G/wmfY70fu00Z3bL2/la9Gwhk4ou8BoN+EALPPhgX4ZDwDHPSVlL4gqpoJ04lrmK7ALvE
+	 CMwlyYl1Ce2c/+ReRpIBmYpXOvnfoTYv/AGd8lCqM3PMMwebfLbiLCckeW1Ofr3W0TA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797618270;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797618272;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=V14QB5JcHfrmfRjmFI7cINsklFQu962JtutVVH7B9jQ=;
-	b=HRBeGVmLo4LUE3dpNdu6Un1ciNuCOju5DplZAoM7wiz0C/9uOT70lv8+JRUyRKAoM/WP
-	 HeVFL/nyT8dHzzmD40YJrvz8tsfJhXI2RMS394IwhMNqv8sGzwavEDgfd0DSb2jmUpnAL
-	 u1SSS6xLJ2WZf/kYDd+ggPbSFNYzT8YZ1DWVBDxWz9mhq0wvEsgccTpiFJPCWlpDxLqg3
-	 gHSCuDzRD4qK5mNnARfeiRppAT6WVkG7KR6t61l7S2pbDrpSF64lBfdxmZxlkPX5B+vmC
-	 NQbGDgNuS/IqHdIPiIgBQQ/jjUxlFPwAga4y+TfgyNEGc1/Zlxz9R/YVVh6qSlwh7MQ==
+	bh=j7C0f4pc0A1EOL9hhfLvmyQFke9fLPA2kZkNYsQWpk0=;
+	b=HT7FeSsGMiFP86V2GW0QisdA2QouGG5YxnW0/vdgJEj1fZhjSNsuvo7GhIu46kUVjjRF
+	 984Ua5YKiuz1dLl+TKvCS6HqgfLdIqzOOOYm41Pay8Ach9miftkypLGn/Mqi9JD2hFDUQ
+	 qxqCQ2+JCZIZz7vgCmkiSv2k3HOrLKC64D566j3tpI8vdaD+OB1SRdBHJvcQjX0Q3tCxC
+	 yKNgLeMIQqPirlj+TV+pMI6QQhW1QfCRRiX+AMrEXxLZjW/Euf/y9PfYb+8iUY7NjbM2j
+	 pxw/KxsqX3ZYu3FBnSjbyNxjAHibzKKWhxIzPmSRYrP5vvmvA7rUmOrR6u+nvsfvXng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=yuzi.co;
 	spf=pass smtp.mailfrom=yuzifovich.name;
-	dkim=pass header.d=yuzi.co header.i=@yuzi.co header.a=rsa-sha256 header.s=google header.b=W8QvBRuO;
+	dkim=pass header.d=yuzi.co header.i=@yuzi.co header.a=rsa-sha256 header.s=google header.b=c4qg6Z3V;
 	arc=none smtp.remote-ip=209.85.128.54
 Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0611B606A693
-	for <sophgo@lists.linux.dev>; Fri, 18 Dec 2026 18:24:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0611B606A693
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EEF1606A32F
+	for <sophgo@lists.linux.dev>; Fri, 18 Dec 2026 18:24:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7EEF1606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=yuzi.co
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yuzifovich.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=yuzi.co header.i=@yuzi.co header.a=rsa-sha256 header.s=google header.b=W8QvBRuO
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bd8494aa62so19684295e9.2
-        for <sophgo@lists.linux.dev>; Fri, 18 Dec 2026 10:24:29 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=yuzi.co header.i=@yuzi.co header.a=rsa-sha256 header.s=google header.b=c4qg6Z3V
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so20417835e9.2
+        for <sophgo@lists.linux.dev>; Fri, 18 Dec 2026 10:24:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=yuzi.co; s=google; t=1797618268; x=1798223068; darn=lists.linux.dev;
+        d=yuzi.co; s=google; t=1797618270; x=1798223070; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=V14QB5JcHfrmfRjmFI7cINsklFQu962JtutVVH7B9jQ=;
-        b=W8QvBRuOvfqbXPcv+dXYd3nOtNnW325fXOKRrY9PuKIP934MZbQhJGzCiZChHf9Wyx
-         FyTZo4ehdLVS+8fz1s8wUfDKHAgoVrK/Jqx828Cq3N6D9IzKFaC0luJJSJjKOWzaHMaa
-         Jv4ruk3V8kTBjDC9HQCfhh6DLyuKqetbIB41M=
+        bh=j7C0f4pc0A1EOL9hhfLvmyQFke9fLPA2kZkNYsQWpk0=;
+        b=c4qg6Z3VZoluePuhBxg0DbAzx2yZy7ZkUbSBMtcdOjUTyIzDarziG1cidLwl71bbOP
+         bvHBsJwZLVmMPj63bnU/YCnD66JRa38dt+KU+1zkipX1quugFg9lCOvWdI2KzOXal63R
+         S08MJDMoWJEIgtD5U6ensHGTaylOCrHusyIcg=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797618268; x=1798223068;
+        d=1e100.net; s=20260707; t=1797618270; x=1798223070;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=V14QB5JcHfrmfRjmFI7cINsklFQu962JtutVVH7B9jQ=;
-        b=HjdtccXh4KacAc01rKDmy+TlWtnBoTUgX8QSzw8dTrRx9TCOMvuki2j1bvndyQzV+m
-         JVfKTl/mTLyyRijAwdo8WMA2LjU9hNTx2b4xH6WYFxDroSJwXbKom4/3ZUwcNlm+Z6pO
-         FhH2IIxBLInIPVYpi/IeC5utvMm53U068znji2HaT4r+LSmhELqYAftuobKxbqR8YnAN
-         GgMUJSm9YLGqPMBZYq6msLTNrcHT4zdGgmeqotkMpQLpoJLYVOWJ8S1+4nHSDsl2Z/Nh
-         QT9QgnXsGj2Pv9fbxKziVoH1BwfOlR0/c6T5I9MIjeP7UZ9wWiIwdyu4Nt41aS501/HW
-         ll/Q==
-X-Forwarded-Encrypted: i=1; AL+hErFcLjpeAPYWjgwJuDNCWhmpeCZCBxZ+SwPPq6wRExbwNkA87jtEXuRrEMUU1hyMl64uIt/t/ek=@lists.linux.dev
-X-Gm-Message-State: AB4q+uEIRJbMViBKOOIxLbFaMq8i75pZnWtbcCYhw+ibOCtDjs54ygRm
-	MFWzIM4eq0Fo07urgPJlpp89lgyXQeaoXk3AqWdXzFOOihnPCQTYOs53Sss/kvQNCwI=
-X-Gm-Gg: AZFdTZcbGgTmOIRp82IzQDWW2AIf7uccm1PvEQ04ii/mgQJdu0X2vfL2P3MAjl6JP8J
-	5Wu9lM4prpQF4ghzF95WE0alu9YhlD1lZXjUx7W1CpwUcf4OnEVZOfRmcSsVJwmGJ+Uf7Ik4qop
-	oZb5sSjV1Srr0YrfoKIvWWtuGaYrOX35FQ9lKHARTCLfONZi/8MEK8EblpgVAiT/sRF8u5F40SB
-	gmSX7zjhbdfw9GXWI7ezhQQkQ4SO+UBzVpAKK7QA8+HbIAcrUgCEF8ZJ+j8kFFy608kvBiht8hf
-	W4AATKcBTOnG9v27VExyrKpIN2pXpqiTw6xTImtAbQtPzVcg77oqylmoMsjBJ3XdBvbJbVF3nUN
-	xIh5E4C2+DNHu1R8TPXX4Ch7mbrpuGuolkt9mhyQe0K4byt+tpn/yATIDj6hXv8Tux5LRbq8peg
-	INiUwYBxO9CirOKZ0ugCkgyOQDJuYpPbuh8XaJ79AbNE97QgXnpeUH7gD5OkDjX0OM8QuhwUI7i
-	96kLP2KsRwRYH1A+EHPwC9RapM51iqzz6uPrci5Nee3P+XT5Tx02aBq5p9J9ZsfKee7vIMAQ6gM
-	yXJImCVTJ92oM4R8U+Jg1Tc2gEX/uxLa8I6u0EXERHDHiRQE632tQqQpOgFoEmb45BCIPrR6HzX
-	Yx7W7ASu3/Jm9W/Pdpwi7BDNlIjq0/Gd7PWSGQGgNnBjKU5ocXx1XB7l30TrR1mMSDN4bXU+53n
-	UpoCe/ROCHvzTHEJbNH/1xM0eiSOgvHFVbsg0fyoOstQs=
-X-Received: by 2002:a05:600c:630f:b0:4bd:993d:39e7 with SMTP id 5b1f17b1804b1-4bd9e0aea58mr123800525e9.9.1797618268528;
-        Fri, 18 Dec 2026 10:24:28 -0800 (PST)
+        bh=j7C0f4pc0A1EOL9hhfLvmyQFke9fLPA2kZkNYsQWpk0=;
+        b=VDjj7phn/Thl6IpUJMLa8FaM0iPvvNR+1eWiHyotm22INSutQ3UJ5plyz1lLVC4xzL
+         JTshrJ6Qfs1KPqVUoHov2S5J82TkfgQ/fqc1yjSJNQDpkX1DYU5jYzgDB1U4ACJqsrR7
+         UR4J61YUF7N44NJYI+MumUKrNAltjqyCviDgJHjTaiVF24WWF7eIrqhJbZ+oNhuGvzm1
+         nIruFADOaXMy7NmHphVZjngQF6nyK28DboAVeJG3+ttDwY6ghPMRIxYdP0gBd/qZHAFW
+         Blq+0a4VVIntmxgIWarN17UZDlfKp9qVBr0BnzWeU+UHQusYdEM1KsO6uqmQmyXusLOF
+         PzRw==
+X-Forwarded-Encrypted: i=1; AL+hErEu6oZ1u0xFtDt0688RZU0sCZ9N5wCUwW6DTHr6djOmll54cC5fU1Lmfeg4n5bIST80vVabeqc=@lists.linux.dev
+X-Gm-Message-State: AB4q+uEfQwF6LZap/i6DquBT0lKQD3o/qyEz9fKFHyLdBbLVY0WZZKRM
+	HPJg+6pFLNRxP2LY4+IdF++YjLWST6OEULU5mEL1M4gJ89W5rRpoRt8rD3IFTKikB7Y=
+X-Gm-Gg: AZFdTZcSoBV6tyVdLFDs0OUdtb+a0IQ6eYAfMNwQJfXEAcNN5ngQ2CXb1TlQN6nz/q3
+	0M/B08J8UJ5bjH+IJkCVB3qjIhz9S9pxKFgFTPlxixOGJb8VvgdnpNBOK6ycWJyTqwwgSDxG8k0
+	vpbbvp5yvoAXgZVcMA/okMOwxO9u49VN4Ue3f6bDa+sxL6xmhSIjtTlE5pSQ6K47IBSet0AwLaY
+	6SY+Le43vBCXNOYNYaIzyl/xKSPXv1yxWd1ampR4DOhsutYlswkcbrNy4RLGug4ygA/BS8g1jcN
+	vg0AwiZ0X73K1eHOz0O9Le99WKtlHU/CjHZswyEVpqbWHvE1x+IPJx19R3pLhDMyVNtI4Y7iceY
+	NE6QmTsIPCD65upy2SyT47twsJ2Mi7rHP94Dh2ReDZDKUp0cZVcLjh02PRAlzflT2gbhJFaIKWR
+	Ub0yMzUJjmzdrRlLV8Anxe3ZlKWaI2u3i6y+qadO2a4y7h+QAp41/b/6tmbfsrDzofsDLK1xSPA
+	q/uJnYSpuXsX5mfTTuMgFgWFRF147i+YHdvjdx4USWdvYOec4q8ELGDWuEDyIkCvuM/qJLl8U2T
+	nBt/bEMkHjEeyqRxo0YRVmN+h5ldw2AHxB2m6akkZl3sVGlZSfEoZYWjqUlyPrrqHPvglDa+5id
+	upUP4SUvpVWC6zdtgPjHGJ72l7hwXQmZ0M3EH5gvuxWaoEIASAmihIhpaYITMXxfV0kDBAWB6re
+	1SI9yDcaM4UPVGlxNdHkiYAe4UG7QORESc5YrDjTU0OR8=
+X-Received: by 2002:a05:600c:848a:b0:4bd:98bf:d9b3 with SMTP id 5b1f17b1804b1-4bd9e0de1f4mr127965295e9.26.1797618269922;
+        Fri, 18 Dec 2026 10:24:29 -0800 (PST)
 Received: from terra ([78.83.170.221])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2c30f5sm11211275e9.11.2026.12.18.10.24.27
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2c30f5sm11211275e9.11.2026.12.18.10.24.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 10:24:28 -0800 (PST)
+        Fri, 18 Dec 2026 10:24:29 -0800 (PST)
 From: Vadim Yuzifovich <vadim@yuzi.co>
 To: Thinh.Nguyen@synopsys.com,
 	gregkh@linuxfoundation.org
@@ -85,9 +85,9 @@ Cc: linux-usb@vger.kernel.org,
 	chenyou910331@gmail.com,
 	inochiama@gmail.com,
 	sophgo@lists.linux.dev
-Subject: [PATCH v5 3/5] usb: dwc2: gadget: mark completed isoc OUT descriptors host busy
-Date: Fri, 18 Dec 2026 20:24:19 +0200
-Message-ID: <20261218182422.49650-4-vadim@yuzi.co>
+Subject: [PATCH v5 4/5] usb: dwc2: gadget: restart descriptor DMA isoc OUT endpoints after BNA
+Date: Fri, 18 Dec 2026 20:24:20 +0200
+Message-ID: <20261218182422.49650-5-vadim@yuzi.co>
 X-Mailer: git-send-email 2.56.1.windows.1
 In-Reply-To: <20261218182422.49650-1-vadim@yuzi.co>
 References: <20261218182422.49650-1-vadim@yuzi.co>
@@ -102,45 +102,283 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-dwc2_gadget_complete_isoc_request_ddma() walks the ring from
-compl_desc while descriptors read DMA done, and leaves them that way.
-A descriptor is written again only when a request is queued into it, so
-after a lap of the ring the loop can reach a descriptor still marked
-done from the previous lap. Today that happens when the queue has run
-empty, and the loop stops with "ISOC EP queue empty". Once a request
-can be queued while the chain is stopped, as the next patch does for a
-BNA restart, the loop would give that request back with the status of
-an old packet.
+In descriptor DMA mode the core disables an isochronous OUT endpoint
+and raises BNA when a packet arrives for a descriptor that is not host
+ready, for example when the function was late queueing requests or
+interrupts were held off for a few milliseconds. The BNA handler flushes
+the Rx FIFO, gives back the request at the head of the queue empty, and
+leaves the endpoint to be started again by the next OUT token interrupt.
 
-Mark an OUT descriptor host busy before its request is given back.
-Isochronous IN is left as it is.
+On a Sophgo SG2002 (DWC_otg 4.20a) that endpoint never comes back:
+- The core holds the packet that met the BNA, does not raise OUT token
+  interrupts, and raises BNA again as fast as the handler clears it.
+- The Rx FIFO flush does not release the held packet, and with OUT
+  traffic going on it can leave the core with an Rx FIFO it no longer
+  drains.
+- While the packet is held, the Rx FIFO that all OUT endpoints share is
+  blocked: control transfers on EP0 and bulk OUT stall until the host
+  resets the port.
+The core does write a held packet to descriptor 0 as soon as that is
+host ready, with the endpoint still disabled.
 
+Restart the endpoint from the BNA handler instead: NAK it, give back the
+requests whose packets arrived before the BNA, drop the packets the core
+holds by offering descriptor 0 with a scratch buffer until none takes it
+for 25 us (200 us at most), then build the chain again from the queue
+and enable it. If the drain times out, leave the endpoint to the next
+BNA or OUT token interrupt. With nothing queued the endpoint stays
+disabled and NAKed until the next OUT token after a request is queued,
+as for a new stream. A BNA seen while the endpoint is still enabled is
+ignored; the next BNA or OUT token interrupt restarts it.
+
+Packets the core held at the BNA are dropped, as an isochronous
+transfer allows.
+
+Fixes: 729cac693eec ("usb: dwc2: Change ISOC DDMA flow")
 Signed-off-by: Vadim Yuzifovich <vadim@yuzi.co>
 ---
- drivers/usb/dwc2/gadget.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ drivers/usb/dwc2/core.h   |   6 ++
+ drivers/usb/dwc2/gadget.c | 169 ++++++++++++++++++++++++++++++++++++--
+ 2 files changed, 169 insertions(+), 6 deletions(-)
 
+diff --git a/drivers/usb/dwc2/core.h b/drivers/usb/dwc2/core.h
+index 1495bc75447d..283a8843de48 100644
+--- a/drivers/usb/dwc2/core.h
++++ b/drivers/usb/dwc2/core.h
+@@ -107,6 +107,9 @@ struct dwc2_hsotg_req;
+  * @size_loaded: The last loaded size for DxEPTSIZE for periodic IN
+  * @target_frame: Targeted frame num to setup next ISOC transfer
+  * @frame_overrun: Indicates SOF number overrun in DSTS
++ * @isoc_out_drain: Buffer that a descriptor DMA isochronous OUT endpoint
++ *                  stopped by a BNA drops the packets it holds into.
++ * @isoc_out_drain_dma: The DMA address of @isoc_out_drain.
+  *
+  * This is the driver's state for each registered endpoint, allowing it
+  * to keep track of transactions that need doing. Each endpoint has a
+@@ -153,6 +156,9 @@ struct dwc2_hsotg_ep {
+ 	struct dwc2_dma_desc	*desc_list;
+ 	u8			desc_count;
+ 
++	void			*isoc_out_drain;
++	dma_addr_t		isoc_out_drain_dma;
++
+ 	unsigned int		next_desc;
+ 	unsigned int		compl_desc;
+ 
 diff --git a/drivers/usb/dwc2/gadget.c b/drivers/usb/dwc2/gadget.c
-index 4440dc4542f6..970e98e0865d 100644
+index 970e98e0865d..3399931693f8 100644
 --- a/drivers/usb/dwc2/gadget.c
 +++ b/drivers/usb/dwc2/gadget.c
-@@ -2253,6 +2253,16 @@ static void dwc2_gadget_complete_isoc_request_ddma(struct dwc2_hsotg_ep *hs_ep)
- 				DEV_DMA_ISOC_FRNUM_SHIFT;
- 		}
+@@ -21,6 +21,7 @@
+ #include <linux/seq_file.h>
+ #include <linux/delay.h>
+ #include <linux/io.h>
++#include <linux/iopoll.h>
+ #include <linux/slab.h>
  
-+		/*
-+		 * Left as DMA done, an OUT descriptor would be taken for a
-+		 * completion once more when the loop reaches it on the next
-+		 * lap of the ring before it is filled again.
-+		 */
-+		if (!hs_ep->dir_in)
-+			WRITE_ONCE(hs_ep->desc_list[hs_ep->compl_desc].status,
-+				   DEV_DMA_BUFF_STS_HBUSY <<
-+				   DEV_DMA_BUFF_STS_SHIFT);
+ #include <linux/usb/ch9.h>
+@@ -2272,21 +2273,153 @@ static void dwc2_gadget_complete_isoc_request_ddma(struct dwc2_hsotg_ep *hs_ep)
+ 	}
+ }
+ 
++/* Isochronous packets are 1024 bytes at most. */
++#define DWC2_ISOC_OUT_DRAIN_SIZE	1024
++/* A drain ends after this long without a packet; 1024 bytes take 17 us. */
++#define DWC2_ISOC_OUT_DRAIN_IDLE_US	25
++/* The longest the core may take to write a packet it took a descriptor for. */
++#define DWC2_ISOC_OUT_DRAIN_WRITE_US	100
++/* The longest a drain runs from the interrupt handler. */
++#define DWC2_ISOC_OUT_DRAIN_US		200
 +
- 		dwc2_hsotg_complete_request(hsotg, hs_ep, hs_req, 0);
++static u32 dwc2_gadget_desc_buff_sts(struct dwc2_dma_desc *desc)
++{
++	return (READ_ONCE(desc->status) & DEV_DMA_BUFF_STS_MASK) >>
++	       DEV_DMA_BUFF_STS_SHIFT;
++}
++
++/*
++ * dwc2_gadget_isoc_out_drain - drop the packets that a stopped descriptor DMA
++ * isochronous OUT endpoint holds.
++ * @hs_ep: The endpoint, disabled and NAKed.
++ * @timeout_us: The longest the drain may run.
++ *
++ * A packet that meets a descriptor that is not host ready stays with the
++ * core, at the head of the Rx FIFO that all OUT endpoints share, and so do
++ * packets that arrived before the NAK took effect. Control transfers on EP0
++ * and bulk OUT transfers stall behind them. The core writes such a packet to
++ * descriptor 0 as soon as that is host ready, even with the endpoint
++ * disabled. So offer descriptor 0 with a scratch buffer until no packet takes
++ * it for DWC2_ISOC_OUT_DRAIN_IDLE_US.
++ *
++ * Descriptor 0 is host busy afterwards, unless the core took it and did not
++ * write it back in time.
++ *
++ * Return: 0 if drained, -ETIMEDOUT if not.
++ */
++static int dwc2_gadget_isoc_out_drain(struct dwc2_hsotg_ep *hs_ep,
++				      unsigned int timeout_us)
++{
++	struct dwc2_hsotg *hsotg = hs_ep->parent;
++	struct dwc2_dma_desc *desc = &hs_ep->desc_list[0];
++	u32 len = min_t(u32, hs_ep->ep.maxpacket, DWC2_ISOC_OUT_DRAIN_SIZE);
++	u32 hbusy = DEV_DMA_BUFF_STS_HBUSY << DEV_DMA_BUFF_STS_SHIFT;
++	ktime_t end = ktime_add_us(ktime_get(), timeout_us);
++	u32 mask = 0;
++	u32 sts;
++
++	dwc2_gadget_get_desc_params(hs_ep, &mask);
++	do {
++		WRITE_ONCE(desc->status, hbusy);
++		desc->buf = hs_ep->isoc_out_drain_dma;
++		dwc2_writel(hsotg, hs_ep->desc_list_dma, DOEPDMA(hs_ep->index));
++		/* The chain address goes out before the descriptor is ready. */
++		wmb();
++		WRITE_ONCE(desc->status, DEV_DMA_L |
++			   ((len << DEV_DMA_NBYTES_SHIFT) & mask) |
++			   DEV_DMA_BUFF_STS_HREADY << DEV_DMA_BUFF_STS_SHIFT);
++
++		if (read_poll_timeout_atomic(dwc2_gadget_desc_buff_sts, sts,
++					     sts != DEV_DMA_BUFF_STS_HREADY, 1,
++					     DWC2_ISOC_OUT_DRAIN_IDLE_US, false,
++					     desc)) {
++			WRITE_ONCE(desc->status, hbusy);
++			return 0;
++		}
++
++		if (read_poll_timeout_atomic(dwc2_gadget_desc_buff_sts, sts,
++					     sts == DEV_DMA_BUFF_STS_DMADONE, 1,
++					     DWC2_ISOC_OUT_DRAIN_WRITE_US, false,
++					     desc)) {
++			dev_warn_ratelimited(hsotg->dev,
++					     "%s: dropped packet not written\n",
++					     hs_ep->ep.name);
++			return -ETIMEDOUT;
++		}
++	} while (ktime_before(ktime_get(), end));
++
++	WRITE_ONCE(desc->status, hbusy);
++	dev_warn_ratelimited(hsotg->dev, "%s: packets left after %u us\n",
++			     hs_ep->ep.name, timeout_us);
++	return -ETIMEDOUT;
++}
++
++/*
++ * dwc2_gadget_isoc_out_restart - restart a descriptor DMA isochronous OUT
++ * endpoint that the core disabled on a BNA.
++ * @hs_ep: The endpoint, disabled.
++ *
++ * The core disables an isochronous OUT endpoint and raises BNA when a packet
++ * meets a descriptor that is not host ready, usually because the function
++ * did not queue requests in time. It holds that packet and raises BNA again
++ * until the packet is written somewhere.
++ *
++ * Give back the requests whose packets arrived before the BNA, drop the
++ * packets the core holds, and build the chain again from the queue. With
++ * nothing queued, the endpoint stays disabled and NAKed, and the first OUT
++ * token after a request is queued starts it, as for a new stream.
++ */
++static void dwc2_gadget_isoc_out_restart(struct dwc2_hsotg_ep *hs_ep)
++{
++	struct dwc2_hsotg *hsotg = hs_ep->parent;
++	u32 epctl_reg = DOEPCTL(hs_ep->index);
++	bool running = hs_ep->target_frame != TARGET_FRAME_INITIAL;
++
++	dwc2_writel(hsotg, dwc2_readl(hsotg, epctl_reg) | DXEPCTL_SNAK,
++		    epctl_reg);
++
++	/* A request queued from a completion below only goes to the queue. */
++	hs_ep->target_frame = TARGET_FRAME_INITIAL;
++	if (running)
++		dwc2_gadget_complete_isoc_request_ddma(hs_ep);
++	hs_ep->next_desc = 0;
++	hs_ep->compl_desc = 0;
++
++	/*
++	 * Descriptor 0 may still be the core's: do not give it a request
++	 * here. The next BNA or OUT token interrupt starts the endpoint.
++	 */
++	if (dwc2_gadget_isoc_out_drain(hs_ep, DWC2_ISOC_OUT_DRAIN_US))
++		return;
++
++	if (list_empty(&hs_ep->queue))
++		return;
++	hs_ep->target_frame = dwc2_hsotg_read_frameno(hsotg);
++	dwc2_gadget_start_isoc_ddma(hs_ep);
++}
++
+ /*
+  * dwc2_gadget_handle_isoc_bna - handle BNA interrupt for ISOC.
+  * @hs_ep: The isochronous endpoint.
+  *
+- * If EP ISOC OUT then need to flush RX FIFO to remove source of BNA
+- * interrupt. Reset target frame and next_desc to allow to start
+- * ISOC's on NAK interrupt for IN direction or on OUTTKNEPDIS
+- * interrupt for OUT direction.
++ * Restart an OUT endpoint, see dwc2_gadget_isoc_out_restart(). A BNA seen
++ * with the endpoint enabled was latched before an earlier restart, or the
++ * core has not disabled the endpoint yet; the next BNA or OUT token
++ * interrupt restarts it then.
++ *
++ * For IN, give back the request that met the BNA and reset target frame and
++ * next_desc, to start again on the next NAK interrupt.
+  */
+ static void dwc2_gadget_handle_isoc_bna(struct dwc2_hsotg_ep *hs_ep)
+ {
+ 	struct dwc2_hsotg *hsotg = hs_ep->parent;
  
- 		hs_ep->compl_desc++;
+-	if (!hs_ep->dir_in)
+-		dwc2_flush_rx_fifo(hsotg);
++	if (!hs_ep->dir_in) {
++		if (!(dwc2_readl(hsotg, DOEPCTL(hs_ep->index)) & DXEPCTL_EPENA))
++			dwc2_gadget_isoc_out_restart(hs_ep);
++		return;
++	}
++
+ 	dwc2_hsotg_complete_request(hsotg, hs_ep, get_ep_head(hs_ep), 0);
+ 
+ 	hs_ep->target_frame = TARGET_FRAME_INITIAL;
+@@ -2966,10 +3099,20 @@ static void dwc2_gadget_handle_out_token_ep_disabled(struct dwc2_hsotg_ep *ep)
+ 		return;
+ 
+ 	if (using_desc_dma(hsotg)) {
++		if (dwc2_readl(hsotg, DOEPCTL(ep->index)) & DXEPCTL_EPENA)
++			return;
++
+ 		if (ep->target_frame == TARGET_FRAME_INITIAL) {
+ 			/* Start first ISO Out */
+ 			ep->target_frame = hsotg->frame_number;
+ 			dwc2_gadget_start_isoc_ddma(ep);
++		} else {
++			/*
++			 * A chain was started but the endpoint is disabled:
++			 * the core stopped it on a BNA that was seen with the
++			 * endpoint still enabled.
++			 */
++			dwc2_gadget_isoc_out_restart(ep);
+ 		}
+ 		return;
+ 	}
+@@ -4184,6 +4327,20 @@ static int dwc2_hsotg_ep_enable(struct usb_ep *ep,
+ 	else
+ 		desc_num = MAX_DMA_DESC_NUM_GENERIC;
+ 
++	/*
++	 * See dwc2_gadget_isoc_out_drain(). Allocated before the descriptor
++	 * chain, which the error path below frees.
++	 */
++	if (using_desc_dma(hsotg) && ep_type == USB_ENDPOINT_XFER_ISOC &&
++	    !dir_in && !hs_ep->isoc_out_drain) {
++		hs_ep->isoc_out_drain =
++			dmam_alloc_coherent(hsotg->dev, DWC2_ISOC_OUT_DRAIN_SIZE,
++					    &hs_ep->isoc_out_drain_dma,
++					    GFP_ATOMIC);
++		if (!hs_ep->isoc_out_drain)
++			return -ENOMEM;
++	}
++
+ 	/* Allocate DMA descriptor chain for non-ctrl endpoints */
+ 	if (using_desc_dma(hsotg) && !hs_ep->desc_list) {
+ 		hs_ep->desc_list = dmam_alloc_coherent(hsotg->dev,
 -- 
 2.56.1.windows.1
 
