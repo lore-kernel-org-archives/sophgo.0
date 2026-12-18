@@ -1,100 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.180
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797615329;
-	b=KyezkRMekbcsqrfSHNPj4c1n3Fc0wL2RvWwvRQOC68gtts8WlkOlGHiAw59cM/gX5EDE
-	 hCxGFFg3jB3IwP31vVd+47aRqMzyD8REfDEZI+QM2xM0dKcFPnx5SrVv1dvR73eQJL1oC
-	 nQBpu0e9/SCbb0hY3tZk4dFFD0ahRUojAdt7H4XthexYf7iT4Xf0eHMB7h08oxTdEi7Cp
-	 OaIJttouppfT9R/qUBLyHCt7PdPq7TepR6hyzzbc0iq58/M/8iC8tWEBvp2Uyu0FmzDTM
-	 2LCd5cSvVNuZ25Lu+8sG10Dilg5oXA9jC/v8XzD4V9R3ek8CV4eYf0EUnOKpRAoLC+A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797615329;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797618267;
+	b=g9efqi14VAowaktBQ6ItBxW7Va9FFjNkema7J/VTzwTBIMFaAQCmTGnKipu1pKKXU7My
+	 u6kDwZXpl3XF/xSu5xTlosHJmR2lx+EpubeFJUTPnoVP0Dfq0H4K4l3mioKCDmnlDM4qi
+	 ZoEIvH8gEkQZdec9u4tHOy7wwMzcJNqcx23gIamEQqTg9f6YHw6/XosgBXnkWU3pUKyPu
+	 4cczhB8TgdLYEWGBUIgDP5HRZVPDNnaQpPmQhM13oCbhcuwXaksgCRWWy2kAI/5QprsDk
+	 I1lxpyhIjGtmj7CqSB4rnAK+IT2r4CoysuHhnT+H5qXGmjP6uFkiCQMbRtdZS7hX5jQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797618267;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=0dsW1GeqxxDSso1CnwznTg9zckBCFEs1sq/Q0bh9L4w=;
-	b=1Eig33toWWzrDKtCH7cMo2NxP0ADoOIyyodbsSj82upT9oK4kJmeY2DiasQRHEn6qNgg
-	 KAR3OFgCmdqxAOfTNQKjj+Zr7tX/6U2gRBT7LYJ9OME7y2XlyL24bAAtas1w4E+xLeuTB
-	 FvgzhZP4TxQ3Sv+9l64jcpXCf7e2QOEBD/OF3Wn0TRSMvqCfcV+AY+cYTyRVNh00jM/yE
-	 M4ttOB/+8pgUsQFewUTce9iNSCdUChVlCQlg9hdTIq/gRLNxrM3xUXTe62NY8eB3KCdIX
-	 hp8IW9FAkT2ZxYvFpK0TYFpFiHHZcjcRqVbQQYBnN1x7ZsQ7yGy6ZIl7MooBNX8mijg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yzWZiz+9;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.180
-Received: from mail-lj1-f180.google.com (mail-lj1-f180.google.com [209.85.208.180])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=e6NLxj5vgW0CwiPQf+9XPm84pJhty4WlYBIn0VMPAaY=;
+	b=AoKV4NLdtBNejzQ6+Qh8k+jGfmjOqkqG+zkVaWThW2zpJkNc0IwyDQ8OenAmoAJwBuk8
+	 x8FrTpZMD9XGGGea6IOgCs6lteSqgukNIA4pK7UJNq/yDSpyRKlEwTiMJovYPIcNLmUJh
+	 PwsJNDQuEKwFXa8/3RvUbmmPnFNNkxTEXo27zAOQUUqT1aSfPx6C7Nga79AjYbTehfje8
+	 AnnE0IhikieSAyVZdKfycDqI7u3c9rqnCnQDxJdSUqwtGEBicJ+AKkZM/+c3ydB4x94A4
+	 nIaGowlPXVpWEmwKwShXA90ROiXOODq1xu1M295fu/ZksnjpmIVm3tiT+rhj/RHTXrg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=yuzi.co;
+	spf=pass smtp.mailfrom=yuzifovich.name;
+	dkim=pass header.d=yuzi.co header.i=@yuzi.co header.a=rsa-sha256 header.s=google header.b="FD4j/7Nt";
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E8A2606A32E
-	for <sophgo@lists.linux.dev>; Fri, 18 Dec 2026 17:35:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E8A2606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C1F1606A32F
+	for <sophgo@lists.linux.dev>; Fri, 18 Dec 2026 18:24:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C1F1606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=yuzi.co
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yuzifovich.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yzWZiz+9
-Received: by mail-lj1-f180.google.com with SMTP id 38308e7fff4ca-3bc583ed90bso2130311fa.2
-        for <sophgo@lists.linux.dev>; Fri, 18 Dec 2026 09:35:29 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797615327; cv=none;
-        d=google.com; s=arc-20260327;
-        b=HkkOotEnjdhS/fJlh4bnYTILIaZqF8zcHHV8Zud8oHjug6BzBzzcKw8dfhA6EzohUV
-         4NF09d5fkThEpuAmbrhDVX5xRz4LO2GBMAfYVmF+v+1dBbVm6XPS2dMwMJrG9CA0BWzG
-         zGrUf21KxwYJUVqrLkRdIVDx0o59uhRuWwsLpwLZF59u8dxm/qqjtoGrKEzVqOyPKdpR
-         w7pGq9dz8U1Q0FAGChjn+HtaV6S9dax5uWXJcS7e5m1Fg3LZegqN1gtnJgKDYnYNdDyg
-         LJ6+R8yzH+fqvP7tODhe2JCjaTurtds3rihSeIpaQcF1xqbuw7oHvRYIKF8kCfY6N+zy
-         9heA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=0dsW1GeqxxDSso1CnwznTg9zckBCFEs1sq/Q0bh9L4w=;
-        fh=wvQmDO4lHijPyvHGSZiRkl1p+5zL/V5KX6akdkH/J94=;
-        b=gUdGoE+c6SjXpDDQaijWKgyKld+/jIdqkw8P4qt7O3avZZPLiQRPtra3m3QuGef5tV
-         hwcrba5dd7MwLWEjUTUElpiUkkpw10xXlRsNKh53xpyEMoNlc1FdMlSRzAORzoxXljXq
-         +xohp2Xp5VlFEeRL9mNahAksmfIJN5yhkZeGpQyN8KTbdpqD+CiPi0z1fEvNwTK9y73H
-         I7lCK5ACV2/fOAiWc7DCdd5ac+0DEjVLoVKLKgNr/UnSSiQBNGHOWSCp3rvnIG6o1bR0
-         shgbygRcICabNhKi3nLJGqhl8oX09pzDi7gKImlmeuFPzoePkAK7HXzHTKq2ak5a41y7
-         XSaw==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (1024-bit key) header.d=yuzi.co header.i=@yuzi.co header.a=rsa-sha256 header.s=google header.b=FD4j/7Nt
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4ec2361c706so1388661f8f.3
+        for <sophgo@lists.linux.dev>; Fri, 18 Dec 2026 10:24:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797615327; x=1798220127; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=0dsW1GeqxxDSso1CnwznTg9zckBCFEs1sq/Q0bh9L4w=;
-        b=yzWZiz+9zFlVhWD9zg+2j//89qnzXhnntqrhyqKGaJXVVOj5abNjNJGfr/8r7+qwS8
-         jwm3HffR6RB8KhaGtvUdXOXgJng5buduzWDf+6h4OnLIEfBQRdZhjciT7yTe8NZjwSNA
-         psWImGKr3UT4UdCnxW2Fv+AGqEHsySJzWCvPq6XOqI2AEHJDGGkYs7nnxY0+fAnnz6n1
-         1iafFYMj0FWnOaVocnRgCYeVSsaPE4m9FqwjiNoqPdD0D2opRFUspUPJqvhOPc/AoCoi
-         m0KmySuAV4HsxwU/15i8/4rqC10OJlkIgRzpW0Ml46Mzu6IYMpckO+fLxtCjcjenTFiH
-         zidw==
+        d=yuzi.co; s=google; t=1797618265; x=1798223065; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=e6NLxj5vgW0CwiPQf+9XPm84pJhty4WlYBIn0VMPAaY=;
+        b=FD4j/7NtymQP+DrZQ+rSl1gjU/fPLyDD0P3Y4CBbeWOnZeTmm7v7KzkxBb7vmEV6yR
+         wPidyVoOPq5sjWoGp0OsULc9v8AIIaFj2yS9uR+TIGxGv5Z7U6yTEq8nOOUZ8HxrBKsP
+         TgSFpJX3sskpMTnawfXc2/HtTyMQ9OUNipv24=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797615327; x=1798220127;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=0dsW1GeqxxDSso1CnwznTg9zckBCFEs1sq/Q0bh9L4w=;
-        b=B7YfoCaU6w7AKiu1fNrsR5+p6LUPtitCfTu1Mse6tsbMYaBcOEqJ8F739n+7MOIxn+
-         qzBqsFdy/rBiqBUhfl4708+YrzmqabzPcdhggxhixOzgCnHjI5hb7mBSuUFlE/djlHZn
-         uPIr4+IkCky9JHImnHsnAP4u5he816Mj/GisoRe6P0DL/r/lRABclOkVmBOW1UqhA1He
-         eey0lchBZzKVHKkcc3PryWiQ+ZdjHI/H04faTMjOXBd6hIncUnbpF42OumHoFrJx94A7
-         lS6RWB87V5yc7P7gZjN0WZ27QsYckR2zH2grRwOa7JLfsBgx080pLuMMM5WejeT7UZVb
-         qtPQ==
-X-Forwarded-Encrypted: i=1; AL+hErFBX9IHPgElfjahBSVFQkLg5ULWQxrN6MPiumIrI8gYr6N24x87AuCWKh7V54vTuKKYR3SeHCg=@lists.linux.dev
-X-Gm-Message-State: AB4q+uHw8XVfhQRC+9h4jJP0WW0ikszMhuMnp4FQjJuSfmhcF9qKfe/Z
-	S62p4RA3T6apXlDSyGsBw859kigm3IPMUGrWGySU6pTB93DJH06bc85hkZAjzC2xLdINOzVik1e
-	04wgvOEfqYICNk/tzAUQsdrSBdY8B3Bw=
-X-Gm-Gg: AZFdTZeyF80Z0o+M78zcDkua+VlTNLA5dGBfSUtanQcRHL0BJQXIfz8iH4mXxW5bC0S
-	nC+BI6apIrScJsIMwHR8lInN5s3Y3yM9Jy30aUBRdNrI6TWFRISLJrD/2WjWeV9VnrcIugHVw1p
-	/5DsrS8fsk9EnjKS0Mct7OgrMF/C+5jUfhuQcoBHR9LHQOdVE+qKMiNcs7mNQRw3kN1PNer3Ekg
-	ARbd1VWdS74Y37qeWay6wEupUtmGzppEs525LkQT9XNooJRwiDBD8t6sTN2Y7z01i+qVuSlS8Og
-	qvowe7tJkr320/KXsQ1ewD3claF6w38uY263EZ9YQWuJJixdEKkh6bAogeT1pcNKl/JVUAAQWCG
-	5kR0J2AGSBrj5tsTmHFRDEEyFMhKXHG1B7MM4qdQV7oeEHgHyFddALBSEtWDE90T/E3DxqRcixc
-	J2PITVDuVA5WiI1qtk3yVNaiLxJ12z6HKozotVDVi0Fw==
-X-Received: by 2002:a05:6512:3a94:b0:5c5:1bdc:eb52 with SMTP id
- 2adb3069b0e04-5c55ad94ba8mr1797502e87.2.1797615327315; Fri, 18 Dec 2026
- 09:35:27 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797618265; x=1798223065;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=e6NLxj5vgW0CwiPQf+9XPm84pJhty4WlYBIn0VMPAaY=;
+        b=Lqv87GFEHLjWuW0dQ6kxrLjLnM/nkvMoU/p7/jrWIOSmzaArDZIKV1fvmqXjFkqtsP
+         jgjFLOMnzUvJZQWCHK4QmFbXSfRi4wXh5eXjnzxW+aaCT9SsCBIZH+uJ6tXsLGWebnrt
+         7IUCNjnTwqiortKetaDKkl6qrBLqjykw3kKhH7XDNU+2JO49en8rYYd+vbGzlWpJPLjX
+         6XYEhXU/34qNqKfaz9LTXa/uPTCvTCcgBAO7xDtzo132XP19BR9kQxlUio3SVRFu0Ka7
+         Rk4TjFxXaFkeUnn6DNQMC2CkJNNKBTiBNLbp4G1Tw8DlfolfQGx8RwNETOGmGmAS+Uyi
+         UD3g==
+X-Forwarded-Encrypted: i=1; AL+hErGVUC6T7oDUQL48Vy917ZZG4hbl1b/l/sSvtnoRt+TCL0rTkDGp8TS2GjU2wWE0QI4QEI3OWcI=@lists.linux.dev
+X-Gm-Message-State: AB4q+uHn2yQqkJYfwDoAFfgmGzZvcCYXusRVQVczI06JCfMaruo/jdV/
+	QZ0KlOMhnzd5X6aHPnzIbkuuRgISBXyi/toTX94Tqn4BPc5pv6rLaTWkKP09b7lNVbg=
+X-Gm-Gg: AZFdTZfUmo7a2W+VJfSslxHY1zbtbwjvr00ssVdlO+pXT+nE3s4B8Oe3lQ/uerbNiRA
+	yItIr3DI/MRmynZIX91jXinNWY1z9KnJoXZqYRW+lmSWw/JgiVohK24gvGl+3N9pgDOPKlpKH59
+	nl5QvfKMltpChhGsoM6TT714LCfNs8Q4zv6wplthNDEgJ6tOmMdeuU87F1U9N7sRyXrkApsMslA
+	wgYbe6ebk+xjVRuLyf4MEfAGb7hTZYKLqSGjuWQGo+WYSe+KzZnj3pVReXNa6DzwkY1RIpDtvc+
+	LaU8gYyDTgP8vTloV9Y8iLvSzypw94dWo0gX1/wwegjG5WRDgJj/RK11vlimdxX8/6yw7ircXWZ
+	FzXEOCs1MU/tTm+2RSo2Ekve5RCnOJ0CLwcHsEGVhMavV8QfOzqm7vWlM7QN+PHJuDoiu5iOaYc
+	PNjZZHymOO9J6qYYCN8EdFYNpbgEKYf9ZE4Zm/O172IqY1QlhoMgPJnrssap2w8I6ZrEovtmt/1
+	P/9RC/6m6nKCgHZjO86Uu/RCp4m6nKP0+opEEQ0nrhEsMojrgZhrBTv1ylzlPddkpi3e5OUhw9q
+	EIcyvG89nCucQAItZJxUNMsulA5Da9Zhene2qIpB/RO5HF/xfM6JV+eVorm9319mhzGtsuCSxQS
+	mviZhMuX5j2/c3bifPf568SAbJTDN5NHy1xhrknbPA+K5Ettap4pMWD7K7x9HXxHp3otz1SFyJl
+	o2Y4+wRLUvMvNFgxCZdR9iZYWOHLPu2KvSG5OyiuSIQ88=
+X-Received: by 2002:a05:600c:3f0b:b0:4bc:23a9:d35e with SMTP id 5b1f17b1804b1-4bd9e0efa5amr95607805e9.10.1797618265061;
+        Fri, 18 Dec 2026 10:24:25 -0800 (PST)
+Received: from terra ([78.83.170.221])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2c30f5sm11211275e9.11.2026.12.18.10.24.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 10:24:24 -0800 (PST)
+From: Vadim Yuzifovich <vadim@yuzi.co>
+To: Thinh.Nguyen@synopsys.com,
+	gregkh@linuxfoundation.org
+Cc: linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	chenyou910331@gmail.com,
+	inochiama@gmail.com,
+	sophgo@lists.linux.dev
+Subject: [PATCH v5 0/5] usb: dwc2: gadget: descriptor DMA fixes for BNA
+Date: Fri, 18 Dec 2026 20:24:16 +0200
+Message-ID: <20261218182422.49650-1-vadim@yuzi.co>
+X-Mailer: git-send-email 2.56.1.windows.1
 X-Mailing-List: sophgo@lists.linux.dev
 List-Id: <sophgo.lists.linux.dev>
 List-Post: <mailto:sophgo@lists.linux.dev>
@@ -104,27 +97,100 @@ List-Unsubscribe: <mailto:sophgo+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sophgo+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207060320.56248-1-chenyou910331@gmail.com> <ayHiqiWa-ruEQOgZ@vbox>
-In-Reply-To: <ayHiqiWa-ruEQOgZ@vbox>
-From: =?UTF-8?B?6JGJ5a645L2R?= <chenyou910331@gmail.com>
-Date: Sat, 19 Dec 2026 01:35:15 +0800
-X-Gm-Features: Aa3M54oAyQlGTFQ7F5sQjnT_N-wrYspF_HH3AXz5iRukSYeYSHQj5SSs5_tcTuo
-Message-ID: <CAKspUhKNGUeKeOESnBojwkn35FMd4BizZCWuzU=j4a7QihBfkA@mail.gmail.com>
-Subject: Re: [PATCH v2] usb: dwc2: Skip HCD PHY setup when a role switch is used
-To: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
-Cc: "gregkh@linuxfoundation.org" <gregkh@linuxfoundation.org>, "inochiama@gmail.com" <inochiama@gmail.com>, 
-	"linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>, 
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, 
-	"sophgo@lists.linux.dev" <sophgo@lists.linux.dev>
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 16, 2026, Thinh Nguyen wrote:
-> No, but please address Sashiko's review (only skip for USB_DR_MODE_OTG),
-> and let's wait for Inochi's series to land first.
+On a Sophgo SG2002 (DWC_otg 4.20a) running as a composite gadget with
+descriptor DMA, a BNA on an isochronous OUT endpoint (UAC1) never
+recovers. The core holds the packet that met the BNA and raises BNA
+again and again. The Rx FIFO that all OUT endpoints share stays
+blocked, so EP0 and bulk OUT stall until the host resets the port.
 
-Thanks for checking. In v3 I will only skip for USB_DR_MODE_OTG and
-test a host-only build as well. I will send it once Inochi's series is
-applied.
+Patches 1-3 are small fixes that patch 4 relies on. Patch 4 restarts the
+endpoint after a BNA. It drops the packets the core holds and builds the
+chain again. Patch 5 does the same drain when the endpoint is disabled.
 
-Thanks,
-Chen-Yu
+Mainline turns gadget DMA off on these SoCs, so to try the series there:
+
+  --- a/drivers/usb/dwc2/params.c
+  +++ b/drivers/usb/dwc2/params.c
+  @@ static void dwc2_set_cv1800_params(struct dwc2_hsotg *hsotg)
+   	p->host_dma = false;
+  -	p->g_dma = false;
+  -	p->g_dma_desc = false;
+
+I tested exactly that on the SG2002: drivers/usb/dwc2 from usb-next at
+9357829ac604 with this series, the change above and test hooks that hold
+interrupts off or hold back the function's requests, in a 7.4-rc5
+kernel. UAC1 playback ran from the host throughout. The series applies
+unchanged to today's usb-next; the dwc2 commits since then do not touch
+the isochronous OUT paths.
+
+- 100 rounds of holding back every request (empty queue), 200 interrupt
+  holds of 3 to 40 ms and 5 holds of 3 s. The stream came back at about
+  1009 completions/s after each. The host sent TEST UNIT READY and
+  GET_STATUS on EP0 throughout: 79787 and 47739, none failed, slowest
+  57 ms and 40 ms. 179 of the restarts came from the OUT token handler,
+  after a BNA seen with the endpoint still enabled.
+- 30 stream closes, 3 USB resets and 5 gadget unbinds while the endpoint
+  was stopped, and 15 unbinds with the restart's drain skipped, so that
+  ep_disable found the packet held and drained it. The gadget came back
+  each time.
+- 50 interrupt holds with the drain limited to 1 us: the drain hit the
+  limit 79 times, and the stream came back each time.
+In all, 1206 BNAs, 1061 restarts and 1113 drains. No drain took more
+than one packet or 46 us, and the core always wrote the packet it took.
+
+Chen-Yu tested v2 on a Milk-V Duo 256M and plans to run this version
+there in late January.
+
+Known limits:
+- Only tested on one core. A completion that disables its own endpoint
+  during the restart's giveback is not handled.
+- The drain cannot see a packet the core has fetched descriptor 0 for
+  but not yet written back. If that happens just as the drain ends, the
+  write-back can land on the rebuilt chain, or at ep_disable the packet
+  stays held. I never saw it on the board.
+- A BNA seen while the endpoint still reads enabled is left to the next
+  BNA or OUT token interrupt.
+- Patch 4 no longer flushes the Rx FIFO at a BNA. It relies on the core
+  writing a held packet to descriptor 0 while the endpoint is disabled,
+  as the SG2002 does. I have no other core to check this on.
+
+Changes in v5, after Thinh's review and Sashiko's review of v4 [1]:
+- Patch 1 of v4 split into patches 1-5; changelogs trimmed.
+- Patch 2 of v4 (bulk and interrupt IN restart) left out. It works
+  around descriptors the core reads before the CPU's stores land, and
+  that needs its own look.
+- Isochronous OUT: the packets held at a BNA are dropped, not delivered
+  to the first request. That removes the held-packet wait, the second
+  chain build, the stopped/masked state, the drain retry and
+  disable_count, where most of Sashiko's findings were.
+- The drain uses a ktime deadline and read_poll_timeout_atomic(), and
+  wmb() orders the DOEPDMA write before descriptor 0 is made ready.
+- ep_disable drains an active endpoint that is not enabled, not on a
+  software flag.
+- OUT token handler: check EPENA before restarting.
+
+[1] v4: https://lore.kernel.org/r/20261205130225.341741-1-vadim@yuzi.co
+
+An AI coding assistant (Claude) was used for debugging and for drafting
+the code and the changelogs. The tests ran on real hardware, and I have
+reviewed the patches.
+
+Vadim Yuzifovich (5):
+  usb: dwc2: gadget: write isochronous descriptor status in one store
+  usb: dwc2: gadget: skip per-frame completion on EPDISBLD for DDMA isoc
+    OUT
+  usb: dwc2: gadget: mark completed isoc OUT descriptors host busy
+  usb: dwc2: gadget: restart descriptor DMA isoc OUT endpoints after BNA
+  usb: dwc2: gadget: drain a disabled isoc OUT endpoint on ep_disable
+
+ drivers/usb/dwc2/core.h   |   6 +
+ drivers/usb/dwc2/gadget.c | 235 ++++++++++++++++++++++++++++++++++----
+ 2 files changed, 218 insertions(+), 23 deletions(-)
+
+
+base-commit: e6fe05cfad675ef3c025519e6e5981f7273c6afe
+-- 
+2.56.1.windows.1
+
