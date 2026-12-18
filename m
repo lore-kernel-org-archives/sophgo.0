@@ -1,107 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.52
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797613659;
-	b=dMoOboLY5aRawq5gEJyy3Ap0b/2oiPTumi8X41qRcjVaioQaFkgBgJMBRqgxA1MukgfD
-	 PEDjfPdUgfk0+68h/HRv/JGEcrlh/YaBXobxuiPevPGPmaG0ZMq4VAWpm/f8mLP+zmHsa
-	 3ybB99FBxoYjvKgUnKWye03J2pHhoJmW9YNE9ixGf58oSLW1gy4vdvVngCz3iwlXhlU8P
-	 HCWtoyFvbMd06iaJRRwur6VuuWIfvykOWLF3dJbdKc8x+UnT2UiQ/vl72KfiGHQEuhEUF
-	 Av9wy41FxcS3XrRDFPpr6i0ZVPWuU5+nbDj/TmEMGrp+DidIn6Ct/JoTJm9b6OPXPLA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797613659;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.169
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797615237;
+	b=W+29dDHFFR+9fuOpdE5FLygL46R5SCNIHs0+sNb4F7M6MNH+eb4YKEPYDt7Oand4AQir
+	 NbnMKuaOf788R3y+uKnsuzafNT+QnhcFbT1RDYsypjfJZ7k3OR/soGIKnDmo3S5FiE0dy
+	 7lzonTAtr1tlxkBeSDZnG8W7wwNEIp5gmrsUzOvuPHoXrkDBYxptBGl+Mdw6ac3R4V+Aa
+	 ZmQwbKSax8QM8OVS9BzeqAJ8+SllfOwcfHIUExUqVGKFQjochGGuqIHw33lR1ggn1tF8w
+	 WZ0pptsAoxqkJ0vuXqbNUY8YZUkcyV/So+gzf3dsdcGKDkF8jZXk++W9HJfwP8vRi3Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797615237;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=e0eFSlztLokx9i6RoUlXZ4fxpxyL1Du8kiVtIJueF+c=;
-	b=JaXAzElVYMQr0N6Kjiv+zBrUWcd+Q0Gh1RNHJCOWQ0HZdNGbNx+7ylrDsCn4vxCNkso4
-	 VpKb9T0dwRqHp18CLZGx0dugmdLM5yNo55cKQ2464MFJzdPgUWwkJyLwEP9Pdj0ya7rxI
-	 86LN0CuijaRcuWMFnGc5ccIh1uY8FUg14MAPqYsKZ9rI/crpM7tk/87AOeMpzn3W3DuVH
-	 lXEBioi47t5ZWiovTCSgTHPUmlWZEUMwd4JEC+NysXFRsi0Itjj0DPJft9MsbTECXGBS2
-	 xraXxnJVfGKwqPREs/yqb402MYcNUkysk6TFqQEvVMnTRUX6xRZHVJGPDR4BUDm6NDQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=POXDHT7Q;
-	arc=none smtp.remote-ip=209.85.218.52
-Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com [209.85.218.52])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=3x0UC8fdC51453BXl/4CQvnchjtiU0rVmYacecU/5dA=;
+	b=KzqeeMlnox1FgHtn/65OXxFAjdijIaLyEYuExf/kludzNLb1aQnXL71pESaYSQRqBYoB
+	 Gg0k+l8umX0Wb4muDDnAbub8NhGWSqu50SB9u4suw+FhZ0nfBNi/+oQAcnfZd/AuQjRbQ
+	 Zr8EbBCUNEgLpE17lK5UFzh1aYk07xlpmfKGZV9bM/jV+1rDlJzz0k/lM2Fmre2ZpQdJy
+	 VDAtLUFFcloAJpLIugWG7jFU+hZMksMzL/uW9OoIFUa4a+q7dCdDpg8/QmrXWPV2eNc7b
+	 vZGr5u9mcWa/DnMItuGsUvr8iORSi+kciDo1nE+Se6nxutKEwPb9KVpX+bnf/E9PDnw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a0rmbUkC;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.169
+Received: from mail-lj1-f169.google.com (mail-lj1-f169.google.com [209.85.208.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D64A606A32F
-	for <sophgo@lists.linux.dev>; Fri, 18 Dec 2026 17:07:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D64A606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A99FD606A32E
+	for <sophgo@lists.linux.dev>; Fri, 18 Dec 2026 17:33:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A99FD606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=POXDHT7Q
-Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c56c8410f28so146549566b.0
-        for <sophgo@lists.linux.dev>; Fri, 18 Dec 2026 09:07:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a0rmbUkC
+Received: by mail-lj1-f169.google.com with SMTP id 38308e7fff4ca-3b02cd1853cso2013611fa.2
+        for <sophgo@lists.linux.dev>; Fri, 18 Dec 2026 09:33:56 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797615235; cv=none;
+        d=google.com; s=arc-20260327;
+        b=RemcSWfzq1DXIKME0waR6/ZOKR+rAGnMfqdBbMVnTqt2Ec1JiUA4/8VlkC9XYozdMg
+         48W594jxuJ37IiCLZcinxSbn/YucAqwR/xTkXFue/n5c7D8pmpItWdwNtG5Lde3AXCmq
+         T36zW2IUV/4oIqfbMZ8qyipx2BwY1igd9sBHd9rIUyObb69PO7cskmdm/gVEgCK5RCNn
+         p/aApgBvQl9e2xYIv9SbxlrCkaWhsE4uG2B+SFjGGSCD2br2A6G1enIXDhp7nSSXaRke
+         xv7z++yQcsUGJH2cbOI660ziwA1OEj2T4seGNO4CWG8zGWVBp9J029re0V8/ZqPNW4cC
+         TJOQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=3x0UC8fdC51453BXl/4CQvnchjtiU0rVmYacecU/5dA=;
+        fh=agFFahwYRu5ix++BvoaOL8rgx5C5Y1q1gb79a6Nd5vY=;
+        b=srJnEsfkCPbsxCmwwjmKIriv8lBT+oDmHH0nK2gcDOUWStfGURN7dnupWw/4nQOghu
+         iG6F3BLwhIYB/IJe9QNhO7h9/0/15Kl0sd4mAtqmCrm+t8hKcRzK9SV5B7oWBf1Kd+Dv
+         OeCJ7tsLGLRbJxi/G+dk4lrIkhkTgOev+kJeI48QCj9t7yUhmkvZjiRunTQIdhCmjizy
+         pAjUNOEqnCS0lt4f/MwaBzcFhRwG8ETsV5iyninH/bbyD8nwtx+C+DVWsYLTF43sAkMn
+         qYdowVnD0WGnxeRvQYUAEYEEbYhpgGth6Pnm8B0s4fzPdM+iuRB6FoNoG/Zoea+BN1Yp
+         CIHQ==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797613657; x=1798218457; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=e0eFSlztLokx9i6RoUlXZ4fxpxyL1Du8kiVtIJueF+c=;
-        b=POXDHT7QW4bb5/l8Om/s3S6OxlsFxAs25BddzGgX8cbHxCaEZ4HT6PtC3n/hKQrLqb
-         SkiZRAUHdAtPRMrFF/tMWZ1lB7MDzUpDOzfHiz6di/4+CDNMK6VH/ZkNyIIOZQ594LRD
-         eMXuy/1X5xkvEvgiFGehDTziT94niwJQ9VVDS+jOqrZJEz1sf7i7Qp6XO4oO7PWqCMHU
-         c/xbN31jdpUjwQkz89hiUxPga++mtAPczy9DdGW3F5DMQrkQ5mC+vFbxcjgRHI9KHOuS
-         vwClR3zM1VOyYQRMFCyXtNBp6XOvPXC7VMjlE/s0uxbjFIohNJtxHDiiIVd4NTODbCNC
-         1Ljw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797613657; x=1798218457;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1797615235; x=1798220035; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=e0eFSlztLokx9i6RoUlXZ4fxpxyL1Du8kiVtIJueF+c=;
-        b=eFXL8ZkCELx0Aw/lcl/JQ16DXQ3Cc6UEw//h6YsSYRvkPiaHinBULqks8EjYjfab0g
-         SsbnBRbDsOZFRvMRdGqtepwa5IciIbWSv7TYG8mcN0jnOtfVlaVtOhYpdDPyVei/8clo
-         E1zABHFMrzSvgT4I3Sezy921QU+aYpbdNhpyqJXzxF8Td7hlFAj5Ic0VtKJD1sR8BgpB
-         uz9ELV355FL7CSLIT0nUPOWb29r6C7bjEDXCH8PhSFCElKqggYFbNJz4xGZk1hUWsTf2
-         QQusQkw8LkFyaBuni9DEsN4RMwA7NKdqvp8tPLz7XT5wCWKGIONii298Yn0Ti+F5OuZ1
-         8YLw==
-X-Forwarded-Encrypted: i=1; AL+hErEMBp60wRKRxpJGQwY2pQanLHiGXkRFknvpp7TvPCh/YU/M3DvT9ILT+lHLW5jl5yJcsL0R4gI=@lists.linux.dev
-X-Gm-Message-State: AB4q+uFQylnfgi4GPBvjWJqw+Gj4zOTL3pEgSqR0gOXCk5C3pN+AYTv7
-	1+H9S9L9/C8mt5rgyJ02VVnRb0OhCbuaxjrmbgigTOWrrfj+4XOd0ANwG5AbywuW8go=
-X-Gm-Gg: AZFdTZcIYzB9KjrupsR8T00eZkhB9EF+y/1HVR5FAJ64n6axMTIp5VUMti8M5uAhO6T
-	3Hpnt00oYCeYEQPsleoqm4Ci7Imj/SmwaL6wgUjXX2RDkeswmfeNOyAAX208lQ+EcYiYJdC9lCf
-	omIcOVnQaZY7yaEo6mJZX466308E/0NN4vlLv7+9kPRYoOk2lvsDMaZqKTij/9c30It42z8luN1
-	RsTRBOXlPqVEZTBFLoGMmQg1AZ5goShlbajuc7IZ1pgRWynocI/5SC2UDGY9ZNLeRyZwLV2E089
-	RQcMQrNsO1A07Gd0D2JXGhfPdZaNlbwsKr5CLN+U1c8MdFJjieRhp0MUqeh7IYHZzg1SLy3cuIq
-	OY1SIpHUbkJUIUH23Hz5ycEE5yW9JgTK/SgZ6f2UDW/zCisV2JgtO+3JNsZecPvxACC2825B5P5
-	X3QM1U4CAiXHxcYjWShq/fyUubHSNM0SZOE/ZxpFrGCDxpk1xF2vkIXTeXYl2yeFbfK31b+uzbu
-	kXmu0APMqQhCfJu4L/7P7/FS4cY0ToaM3vSAQTaV++N7YdjXdInHvVfT7beu2zLbsdP9ZbF9BCD
-	yX42OChzf1lJpkkq5JSSRSn/qJ5ox2qbGLEzewdaVr1TUEejhcX4E1t4Kw1jvxZBTDobz8USLue
-	wr3e0/ujbznVtoEQT15FgoOYDL/BZX3anW6kTqg==
-X-Received: by 2002:a17:907:b411:b0:c57:4fd0:69d4 with SMTP id a640c23a62f3a-c5991481757mr37633366b.18.1797613656661;
-        Fri, 18 Dec 2026 09:07:36 -0800 (PST)
-Received: from localhost (p200300f65f125a0810b4c1c0c6828348.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:10b4:c1c0:c682:8348])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5848ad47sm22683388f8f.4.2026.12.18.09.07.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 09:07:35 -0800 (PST)
-Date: Fri, 18 Dec 2026 18:07:33 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-To: Han Gao <gaohan@iscas.ac.cn>
-Cc: Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Chen Wang <chen.wang@linux.dev>, Inochi Amaoto <inochiama@gmail.com>, 
-	Chao Wei <chao.wei@sophgo.com>, Daniel Lezcano <daniel.lezcano@kernel.org>, 
-	Thomas Gleixner <tglx@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
-	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
-	Lorenzo Pieralisi <lpieralisi@kernel.org>, Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
-	Manivannan Sadhasivam <mani@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, 
-	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
-	Richard Cochran <richardcochran@gmail.com>, Chen Wang <unicorn_wang@outlook.com>, devicetree@vger.kernel.org, 
-	sophgo@lists.linux.dev, linux-kernel@vger.kernel.org, linux-clk@vger.kernel.org, 
-	linux-pci@vger.kernel.org, linux-riscv@lists.infradead.org, Icenowy Zheng <uwu@icenowy.me>, 
-	Yao Zi <me@ziyao.cc>, Han Gao <rabenda.cn@gmail.com>, netdev@vger.kernel.org
-Subject: Re: [PATCH 03/12] clocksource/drivers/sg2042: Add the SG2042 shared
- timer driver
-Message-ID: <ayVnvmKMc9WG-sTw@monoceros>
-References: <20261216-sg2042-pisces-v1-0-f0466c2bda53@iscas.ac.cn>
- <20261216-sg2042-pisces-v1-3-f0466c2bda53@iscas.ac.cn>
+        bh=3x0UC8fdC51453BXl/4CQvnchjtiU0rVmYacecU/5dA=;
+        b=a0rmbUkCsTKH9CPiCZEsrgtSDyWB1bm8kMMIelwxMjWgbjyA3UpUQVRo/oV1FlWECa
+         sb8X38TmhdnVT7MAQRNAls7n7EpO307OMHRm144t85wl1fFJThpHKD2o48a5UkGA/70z
+         sjp+E1zshBOKRRuFjEJ7P0Wwri+4TgItGs0JnGFdFew6a9ef5oDO5H3E036mrgaLdPzr
+         fqUcu6uehR7IOXo0PRgoE7huencgNAT5FrZf4aq+ChpDt7rstLR1yhjZNgUFZYdRNPvd
+         P+1moRtveBB6sAorEwAlBktdnZBhsEbnXpWZ7AekQ3XnHbMEzW+Si9mCNd3aN6cUq4HM
+         Zs0w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797615235; x=1798220035;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=3x0UC8fdC51453BXl/4CQvnchjtiU0rVmYacecU/5dA=;
+        b=j5phAaygL2x/tvl9FnQcjdD7obOzpqO7Z6d9zag3LwFzDrQnMfzMc/frqkzqka1mrx
+         uCJCUCS654EZfOoTaEa8j0oXETl6k6IqbsKyFgyDYxaJ8inZcugFaYc2hDwKxn/OuS7A
+         zMPqSjO3RcOEm2cdp5JOXzg6i7qoNK1F8WnYk4nFJb6iZ23CgPdo79ZPCPJJUp1vq3t3
+         ZOXOZVjGpcW1aXo4rMFOh8uITUevws84jV69ADlzZL1jiJaLadGi1ZHdJbYoUq4Wshyk
+         GSf4DwnsUe9JiweRQajZjL8XVE3bh9SUBAAm0yXIXEWQP9iVUdJqlqjXQGL8Drr3p4bu
+         U38A==
+X-Forwarded-Encrypted: i=1; AL+hErE+8iLTdkrPogksPtMf/3pNxTcoujuo5TZIb4weJOi8NqGJNHiduXWYhHPwcdhR063sKeq4aj0=@lists.linux.dev
+X-Gm-Message-State: AB4q+uEXVFcbBCuO8ULEShvPIzTTbGphVHtM7CBpi2YbrfeBNVo6wgkm
+	jiH8KPMjX0l/5yPf7FCT/cCuss+typACGay6o718i9csAmYVH0thHqdYleCKJjrokxWZG/zrfbf
+	muw8Q7xX0FjoB2z4hKOBypuk67VZHvufDQuw0
+X-Gm-Gg: AZFdTZcnrMxgtusMHjOzrk1F/S8YOMoDVM1VrEBGuMmXJg41z7URIhnviy6sOLUgjHS
+	mUt6pVxjp+08v6I2/6pRareojtc/gpCf5FNTwkvBH8KlGDw6uNfnWMgxTn8s98eLdf+OwnBWJ7k
+	rOezGOJXX+klc+zhYmvoK9Lm3mQzRXgNqLimxEazLs/2M4gJOwNQKQx2sQFsVTjNV1j2lgz4fiB
+	av2veAFF+wRpZpyP5hc9XW1JXYmIgZ/jwXx+QFq5ph1LugAEMhuCbZZ+zCCiqVfDT+VjBxVEraD
+	ckCbo5N/UnmU9aeS/g9zh0JZ+vFkqsweOKmkdxonQBBFYjXiOEHjsmXWbRAKP6rUPhkhaJ52jLf
+	U/7QLV0qU7kCfmcWgZXvUcI7m1U2AP9+UU45hIF5gXP5OIvc6fq/JnFtzwSHyInzumj3zD5uadX
+	mTjvg7MlNnJrItNkxlldqFEdnmigPlTvHee85riX0edA==
+X-Received: by 2002:a05:6512:3b94:b0:5c1:57ce:d4b4 with SMTP id
+ 2adb3069b0e04-5c55ac4f6e4mr1840082e87.2.1797615234580; Fri, 18 Dec 2026
+ 09:33:54 -0800 (PST)
 X-Mailing-List: sophgo@lists.linux.dev
 List-Id: <sophgo.lists.linux.dev>
 List-Post: <mailto:sophgo@lists.linux.dev>
@@ -111,61 +104,30 @@ List-Unsubscribe: <mailto:sophgo+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sophgo+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="cfu7qlys4bwye75e"
-Content-Disposition: inline
-In-Reply-To: <20261216-sg2042-pisces-v1-3-f0466c2bda53@iscas.ac.cn>
+References: <20261205130225.341741-1-vadim@yuzi.co>
+In-Reply-To: <20261205130225.341741-1-vadim@yuzi.co>
+From: =?UTF-8?B?6JGJ5a645L2R?= <chenyou910331@gmail.com>
+Date: Sat, 19 Dec 2026 01:33:43 +0800
+X-Gm-Features: Aa3M54puQPoD6Z2zrOmv1YyuExwm_OEY8mm3pANqyoc-TDc7PWstpDqCmxkoIHU
+Message-ID: <CAKspUhLtEVZEYwJosKGnm1j0MvpGfaDtQLDE0hpRs2vr_hBtYA@mail.gmail.com>
+Subject: Re: [PATCH v4 0/2] usb: dwc2: gadget: descriptor DMA fixes for BNA,
+ found on Sophgo SG2002
+To: Vadim Yuzifovich <vadim@yuzi.co>
+Cc: Thinh.Nguyen@synopsys.com, gregkh@linuxfoundation.org, 
+	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org, inochiama@gmail.com, 
+	sophgo@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
 
+On Sat, Dec 05, 2026, Vadim Yuzifovich wrote:
+> v4 has not been run there; Chen-Yu, a run of v4 would be welcome.
 
---cfu7qlys4bwye75e
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Subject: Re: [PATCH 03/12] clocksource/drivers/sg2042: Add the SG2042 shared
- timer driver
-MIME-Version: 1.0
+Since patch 1 will be split for the next version, I will run that one
+on the Duo 256M with the same setup as v2, plus v3 patch 3, and reply
+with the results.
 
-Hello,
+I am short on time in the next few weeks, so that will probably not be
+before late January. Please do not wait for me; I will test whatever
+version is current by then.
 
-On Wed, Dec 16, 2026 at 08:45:36PM +0800, Han Gao wrote:
-> +#include <linux/mod_devicetable.h>
-> +#include <linux/platform_device.h>
-
-<linux/platform_device.h> provides of_device_id.
-<linux/mod_devicetable.h> provides many more *_device_id that you don't
-need in this driver and thus introduces unneeded and unwanted build
-dependencies. Please drop <linux/mod_devicetable.h>.
-
-> [...]
-> +static struct platform_driver sg2042_timer_driver = {
-> +	.probe = sg2042_timer_probe,
-> +	.driver = {
-> +		.name = "sg2042-timer",
-> +		.of_match_table = sg2042_timer_of_match,
-> +		.suppress_bind_attrs = true,
-
-Is it usual for timer drivers to have .suppress_bind_attrs = true? If
-not, a comment why this is needed would be awesome.
-
-> +	},
-> +};
-> +builtin_platform_driver(sg2042_timer_driver);
-
-Best regards
-Uwe
-
---cfu7qlys4bwye75e
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmslaFEACgkQj4D7WH0S
-/k7XGgf/dNfLN8YnRSmzFlm3nooyNkIa8qrieG4SmX+jpjl0Ho/Wkmc/eo9sF9BL
-rM2bsdmUgU33fT0B976RLXq5nolDf3TNuUKQ5mnuzrN/KrUWe2rR6bG7K8yATFzq
-nYfwmUCqpgnbrIrTFwbby8EaeNH2EcgWF4z1OZ4aYLCGkfds5UayVCLSdqvVV+Vs
-81l8+Ub6iqVpcAiNQYzrWp/2HBdVaxIEcyxPEv1Q7Jl9oWFAE+OCL05rTWn7j+fF
-dFY7QIvXGMJAjJCh9qO+fPftE3rs99xlTJkdLyfvlmdtuBtjX6r8aFPjLk/xsi4n
-aZgXueXN0oN6r5X7qx7ijiPk5/iEtg==
-=bQit
------END PGP SIGNATURE-----
-
---cfu7qlys4bwye75e--
+Regards,
+Chen-Yu
