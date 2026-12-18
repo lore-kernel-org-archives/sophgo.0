@@ -1,61 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.145
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797543243;
-	b=tnJX1g/Dr+o5uvZBvNjntX5Lu96ZLqFr7Qgq+ZXU+t874Cm4wxHv9/KajGZl7Z3+jrgu
-	 GL9rmNabWP/keSoZu5TstV68XD+Ut7r23qbsEmpzvjSEM1+4DdqgcjfB0iq3YVjmui8RK
-	 yt1SFwkKWx4gk9xWI6hF0XQJSD+QIOsN2W4YXNJCqQi/duxfjcvKJVKnZRMfmWS6WEwYY
-	 iHPnnZ8h3/8lpsS+ShA4JJWDr7jBphJm//Vk2qKrZ+Lo3lig9NxcRA+WzrF5GEk8rQRXU
-	 W+qQ7jlR6jrfnerx1Ry+JCYubtn8N/bHRAD8+JIvVZRLmb1K0QBzAmLEQ1v2JW5FmJg==
+	t=1797554149;
+	b=jjssjlIpMD0z78pPvMM1WV+MHWrDTwwni41l18PnOxn5w0BbouIP7AN2ZB9yVjheJr+9
+	 QxYAeQJL4On7fBrhhMwoydvDVvFEevAIadhSf+py4QSLGZ9eJ9wX3fyckR9y4X9I93Lh2
+	 o5PEKmAqcCrJOMd+UdNBzhiKE6tbTfngN9xrRshsffR8l3cfWS12qEEInT5GzpOHrxS+c
+	 2aYiAhWk4n5GTEsD27CiLxbOX7SWM0jEwGcfr9CoRmSslXcKD9T+T0/Zvl4jHd+PCeM6X
+	 h1z0fx9SFANh1ZefYdw2Vi6c+L0VTtHe0IFs+VrXJhGkXEHtdN9a2sUlYIfCozsF20g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797543243;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=oQr0B9XxeVc7zBIaN/aoeQHjuTwT2Oq8e7UCSBhQ418=;
-	b=manDW+3blkZXcIFc3gyP74lr3nrhqYtlSpn5a2DeOwljNk32TC0O4dniIcJhBoqLeZ7B
-	 wGJacP+u9SI3jpWBfF8RMFmD9SNSNSdyMkDx5ceMWr3GMiEn/vdUKCg+B5Xeoo2EN2rIL
-	 qD1FOsp4ipnERIcTr0JJXuYbQwJxCu1bbU4JqLMEwi0p8jBVPONnPlicxvnJkZ9PPOIrN
-	 et8IMMhCkJvrK2Xg7p8httjDX0wkBXEDWZzD1nU7Ekl9l8w9EyQMHmObIPxCMvij/6NX/
-	 pZP7TYcGiJ8EjKp/YhkiSqgUepTiPEDQQcJZCM2Ecl4c23WM5YKGJNaDZvZRvhtjo/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797554149;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ROpByYyPyK6f/OnEM0OgN7YEND5l2njH5030QJ8cwNg=;
+	b=0/vVVF94ri1JsSwGKItBrwjshilZIc4qD6cmudlczo76Z+NosRt4YKwUY4JXBUQWd7R5
+	 fvtUdVs+KKbMYZuBhvbTsjLf4wY88dtg4MGiqipWwVTSA/h5Cd7QPciTztmUxkkZfLguS
+	 c3MqfjIwe9mb/fJYs1OTGjwKhTQyMHa3QPPeKpN3L8if6V9lMOWYnets1uPLiKLoqdxiq
+	 Ci1DYKbT7yNsTYiZiQum50DEA9aLrbu0EReGtzog1hIixsA1ZHf9jBRo1Lm/RUycIq/AB
+	 EtNfQ1PzL2hOH7eBowELvkJpehVahKsS0g07E7moqtiXmkAd1g3XxsFnkL7muIxNdyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f93u2tkp;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=iel4GGFc;
+	arc=none smtp.remote-ip=91.218.175.145
+Received: from mta0.migadu.com (out-145.mta0.migadu.com [91.218.175.145])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66760606A31D;
-	Thu, 17 Dec 2026 21:34:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1E37606A331
+	for <sophgo@lists.linux.dev>; Fri, 18 Dec 2026 00:35:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1E37606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f93u2tkp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 108C11F000DC;
-	Thu, 17 Dec 2026 21:34:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797543243;
-	bh=oQr0B9XxeVc7zBIaN/aoeQHjuTwT2Oq8e7UCSBhQ418=;
-	h=Date:From:To:Cc:Subject:In-Reply-To;
-	b=f93u2tkpVedrFMjVryU2CcVPYeLSL6+/cJ2NJ3mqkLs7jaW9sALSW2J/VscKicRlu
-	 CXxSINXE6rUxP02fDeUuNjBP4qexrnQ9S/WBLfh3NajasvEgjdz3asjLpiiZ+VYDlA
-	 DKSHz6jlWfKXRtc2zIhrecI70GSbrm4iW6Wcn5PxRR4i5Nk3DSqEEboJzCZFar0Lfs
-	 EohVSzgmT/QI71xjSOR7+WYnt+BhXXKQyP8YGaz+ovPKDuGmzPmWh5Jd7joQqty2nw
-	 LO99nclHANb9PafeGFIwX4K0qdvPUFq051I3zGRnfGUwU69PziyzNRz/DUzargrAn4
-	 9DT3segm+h7gA==
-Date: Thu, 17 Dec 2026 15:34:01 -0600
-From: Bjorn Helgaas <helgaas@kernel.org>
-To: Han Gao <gaohan@iscas.ac.cn>
-Cc: Aksh Garg <a-garg7@ti.com>, Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
-	Chen Wang <unicorn_wang@outlook.com>,
-	Chen Wang <chen.wang@linux.dev>,
-	Inochi Amaoto <inochiama@gmail.com>, Han Gao <rabenda.cn@gmail.com>,
-	linux-pci@vger.kernel.org, sophgo@lists.linux.dev,
-	Jingkun Zheng <zhengjingkun@iscas.ac.cn>, stable@vger.kernel.org,
-	Alex Deucher <alexander.deucher@amd.com>,
-	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>
-Subject: Re: [PATCH 2/2] PCI: sg2042: Disable the Completion Timeout on
- Sophgo SG2042 Root Ports
-Message-ID: <20261217213401.GA2780983@bhelgaas>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=iel4GGFc
+X-Envelope-To: sophgo@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=ybn3yuibFTmFmJxIcgCpgPLGZekOxaCHV12CoE7Gpns=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797554146; v=1; x=1798158946;
+ b=iel4GGFcWw5/pbZusnn6NS9weisjY1ueQNBWaKjmgDjzQcVltY1xkW+vld5aqlirR/FNb3Fb
+ nw4TyhKnkjlvTmKgsaN1P9+zL/zneSbxFmz0yL5AP1ig1RXgnz3AA4ZAf0+b/oRhq9Yfs7V9sC6
+ QvZe3EhRlD4NWsy6ox7Tyv7w=
+X-Envelope-To: sophgo@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id af55eb163a223885;
+	Fri, 18 Dec 2026 00:35:46 +0000
+X-Mizu-Trace-ID: af55eb163a223885
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <ad18dc28-2aa1-4984-9714-6907999e26e8@linux.dev>
+Date: Fri, 18 Dec 2026 08:35:36 +0800
 X-Mailing-List: sophgo@lists.linux.dev
 List-Id: <sophgo.lists.linux.dev>
 List-Post: <mailto:sophgo@lists.linux.dev>
@@ -65,51 +58,58 @@ List-Unsubscribe: <mailto:sophgo+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sophgo+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261214-b4-sg2042-pcie-cto-v1-2-2135fb251015@iscas.ac.cn>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] clk: sophgo: sg2042-clkgen: Keep the SPI flash AHB
+ gate enabled
+To: gaohan@iscas.ac.cn, Stephen Boyd <sboyd@kernel.org>,
+ Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Inochi Amaoto <inochiama@gmail.com>
+Cc: Chen Wang <unicorn_wang@outlook.com>, linux-clk@vger.kernel.org,
+ sophgo@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Icenowy Zheng <uwu@icenowy.me>, Yao Zi <me@ziyao.cc>,
+ Han Gao <rabenda.cn@gmail.com>, stable@vger.kernel.org
+References: <20261216-sg2042-sf-gate-v1-0-da9acd6ad1ad@iscas.ac.cn>
+ <20261216-sg2042-sf-gate-v1-1-da9acd6ad1ad@iscas.ac.cn>
+From: Chen Wang <chen.wang@linux.dev>
+In-Reply-To: <20261216-sg2042-sf-gate-v1-1-da9acd6ad1ad@iscas.ac.cn>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-[+cc amdgpu folks]
 
-On Mon, Dec 14, 2026 at 04:06:20AM +0800, Han Gao wrote:
-> On Milk-V Pioneer v1.3 with an AMD Radeon RX 6400, the Root Port records
-> Completion Timeout and Unexpected Completion errors during every amdgpu
-> PSP memory training. Some boots hang during the training.
-> 
-> During the training, a single register read can take more than 400 ms.
-> The SG2042 Root Ports support only Completion Timeout range B, which
-> ends at 210 ms, so no supported timeout value is long enough.
-
-Why is this only a problem on SG2042?  It seems like at least partly
-a Radeon RX 6400 issue if a read takes 400 ms.  The PCIe spec default
-Completion Timeout is 50 us to 50 ms.
-
-> Disable the Completion Timeout on the SG2042 Root Ports, as pcie-qcom
-> does for some Qualcomm controllers. With this change, the Root Port
-> recorded neither error in 40 consecutive cold boots, and amdgpu
-> initialization completed in all of them.
-> 
-> Reported-by: Jingkun Zheng <zhengjingkun@iscas.ac.cn>
-> Fixes: 1c72774df028 ("PCI: sg2042: Add Sophgo SG2042 PCIe driver")
-> Cc: stable@vger.kernel.org # 7.1.x
+On 12/16/2026 9:12 PM, Han Gao via B4 Relay wrote:
+> From: Han Gao <gaohan@iscas.ac.cn>
+>
+> GATE_CLK_AHB_SF clocks both SPI flash controllers. Firmware can still use
+> the boot flash after Linux starts, for example for UEFI runtime
+> variables. If Linux disables the gate, the firmware loses flash access.
+>
+> Mark the gate as critical.
+>
+> Fixes: 48cf7e01386e ("clk: sophgo: Add SG2042 clock driver")
+> Cc: stable@vger.kernel.org
 > Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
+
+Reviewed-by: Chen Wang <chen.wang@linux.dev>
+
+Thanks,
+
+Chen
+
 > ---
->  drivers/pci/controller/cadence/pcie-sg2042.c | 1 +
->  1 file changed, 1 insertion(+)
-> 
-> diff --git a/drivers/pci/controller/cadence/pcie-sg2042.c b/drivers/pci/controller/cadence/pcie-sg2042.c
-> index 265246aa18fdee98c09ccc28671138e04a77d31f..d226afdd303ac695e08122a8eb3607d7a154e046 100644
-> --- a/drivers/pci/controller/cadence/pcie-sg2042.c
-> +++ b/drivers/pci/controller/cadence/pcie-sg2042.c
-> @@ -49,6 +49,7 @@ static int sg2042_pcie_probe(struct platform_device *pdev)
->  	rc = pci_host_bridge_priv(bridge);
->  	rc->quirk_broken_aspm_l0s = 1;
->  	rc->quirk_broken_aspm_l1 = 1;
-> +	rc->quirk_disable_cpl_timeout = 1;
->  	pcie = &rc->pcie;
->  	pcie->dev = dev;
->  
-> 
-> -- 
-> 2.47.3
-> 
+>   drivers/clk/sophgo/clk-sg2042-clkgen.c | 2 +-
+>   1 file changed, 1 insertion(+), 1 deletion(-)
+>
+> diff --git a/drivers/clk/sophgo/clk-sg2042-clkgen.c b/drivers/clk/sophgo/clk-sg2042-clkgen.c
+> index 6abc2c973c4907463d4422753e340f4927bf655b..4a95a4dfb5a533eb72bc3036ab611ab9fc3ac9be 100644
+> --- a/drivers/clk/sophgo/clk-sg2042-clkgen.c
+> +++ b/drivers/clk/sophgo/clk-sg2042-clkgen.c
+> @@ -743,7 +743,7 @@ static const struct sg2042_gate_clock sg2042_gate_clks_level_2[] = {
+>   	SG2042_GATE_HW(GATE_CLK_AHB_ROM, "clk_gate_ahb_rom", clk_div_top_axi0,
+>   		       0, R_CLKENREG0, 8),
+>   	SG2042_GATE_HW(GATE_CLK_AHB_SF, "clk_gate_ahb_sf", clk_div_top_axi0,
+> -		       0, R_CLKENREG0, 9),
+> +		       CLK_IS_CRITICAL, R_CLKENREG0, 9),
+>   	SG2042_GATE_HW(GATE_CLK_AXI_SRAM, "clk_gate_axi_sram", clk_div_top_axi0,
+>   		       CLK_IGNORE_UNUSED, R_CLKENREG0, 10),
+>   	SG2042_GATE_HW(GATE_CLK_APB_TIMER, "clk_gate_apb_timer", clk_div_top_axi0,
+>
