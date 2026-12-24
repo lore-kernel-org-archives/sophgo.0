@@ -1,122 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798107938;
-	b=zZ5B5eUTrausXYXcx4QHLN+9foDfzdJk48N0iap8PEMyh03u2RxOLjV2ElOExEfgJqiU
-	 N2GJmDJ/syCy42bKN54l+HFyag4JANZ5mMsBVKoSiHHAATQhTMo87bhmfiEBcwYR/aQiR
-	 Gf7Ql4lZYq8wm4Hc7t9o4063nExrHLtKwKSGHuq0iRiWrtc3qAeWDrgjYkz0ScqmHgrxg
-	 IZ2q/n3pzrrgHNQWnicHiHrUO9IylUyxBNqu+DCPZVkv6mvMaWfjE/YEAGmjNRz0EN4Sx
-	 BmIX6e8/0fLUnZ/bFU4jexhMtdrq9y+h+M5VQ/srCLbloYJmUKM9upj1wpfIus/qmlg==
+	t=1798108368;
+	b=hDaeGmjSimZsvBl6T4GItUe1VM6LTCjzPYTLAM94upVWxYlawW32tGVSvHaN6xRyHb4H
+	 rV4disOPosie5tgkIEuntVxztbWKackxHFxpaydOjlWzWtExcvGEg/2vJCEFzG1N+qizr
+	 S7kDS2GiAuU6jy4c3omomd13/5FF8k/jTBs5a/3umD0rAV2TB0rZQnceHZsjtySLLX1JT
+	 jjPzonl+HHRwqkdCz/4MK0+9I1nCujTFYpblpakh29r+iWw0vu5zjpXrM/fbT6sC126QC
+	 m2hqM4NpvmuAHlS1o6kwJMax1CzAG5kCu39WCIg38vGPdokIXLYIZrY20LtpGS3N38g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798107938;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=5Kk+qoJRym1k2VQyhSG3akUHDs4BTZMmcsUDdtVvR+I=;
-	b=s1lg1Akpr2qaHOCjJF2IX3zKGAdorK5mVbtGcd7xQP2KkDV+hYeijJrc5eEzdFtpFALe
-	 imDfsZi1GE56w+qOt1nbB7lPE5XiGPmMTPFMr33HAehbPmRLajA91fi6KXY140Z00YIiF
-	 rpHB2y32PBs56F4y9c4ZrMi/PhrrxjcG0cjPdiWfaJHct2Z7e3sPF83ZQUy+ViT+d0JEj
-	 +d6F9GZzjNJxB1g93NxHAboDfHuJeSoiBY9UPBa79urBfNP52/Ro9TgDXSCXItezPZIDV
-	 ADrbz6vKYsgej1O8gdpp8Ue63tPqsuBt02Zm+xq+jZ4649qTAQpKIC3vq5gMX4XLaIg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798108368;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=4YcBYeYpNBLYvm+R/IIeyTItyJswWQLWPTvuBucd1Zw=;
+	b=bPNcGhXCrfPXLQPMWNAKhH0Ns22lrwK3Ta852FC3YGXO1vyIf26rLyiByoLl5CDodvVe
+	 WHeiFH/YuWnyN3yHUTofEU4XWfZszftbK41jON0i6OSsEBbQU54HwTIMCrAzGNbc0vd5U
+	 xtYEOavdEBKezWVSef508sqY+uDfVKDYdjuEg8ZNM4vcvo8DLTihbRGe+G4NVTIVEyZ6Q
+	 JZfHeJqtoVNPjODZZRzxx4/5EUEGpv7yLJ/LMBxC0R8JOZP0VGAEJ67gjq4jCkIJR6W94
+	 2t08BjIEjqOX8LOzq3RMUZzh7P06N+4Iv550AbC/OZLS2b0B+rFWnESl8eIMCiA3aSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z5ds7fom;
-	arc=none smtp.remote-ip=209.85.214.169
-Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H0nMQM86;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AE58606A321
-	for <sophgo@lists.linux.dev>; Thu, 24 Dec 2026 10:25:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7AE58606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7C81606A31A;
+	Thu, 24 Dec 2026 10:32:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z5ds7fom
-Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f717c96531so17196625ad.3
-        for <sophgo@lists.linux.dev>; Thu, 24 Dec 2026 02:25:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798107938; x=1798712738; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5Kk+qoJRym1k2VQyhSG3akUHDs4BTZMmcsUDdtVvR+I=;
-        b=Z5ds7fomdeLXnpxK2xIjqKBRsHjv0ToQEA6gKUYti5WHxepNiWgopUlGMEAaB6rFQ/
-         yPBFCwRwqXzmadmXpIyynoMUNwCt2cpwXkWjY5ME5OuIVhtUMYKtSADZr57bxqUGZzP3
-         d33KdtcXTpct7fv0C5c/ojpL90CGnE0V6weykEh1An/BJ9rGE2Bx3IWlH97hQ2r+S9cF
-         D4innPmGSP+RySz7mBUf/Hpb3hXxLro+w79ZM/VxY1D4fKw3dFHBc2osyKiapahpNYnn
-         nODoxwqgXGR8CdlqW51szxPOnaJJ6kOC3sh3I35AqI0nzW22QEIbb05yuWfCg3bwepyd
-         03gQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798107938; x=1798712738;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5Kk+qoJRym1k2VQyhSG3akUHDs4BTZMmcsUDdtVvR+I=;
-        b=tKfEFGVkrhdaRRSTNL8ZD3R6mA9NAPsQ4jiMhD9uWpIe7DnY1k36OOWchLyLDuznIy
-         cPmejsdtTGrnEDoCmCubX/fMPDxYsnXSaBFXm/2/WNdDHrna+PRS09QsjXGnAm/ERJE4
-         JM0VMlwTKZiOZvQ36Vqhix/KGSLEZowqUeH734i+ffDsioSlrykcB84qZgqsn9tn8lqB
-         OXOWg9pKBs8fOvE4CzlQXWVKVW2XvnqovfRxw0asMegs1DWR5l91qtngTBxeMdXe5BVW
-         wx4BQJFGxg1ZOpiaI1zBmc8FkFYOjBZmIvMtAtdP4m2u0mPv+OT/I0wgNeuVT2dtGuSk
-         NLqQ==
-X-Forwarded-Encrypted: i=1; AL+hErFUfAG370iS2M7k1TzJnWfkvLM4+jA69kuvbODeT9YlAxTUqpSYFijtfoH82lvCHaDLrp1MCdk=@lists.linux.dev
-X-Gm-Message-State: AB4q+uHd5G3p70dTrMi4mOzIDgCmsBCOddugQ/WJqmfjT1AKC0nWJwiX
-	CNT0A/YU6ER4k05IIMMLS2eXv3oYIqCd5YmqWUgQDUDsGdYplHw9A88a
-X-Gm-Gg: AZFdTZfughpgK1TqBG0htIlDr3prYQMFl+Ign/kk2aEfMMue5Lly+W3oYnh+SZdk8N5
-	5pno11LVjC+Pm6vuFl6IFKNtUJV/XaPRIb0ZMU+7HpiwC7VYKPywCsZnUHkxQZI1H+L5rUQjWxs
-	XYYjaoNc6hjehkDSfGasPS6OgOqAVvFnIrytsiowT/Um7ypP66WFh9T4ZrPT5pKjlXK6X4mQM11
-	J1BEL7o2JWOxHy/lZkVtDXzwJvEXhwFtD1aqWOcm0IhFs0kHIBmCP2afD8S8aNtt23XxwOpiZhV
-	a2rccrfNDv4/PulUus8Ag7Du9seMdFvIG606hbQUB215+raS6+ZWY17Q1Znpy04y6NxVUeW6c07
-	CC2/ctIB5houNUwzkoo6QlQFFnFraUVBD4uOHY0NKJrraY9Zz1W1ZGuk7nzt8b8+gljeOq05aqu
-	0ELIRr8TX1+XkfWqpmywt8IO4kJIewbVBESv2Tu2i/hCPnfPXby8A0S8Q2EQsVVZfcNzLxpyWod
-	iJL2wYiwDR+eSR5IsmIQQjnW1CdgFljV6kWOAatWWO4LDvK+Rn23gDrzLGbqHlXa03sbjPEeJVs
-	qOuvQYx+XFlqThxn1/UPHIQsHDZuYGj1V7v4TMGBChIqJdC8TayZ7+7qwyuw6qtUmz4+YxR7dr/
-	sCk0=
-X-Received: by 2002:a17:903:94b:b0:2f7:6f9a:34ea with SMTP id d9443c01a7336-2f77210e8ecmr64413175ad.14.1798107937280;
-        Thu, 24 Dec 2026 02:25:37 -0800 (PST)
-Received: from localhost ([2.27.148.108])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a50fcf3sm113540055ad.52.2026.12.24.02.25.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 02:25:36 -0800 (PST)
-From: Han Gao <rabenda.cn@gmail.com>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Han Gao <rabenda.cn@gmail.com>,
-	Han Gao <gaohan@iscas.ac.cn>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	netdev@vger.kernel.org,
-	linux-riscv@lists.infradead.org,
-	linux-clk@vger.kernel.org,
-	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Alexandre Ghiti <alex@ghiti.fr>,
-	Chen Wang <unicorn_wang@outlook.com>,
-	Yao Zi <me@ziyao.cc>,
-	Thomas Gleixner <tglx@kernel.org>,
-	devicetree@vger.kernel.org,
-	Conor Dooley <conor+dt@kernel.org>,
-	Albert Ou <aou@eecs.berkeley.edu>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Richard Cochran <richardcochran@gmail.com>,
-	sophgo@lists.linux.dev,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Paul Walmsley <pjw@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Inochi Amaoto <inochiama@gmail.com>,
-	Chao Wei <chao.wei@sophgo.com>,
-	linux-kernel@vger.kernel.org,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Chen Wang <chen.wang@linux.dev>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>
-Subject: Re: [PATCH 09/12] dt-bindings: PCI: sophgo,sg2042: Allow numa-node-id
-Date: Thu, 24 Dec 2026 18:25:30 +0800
-Message-ID: <20261224102531.2999727-1-rabenda.cn@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261224-sloppy-stoat-of-joy-8d669b@quoll>
-References: 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H0nMQM86
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C23701F000D9;
+	Thu, 24 Dec 2026 10:32:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798108368;
+	bh=4YcBYeYpNBLYvm+R/IIeyTItyJswWQLWPTvuBucd1Zw=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=H0nMQM86lzN0blopMR/yt5j/tdx3rVU8a6V3xxFew5bJY/o9MF3xDbdBKxVCqt8DV
+	 t+tglA6rwP5wcZ4q3WtbMiu5o3c16ziC/Or1xHzgBDLuU6TgFGdh+Aqe7ikFt5zuwj
+	 L0NZLXbqW5V1TjHvqCmJMA94uKG9BNLRy0s+Nek/CP0J30DioCnhiWW1wd00DyPpAF
+	 5j5/o+rWZsrgZhPF7RZiHYS1YJ9LouvcGSpkmw2GNZMp5sTJKMchJjBFx353hymv2C
+	 QzRL3/eKp7u9Jha/c6wYW+m43SXYQuYWvc0TEG12RoF7UQFhIFy6CGdv37+PM3Tlvf
+	 7hGISLD2rSHmw==
+Message-ID: <df422695-5432-4b66-831a-daa02077beac@kernel.org>
+Date: Thu, 24 Dec 2026 11:32:37 +0100
 X-Mailing-List: sophgo@lists.linux.dev
 List-Id: <sophgo.lists.linux.dev>
 List-Post: <mailto:sophgo@lists.linux.dev>
@@ -126,63 +51,119 @@ List-Unsubscribe: <mailto:sophgo+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sophgo+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 09/12] dt-bindings: PCI: sophgo,sg2042: Allow numa-node-id
+To: Han Gao <rabenda.cn@gmail.com>
+Cc: Han Gao <gaohan@iscas.ac.cn>, Lorenzo Pieralisi <lpieralisi@kernel.org>,
+ netdev@vger.kernel.org, linux-riscv@lists.infradead.org,
+ linux-clk@vger.kernel.org, =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?=
+ <kwilczynski@kernel.org>, Rob Herring <robh@kernel.org>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Alexandre Ghiti <alex@ghiti.fr>,
+ Chen Wang <unicorn_wang@outlook.com>, Yao Zi <me@ziyao.cc>,
+ Thomas Gleixner <tglx@kernel.org>, devicetree@vger.kernel.org,
+ Conor Dooley <conor+dt@kernel.org>, Albert Ou <aou@eecs.berkeley.edu>,
+ Manivannan Sadhasivam <mani@kernel.org>,
+ Richard Cochran <richardcochran@gmail.com>, sophgo@lists.linux.dev,
+ Daniel Lezcano <daniel.lezcano@kernel.org>,
+ Bjorn Helgaas <bhelgaas@google.com>, Brian Masney <bmasney+clk@redhat.com>,
+ Paul Walmsley <pjw@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+ Inochi Amaoto <inochiama@gmail.com>, Chao Wei <chao.wei@sophgo.com>,
+ linux-kernel@vger.kernel.org, Palmer Dabbelt <palmer@dabbelt.com>,
+ Chen Wang <chen.wang@linux.dev>, Krzysztof Kozlowski <krzk+dt@kernel.org>
+References: <20261224102531.2999727-1-rabenda.cn@gmail.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <20261224102531.2999727-1-rabenda.cn@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi,
-
-On Thu, 24 Dec 2026 11:10:33 +0100 Krzysztof Kozlowski <krzk@kernel.org> wrote:
-
-> On Wed, Dec 16, 2026 at 08:45:42PM +0800, Han Gao wrote:
-> > Allow each SG2042 PCIe host controller to specify its local NUMA node.
-> > 
-> > Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
-> > ---
-> >  Documentation/devicetree/bindings/pci/sophgo,sg2042-pcie-host.yaml | 4 ++++
-> >  1 file changed, 4 insertions(+)
-> > 
-> > diff --git a/Documentation/devicetree/bindings/pci/sophgo,sg2042-pcie-host.yaml b/Documentation/devicetree/bindings/pci/sophgo,sg2042-pcie-host.yaml
-> > index ab482488b0475368cd85b86698d6f82d94eea8c0..8259d46e836ebb30227ed02e98b38d08200c9655 100644
-> > --- a/Documentation/devicetree/bindings/pci/sophgo,sg2042-pcie-host.yaml
-> > +++ b/Documentation/devicetree/bindings/pci/sophgo,sg2042-pcie-host.yaml
-> > @@ -34,6 +34,10 @@ properties:
-> >  
-> >    msi-parent: true
-> >  
-> > +  numa-node-id:
+On 24/12/2026 11:25, Han Gao wrote:
+> Hi,
 > 
-> : true
+> On Thu, 24 Dec 2026 11:10:33 +0100 Krzysztof Kozlowski <krzk@kernel.org> wrote:
 > 
-> You do not need to redefine standard properties.
-
-It seems this was previously described in numa.txt,
-but that file appears to be completely gone now.
-
-However, of_numa.c still uses these attributes.
-
-$ rg numa-node-id | grep -v dts
-drivers/of/of_numa.c:  r = of_property_read_u32(np, "numa-node-id", &nid);
-drivers/of/of_numa.c:  r = of_property_read_u32(np, "numa-node-id", &nid);
-drivers/of/of_numa.c:    * "numa-node-id" property
-drivers/of/of_numa.c:  r = of_property_read_u32(np, "numa-node-id", &nid);
-drivers/of/of_numa.c:   *  "numa-node-id".  Any other type of error indicates
-drivers/of/of_numa.c:  pr_warn("Invalid \"numa-node-id\" property in node %pOFn\n",
-
-$ rg numa-node-id | grep binding
-
-Nothing
-
-Thanks,
-Han
-
+>> On Wed, Dec 16, 2026 at 08:45:42PM +0800, Han Gao wrote:
+>>> Allow each SG2042 PCIe host controller to specify its local NUMA node.
+>>>
+>>> Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
+>>> ---
+>>>  Documentation/devicetree/bindings/pci/sophgo,sg2042-pcie-host.yaml | 4 ++++
+>>>  1 file changed, 4 insertions(+)
+>>>
+>>> diff --git a/Documentation/devicetree/bindings/pci/sophgo,sg2042-pcie-host.yaml b/Documentation/devicetree/bindings/pci/sophgo,sg2042-pcie-host.yaml
+>>> index ab482488b0475368cd85b86698d6f82d94eea8c0..8259d46e836ebb30227ed02e98b38d08200c9655 100644
+>>> --- a/Documentation/devicetree/bindings/pci/sophgo,sg2042-pcie-host.yaml
+>>> +++ b/Documentation/devicetree/bindings/pci/sophgo,sg2042-pcie-host.yaml
+>>> @@ -34,6 +34,10 @@ properties:
+>>>  
+>>>    msi-parent: true
+>>>  
+>>> +  numa-node-id:
+>>
+>> : true
+>>
+>> You do not need to redefine standard properties.
 > 
-> Best regards,
-> Krzysztof
+> It seems this was previously described in numa.txt,
+> but that file appears to be completely gone now.
 > 
+> However, of_numa.c still uses these attributes.
 > 
-> _______________________________________________
-> linux-riscv mailing list
-> linux-riscv@lists.infradead.org
-> http://lists.infradead.org/mailman/listinfo/linux-riscv
+> $ rg numa-node-id | grep -v dts
+> drivers/of/of_numa.c:  r = of_property_read_u32(np, "numa-node-id", &nid);
+> drivers/of/of_numa.c:  r = of_property_read_u32(np, "numa-node-id", &nid);
+> drivers/of/of_numa.c:    * "numa-node-id" property
+> drivers/of/of_numa.c:  r = of_property_read_u32(np, "numa-node-id", &nid);
+> drivers/of/of_numa.c:   *  "numa-node-id".  Any other type of error indicates
+> drivers/of/of_numa.c:  pr_warn("Invalid \"numa-node-id\" property in node %pOFn\n",
 > 
+> $ rg numa-node-id | grep binding
 
-Sent using hkml (https://github.com/sjp38/hackermail)
+
+Standard properties are in dtschema.
+
+Best regards,
+Krzysztof
