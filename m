@@ -1,60 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798221017;
-	b=3sJhS+CWtJvOwKNSftiOiEM5a1tvpVHemgyQQ0J3QWiNvfTxOydYD8GQIeN+XZVOgH4U
-	 Z/XKkp13jFONqlyld2s4EL91Gsf0JrE/Tqoa6Pl+eM1Tcs5io8h/efqxoVk9HoFWv91RB
-	 cwWWZjgJTWQTG8CwOxO6whn11MrGTeFhihdQBGmDhb6BUDySnzWuxqLAYGWfFk8GUloMi
-	 6OeFr/dPlL7Ci1rvzc/m9k5YnJX+THCMyHk7rcWzr26gDiV7v5VtGxQjDn+yN55Cu+YSH
-	 mOLblLP+wWFWkiJekqjPFxWj5i7lLKReEy5ZX2NDcf+SFGxhZ6UDA11OFBXnNbyJ1dg==
+	t=1798221021;
+	b=Mw5tbmkbIUvPK7UzPD6wfNOkgnk0LAHlIzFVZkuFfxOUyGJM9oxrmvpdw6jBVqxIM2Vq
+	 q8TjFYN2u8tYzNwM/fF6+zmvWu7593QkHlD4Ww1CWNJSBab3gyXfihz9HL4SSJ2UNisud
+	 +4aNByHB6ksFwdTosKgzeGSu5niooTlxe2GCftB3uYvd5wtleYfvpztpHTcfuUa3lYahR
+	 jx5pNZXWjUOhsVObBhpxCPGcoWEMutrtR3D5FgrDpGW6iGr3PJcmn52QT3FAj1d1OcmSo
+	 PeAWpjkvqTokFAcRnGHl0RgAbTm0Wft1uAtWfWns/YPJEx2bjUOI6JplnhybGm5WRkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798221017;
-	h=DMARC-Filter:Received:DKIM-Signature:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-MBO-RS-META:X-MBO-RS-ID;
-	bh=NGcgXEGvnfcRQBDL4Bp3Zr9jDQGjwTIAZvProHsD2m0=;
-	b=3Wgd3H/nBl70jjFB6KjIdCLcA0A6aq8x8zmhkmw/KP/it8ahQg+VD8tiQ+iMLKXv7mzQ
-	 gQfFzESozOhZhLaeJ8IBw6VMYhQkCUlh30GTlt8gipe74KMA7VEotPRqKMSK9VioStyM9
-	 c2/9dEbJRlubmB3A1/bNOqfhKVAxwYPtDJ4S7kWxhGidyH8qMXYO9wrX2OVU8lDmZEQwo
-	 fYhiJr4M36W64VyhgDjuuHkYbA7izMyZqDx+KeFCB6BdtNRDs1d1hsxqYrpQs68o21bTJ
-	 6jpTzl1H3nc7/qAA6gu86na029ozozkh4yZQBCz5sh1MeTcqCdKt31D6iRkPC4vQYEA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798221021;
+	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-MBO-RS-ID:X-MBO-RS-META;
+	bh=Xxy/RM7zgubrO302c3NGWlBU4RLYEVh5tvSraKQ/SjQ=;
+	b=VvYKlmUcHX7pz+vjJJsP2d2IYqGHuU7jrdH9dBGwiqpfj2K+l+SV5U0jSAjDwmgNQxWi
+	 GXL3ou7CEKyMPOhinmr3RP3o/wkQH+TnrXiYW4Pp5sUWBkEP6d2jkUQ2LdqqN8xKzx9FL
+	 wu3Raa8LR6LjBj8AXIhLkckNeCPS7aJ15iEEq5Cc9k/ValmAUvTgjFEiT+7BoEJvtpK9L
+	 e3F4gNc3Q4iFXwxL2EFlSF0cr1R1jIeHGHgeyxpM0899dbjcM7JrcNODaT3BAlnzxDob3
+	 JwK88Du5t0Ww81Xqg/q3Xbf8AW+oAc9qhsf8dnPd4SHWAmEiP5KuIcbsCJAv1CQ/Wtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mailbox.org;
 	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=k8SYgvDP;
-	arc=none smtp.remote-ip=80.241.56.172
-Received: from mout-p-202.mailbox.org (mout-p-202.mailbox.org [80.241.56.172])
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=dcreRF3f;
+	arc=none smtp.remote-ip=80.241.56.151
+Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E613606A31F
-	for <sophgo@lists.linux.dev>; Fri, 25 Dec 2026 17:50:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E613606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B96B606A31F
+	for <sophgo@lists.linux.dev>; Fri, 25 Dec 2026 17:50:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B96B606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=k8SYgvDP
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=dcreRF3f
 Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mout-p-202.mailbox.org (Postfix) with ESMTPS id 4jwtY86wHbzMls0;
-	Fri, 25 Dec 2026 18:50:04 +0100 (CET)
+	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jwtYH5tpbz8vcQ;
+	Fri, 25 Dec 2026 18:50:11 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1798221005;
+	t=1798221011;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=NGcgXEGvnfcRQBDL4Bp3Zr9jDQGjwTIAZvProHsD2m0=;
-	b=k8SYgvDPT395wGakcApmJ4CesM+6BA1PTCL/HaumbJywpaJhktOYtHAeoxUWHoezDcTirj
-	heXI0rG9EIRL18mQ9r+6rj+qQY9znW437UUFfZBHeKD3elwX3OBXsmAltmkAN4XtRukLf9
-	Yk8wi7w601O9vVgIinK3pFSd36n1R4haziOY9fQzKd775vU+jNjXptcl5zVMR+MthV+8yO
-	UGwBaGqbWEgBKPaSD28pledfMo6xBXv29F/Nkg+C7ilfWuw/6jOCj8uRLYBH3PRddRG19W
-	j2D3fi+/g67j2WIqSDSyQVwNqZjPUeb+FEKLjIWiCYaNUTVf6cXYJVBGleaqAQ==
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Xxy/RM7zgubrO302c3NGWlBU4RLYEVh5tvSraKQ/SjQ=;
+	b=dcreRF3flDnxnpAwFLQYJoH8JIu5ZxAUtHpMf497wad6MuRW9CydeQGU2YK2sEA9RZPLnD
+	k6uKAdXN/TsPe/gU6pvKX0UXum7Xf5EzDWIYnV+w3JIi53sK1tfbfIfPYmTp/xqVO+N4C1
+	fje0f70UPt6PXvR1KZPS9wIccdzl49cNt21REFLkG/n/jT9j8muPuMPpZ8jlF4eBcmiEoM
+	pfGNw4zRZlVhrwFiqIn6g7GDozzkIJiRzI+PgpG2ibWxnPWyvl5iGqBLn/hwAovLBIQUdl
+	kbqtVltXZLjH9KWqIO8BKOc2j4RYpMQ2t81y6A/TAYzKv2CToCOtiBLIMR5U6g==
 From: Shuwei Wu <shuwei.wu@mailbox.org>
-Subject: [PATCH 0/2] Fix Milk-V Duo S pin power-source voltages
-Date: Sat, 26 Dec 2026 01:49:39 +0800
-Message-Id: <20261226-b4-sg2000-duos-uart4-v1-0-a3468112b067@mailbox.org>
+Date: Sat, 26 Dec 2026 01:49:40 +0800
+Subject: [PATCH 1/2] riscv: dts: sophgo: sg2000-milkv-duo-s: Fix pin
+ power-source voltages
 X-Mailing-List: sophgo@lists.linux.dev
 List-Id: <sophgo.lists.linux.dev>
 List-Post: <mailto:sophgo@lists.linux.dev>
@@ -66,10 +67,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIALOsLmsC/yXMQQ6CMBBA0auQWTtJGYtSr2JcQDvFcQGkQ40J4
- e4WWL7F/ysoJ2GFR7VC4q+oTGNBfanAv7txYJRQDGToVhNdsbeoAxljMORJMXdpsRjbxjobfXD
- uDiWdE0f5Hdvn67Tm/sN+2V+wbX+iIs34eAAAAA==
-X-Change-ID: 20261223-b4-sg2000-duos-uart4-f85494fcd997
+Message-Id: <20261226-b4-sg2000-duos-uart4-v1-1-a3468112b067@mailbox.org>
+References: <20261226-b4-sg2000-duos-uart4-v1-0-a3468112b067@mailbox.org>
+In-Reply-To: <20261226-b4-sg2000-duos-uart4-v1-0-a3468112b067@mailbox.org>
 To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, Paul Walmsley <pjw@kernel.org>, 
  Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
@@ -78,58 +78,92 @@ To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
 Cc: devicetree@vger.kernel.org, linux-riscv@lists.infradead.org, 
  sophgo@lists.linux.dev, Shuwei Wu <shuwei.wu@mailbox.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798220997; l=1874;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798220997; l=2191;
  i=shuwei.wu@mailbox.org; s=20251125; h=from:subject:message-id;
- bh=oSQh17mNAXs9M1UlJb50EzMovigW0Zi/zXvJEkHNOV8=;
- b=CLct2pAYpQvNZBG8UDmVb3o9wFanKeGmVu7DacsKLipCSvY+bhFjtOk7k/qW9sLdzNcH7kKpN
- IskXSyvpVdMAtAK0deqVsovQS5TcSisFXWSCC2lfiiRIFcCQDUsxrZD
+ bh=FcuEtvvjmwwsf1KaQeA/4Ef79Sl244eU3oL0X15ShDo=;
+ b=Ap01l3i2WJBXMqaBuQnulDAjzFwaGhgJQZ859OrWctj1Ezc5tSewJNOTxtfbcQQ3jtUis579f
+ Q+USa0sGdOlBu8btoD2iOEjS2zZfkX4v/L/yAha8bupN4AoaZTx9HlR
 X-Developer-Key: i=shuwei.wu@mailbox.org; a=ed25519;
  pk=qZs6i2UZnXkmjUrwO5HJxcfpCvgSNrR4dcU5cjtfTSk=
-X-MBO-RS-META: bq4nbms5pgzrs3addew5kgcbbi49ndc1
-X-MBO-RS-ID: 685e9c8c043aecadd48
+X-MBO-RS-ID: 5d52430a9e42ae36831
+X-MBO-RS-META: a9rkiwwzaairpmt4if1uutop7d945gm7
 
-Update the power-source values for emmc_cfg, i2c4_cfg, and uart4_cfg
-in both the riscv and arm64 Milk-V Duo S devicetrees based on the
-Milk-V Duo S v1.1 schematic [1], where VDDIO_EMMC and VDDIO_VIVO are
-supplied at 3.3 V and VDDIO_RTC is a 1.8 V-only domain.
+Fix the power-source values to match the Milk-V Duo S v1.1 schematic,
+where VDDIO_EMMC and VDDIO_VIVO are 3.3 V and VDDIO_RTC is 1.8 V.
+This avoids a voltage mismatch when probing mmc1.
 
-Tested on a Milk-V Duo S running Linux v7.4.
-
-Before the fix, 4300000.mmc fails to bind to sdhci-dwcmshc and
-pinconf-pins reports 1800 on the i2c4 pins and 3300 on the uart4 pins:
-
-  # ls /sys/class/mmc_host
-  mmc0  mmc2
-  # dmesg | grep mmc
-  [    1.753380] mmc0: SDHCI controller on 4310000.mmc [4310000.mmc] using ADMA 64-bit
-  [    2.209364] mmc2: SDHCI controller on 4320000.mmc [4320000.mmc] using ADMA 64-bit
-
-After the fix, 4300000.mmc binds and registers mmc1, and pinconf-pins
-reports 3300 on the eMMC and i2c4 pins and 1800 on the uart4 pins:
-
-  # ls /sys/class/mmc_host
-  mmc0  mmc1  mmc2
-  # dmesg | grep mmc
-  [    1.750284] mmc0: SDHCI controller on 4310000.mmc [4310000.mmc] using ADMA 64-bit
-  [    1.752003] mmc1: SDHCI controller on 4300000.mmc [4300000.mmc] using ADMA 64-bit
-  [    1.878043] mmc1: Failed to initialize a non-removable card
-  [    2.226762] mmc2: SDHCI controller on 4320000.mmc [4320000.mmc] using ADMA 64-bit
-
-[1] https://github.com/milkv-duo/duo-files/blob/main/duo-s/hardware/duo_s_SCH_v1.1.pdf
-
+Fixes: 66153532fb18 ("riscv64: dts: sophgo: add initial Milk-V Duo S board support")
+Signed-off-by: Shuwei Wu <shuwei.wu@mailbox.org>
 ---
-Shuwei Wu (2):
-      riscv: dts: sophgo: sg2000-milkv-duo-s: Fix pin power-source voltages
-      arm64: dts: sophgo: sg2000-milkv-duo-s: Fix pin power-source voltages
-
- arch/arm64/boot/dts/sophgo/sg2000-milkv-duo-s.dts | 14 +++++++-------
  arch/riscv/boot/dts/sophgo/sg2000-milkv-duo-s.dts | 14 +++++++-------
- 2 files changed, 14 insertions(+), 14 deletions(-)
----
-base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
-change-id: 20261223-b4-sg2000-duos-uart4-f85494fcd997
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-Best regards,
---  
-Shuwei Wu <shuwei.wu@mailbox.org>
+diff --git a/arch/riscv/boot/dts/sophgo/sg2000-milkv-duo-s.dts b/arch/riscv/boot/dts/sophgo/sg2000-milkv-duo-s.dts
+index 78a257839f6f..99169198b859 100644
+--- a/arch/riscv/boot/dts/sophgo/sg2000-milkv-duo-s.dts
++++ b/arch/riscv/boot/dts/sophgo/sg2000-milkv-duo-s.dts
+@@ -40,21 +40,21 @@ emmc-rstn-pins {
+ 			pinmux = <PINMUX(PIN_EMMC_RSTN, 0)>;
+ 			bias-pull-up;
+ 			drive-strength-microamp = <10800>;
+-			power-source = <1800>;
++			power-source = <3300>;
+ 		};
+ 
+ 		emmc-clk-pins {
+ 			pinmux = <PINMUX(PIN_EMMC_CLK, 0)>;
+ 			bias-pull-up;
+ 			drive-strength-microamp = <10800>;
+-			power-source = <1800>;
++			power-source = <3300>;
+ 		};
+ 
+ 		emmc-cmd-pins {
+ 			pinmux = <PINMUX(PIN_EMMC_CMD, 0)>;
+ 			bias-pull-up;
+ 			drive-strength-microamp = <10800>;
+-			power-source = <1800>;
++			power-source = <3300>;
+ 		};
+ 
+ 		emmc-data-pins {
+@@ -64,7 +64,7 @@ emmc-data-pins {
+ 				 <PINMUX(PIN_EMMC_DAT3, 0)>;
+ 			bias-pull-up;
+ 			drive-strength-microamp = <10800>;
+-			power-source = <1800>;
++			power-source = <3300>;
+ 		};
+ 	};
+ 
+@@ -74,7 +74,7 @@ i2c4-pins {
+ 				 <PINMUX(PIN_VIVO_D0, 7)>;
+ 			bias-pull-up;
+ 			drive-strength-microamp = <4000>;
+-			power-source = <1800>;
++			power-source = <3300>;
+ 		};
+ 	};
+ 
+@@ -152,7 +152,7 @@ uart4-data-pins {
+ 			pinmux = <PINMUX(PIN_UART2_TX, 5)>,
+ 				 <PINMUX(PIN_UART2_RX, 5)>;
+ 			drive-strength-microamp = <10800>;
+-			power-source = <3300>;
++			power-source = <1800>;
+ 		};
+ 
+ 		uart4-control-pins {
+@@ -160,7 +160,7 @@ uart4-control-pins {
+ 				 <PINMUX(PIN_UART2_RTS, 5)>;
+ 			bias-pull-up;
+ 			drive-strength-microamp = <10800>;
+-			power-source = <3300>;
++			power-source = <1800>;
+ 		};
+ 	};
+ };
+
+-- 
+2.55.0
 
