@@ -1,56 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.161
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798299312;
-	b=qQ8MrJ01HCcFGHv+OyRuv0SlQdpqihvmIEKZCGzHspHjX2EsyUQo7qGIjHzl8bzbKLU2
-	 t5IbwTQacqSKVEMrgDTa8QSxoW1DQ7/EbnyrEM6cagpaSbA5SODuN3aNwGQ/hc+GY1jVs
-	 PAvEgZjRPTzfkh+WUKoz1YNm7QzfNnty0PfgBcRGbexfBtsKpaISFdapVnbDnESC8sMMO
-	 CrZb8FJjF1HIRqxomabhPASe/FxEw7Tx/XWwnCMaMkjqjeO8EaBFBd3ncfHsGrgQM0mxx
-	 8W1vLgQeWxgZQglA0IjcWEnsW2KykgjREH2P3TAqv3TGX3lLtKWxz89eTXYqkpefbSA==
+	t=1798421157;
+	b=f3BbcKF9K0sMZhZ75UZFTT0q8SJF/9E5eQpYFl+nT9koXX38Znap4YOhBIChc5/LLnt6
+	 nnfo2yXJF6mxHDbD9sO5CSjH9LQNcWUB3R9qaMGvlKZiEFEEZsMhCpS+7j76ss1Gv5gMh
+	 215cOJvHpp4zCsAsmsl7H85QOg5PW8Lu5cfLjHZRs4m5suVFpZHQzY46tRtNDIsdR6j61
+	 sAL/5z8h4SZPSZoX3VoX9AqKCmDspuCKpyvJDjC2rXuzX0OtR4pnXiiA1PexbI1yCvoua
+	 6LZbQpn9dbnRmRd9Rtu8nbTaKy8Hz9fTeE3SU0mJ0zAHnq5xa6kH8gsJdIvGoZqGFUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798299312;
-	h=DMARC-Filter:Received:DKIM-Signature:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
-	 From:To:X-Mailer:References:In-Reply-To:X-MBO-RS-META:X-MBO-RS-ID;
-	bh=LACkY449gsCiqOg4BdDT03h+CY+jYvxDLZhOsvFpqPo=;
-	b=cPHVCgGu3tojJ1YU7tbKPwFent6gZWZo9A0zU3X5y4vgtHyfhNtQd0kqXU9GYHSvpyDL
-	 gk+6VUXGQyqzieJNkhOUN/4Y33Iv5h91k7kkR4L36Op1RNDZfnGD62yR2uJck27MI8lm6
-	 RfnoVLQvZJfhMoqXRPOH1cZRRoAwtL2IATircnj4oUyrlivh9/x7ehyvnA3ckmqr2XkAO
-	 nO34hZomPFG/Em0hYmgNx4G6sr3WnoQfq9zOwfyNw+pwVg+M+5k6JZNeR+AaUX1njeHX3
-	 WwjanOmvZ/E5vUAhrvKAxaGPLmv2CFzomd74T+POhFCdJEIRTVJWetvj/1334O8kIEg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798421157;
+	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-MBO-RS-META:X-MBO-RS-ID;
+	bh=Br3IrQqPE/WlYyCiKDhI/0n6gx7uRjOjoMUHjzTmIWA=;
+	b=sUttJjfM0Sn1DTp8Y1RDmvtryBE4xJuSlLCb4TanR5gGQ1kVsL8GGr+7du9Le5PGcxKI
+	 S312RkPavYaz/7VvMwLC28DJjOOylfxpWNG3zciDw0RXzK9tI51XnMgA5Z0kebsLDf+KS
+	 BTFRvkrRFWmBq2e2neXrmlITTs9FBBs6yn6+zn5l75tp0i0sLAM2DUricJo9PdaAPhm9W
+	 ltChZnPs0I/IV5uyzFw+TwCQoQnotpCoz+cOA+zejrUE9JsiheqTjtDWS25c/jN0CNLfZ
+	 bY4nEY0HC11NYfqSF4X2G2HCr+r7vjstvM4YNVAYMm0wPoRhcWsO/bRalE12sF278/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mailbox.org;
 	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=XaBtRnwq;
-	arc=none smtp.remote-ip=80.241.56.161
-Received: from mout-p-103.mailbox.org (mout-p-103.mailbox.org [80.241.56.161])
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=S3hw8N0d;
+	arc=none smtp.remote-ip=80.241.56.171
+Received: from mout-p-201.mailbox.org (mout-p-201.mailbox.org [80.241.56.171])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA170606A31F
-	for <sophgo@lists.linux.dev>; Sat, 26 Dec 2026 15:35:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA170606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 367C6606A32C;
+	Mon, 28 Dec 2026 01:25:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 367C6606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=XaBtRnwq
-Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
+	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=S3hw8N0d
+Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mout-p-103.mailbox.org (Postfix) with ESMTPS id 4jxRVt4mWmzKngh;
-	Sat, 26 Dec 2026 16:35:02 +0100 (CET)
+	by mout-p-201.mailbox.org (Postfix) with ESMTPS id 4jyJZ84HdMzMlGp;
+	Mon, 28 Dec 2026 02:25:52 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1798299302;
+	t=1798421152;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=LACkY449gsCiqOg4BdDT03h+CY+jYvxDLZhOsvFpqPo=;
-	b=XaBtRnwq9BTAP59QrNRqhl3c9DHNdgHC+2O9jAYaXgPs6/YNMAN1zRoBkFDKJpYA9Q6O8j
-	L+gD634wAT6t600VFBGEtfoBdInXklK3tKIbZHWiJGXURubs2Thy8dvHZYIB1mupYEQgzg
-	cSB9oEycoqDkpEdYUIm8jBVZmslhAe4zhyzmIQby/kO4ncGncBpvNjC7sY8gpYDlI0aIQO
-	Nc8pVoTK5FHkqxO111AWRKbH1jKfKTsJqtI+6W7s/XRF1So1M2ggSx0wXwFlyJfJveKIwO
-	qAr8zd6Bd3frQYp/jPbXxMBboTbaiBXzJhRHCcAX3redDd/49hHMh2j2hqWsAg==
+	bh=Br3IrQqPE/WlYyCiKDhI/0n6gx7uRjOjoMUHjzTmIWA=;
+	b=S3hw8N0dQZvZTD6nLQh3lBht6FQTDaQkyWgyCy94xGeoVVOu68+qR+rcmttab+4lAL0u0l
+	+uVcncEoFrNC1YGSaxsqLl2Ekn2D2HRfnCA4qOWRNuIrkEmnTdyqDiDc2+fxaEWA73lhcJ
+	gVfOC7tmK/gVbjoH+OVSjrT2stsNqRy5p3wTS2hRrESCI0FraCRHCy+vIifhVoYkNSydIw
+	/HcUdEbShhVmrq0Wkydl7+pK6xqAT5SEskRs+yJHZZlASHRkqf4b/Pl53B6EOZLYnY+tHw
+	Q1V/PHAPNnho38TFV/xDLHXP/aX+WpYg+T35snHQLQlGl2cqZkGsMV8gCW7moQ==
+From: Shuwei Wu <shuwei.wu@mailbox.org>
+Date: Mon, 28 Dec 2026 09:24:56 +0800
+Subject: [PATCH 1/7] dt-bindings: mfd: syscon: Add Sophgo SG2000 VIP syscon
 X-Mailing-List: sophgo@lists.linux.dev
 List-Id: <sophgo.lists.linux.dev>
 List-Post: <mailto:sophgo@lists.linux.dev>
@@ -59,151 +63,55 @@ List-Subscribe: <mailto:sophgo+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:sophgo+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sophgo+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Sat, 26 Dec 2026 23:34:53 +0800
-Message-Id: <DNURWAIOOOJA.3CNBZKAG41VH6@mailbox.org>
-Cc: <devicetree@vger.kernel.org>, <linux-riscv@lists.infradead.org>,
- <sophgo@lists.linux.dev>
-Subject: Re: [PATCH 1/2] riscv: dts: sophgo: sg2000-milkv-duo-s: Fix pin
- power-source voltages
-From: "Shuwei Wu" <shuwei.wu@mailbox.org>
-To: "Inochi Amaoto" <inochiama@gmail.com>, "Shuwei Wu"
- <shuwei.wu@mailbox.org>, "Rob Herring" <robh@kernel.org>, "Krzysztof
- Kozlowski" <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>,
- "Paul Walmsley" <pjw@kernel.org>, "Palmer Dabbelt" <palmer@dabbelt.com>,
- "Albert Ou" <aou@eecs.berkeley.edu>, "Alexandre Ghiti" <alex@ghiti.fr>,
- "Chen Wang" <chen.wang@linux.dev>, "Joshua Milas" <josh.milas@gmail.com>
-X-Mailer: aerc 0.21.0
-References: <20261226-b4-sg2000-duos-uart4-v1-0-a3468112b067@mailbox.org>
- <20261226-b4-sg2000-duos-uart4-v1-1-a3468112b067@mailbox.org>
- <ay9xeauoTp0BEVG1@inochi.infowork>
-In-Reply-To: <ay9xeauoTp0BEVG1@inochi.infowork>
-X-MBO-RS-META: q9ywjijq987bh9rt89pbxbri8seeoehd
-X-MBO-RS-ID: e39dc965f3898ea5464
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261228-sg2000-camera-v1-1-f5e7c5b5377e@mailbox.org>
+References: <20261228-sg2000-camera-v1-0-f5e7c5b5377e@mailbox.org>
+In-Reply-To: <20261228-sg2000-camera-v1-0-f5e7c5b5377e@mailbox.org>
+To: Lee Jones <lee@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Chen Wang <chen.wang@linux.dev>, 
+ Inochi Amaoto <inochiama@gmail.com>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, Paul Walmsley <pjw@kernel.org>, 
+ Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+ Alexandre Ghiti <alex@ghiti.fr>
+Cc: mfd@lists.linux.dev, devicetree@vger.kernel.org, sophgo@lists.linux.dev, 
+ linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-riscv@lists.infradead.org, Shuwei Wu <shuwei.wu@mailbox.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798421138; l=880;
+ i=shuwei.wu@mailbox.org; s=20251125; h=from:subject:message-id;
+ bh=U1hK7qiS7N9k2XH9GCtrvK8cLR6n/VMsqxR+J2vzZiw=;
+ b=Wy01aEbYAl8w0PF8udM5QJ/rHK+XKa02L2Bt/rtpVwKhEGeTEMhqdfjjjjbZz6NtcvUVDWxhM
+ RUWVKwnWdobCyuF7+KluiRYtwmwv7e0ivydu+9/GXPg6eTToqmXIal+
+X-Developer-Key: i=shuwei.wu@mailbox.org; a=ed25519;
+ pk=qZs6i2UZnXkmjUrwO5HJxcfpCvgSNrR4dcU5cjtfTSk=
+X-MBO-RS-META: 3w3s8xr5cguyar4bueparydpnfxz63fs
+X-MBO-RS-ID: 954c735baed0f46a502
 
-Hi Inochi,
+Allow sophgo,sg2000-vip-sys as a syscon for the shared video subsystem
+control registers on SG2000, including the per-MAC CSI-2 resets.
 
-Thanks for the reminder.
+Signed-off-by: Shuwei Wu <shuwei.wu@mailbox.org>
+---
+ Documentation/devicetree/bindings/mfd/syscon.yaml | 1 +
+ 1 file changed, 1 insertion(+)
 
-On Sat Dec 26, 2026 at 3:52 PM CST, Inochi Amaoto wrote:
-> On Sat, Dec 26, 2026 at 01:49:40AM +0800, Shuwei Wu wrote:
->> Fix the power-source values to match the Milk-V Duo S v1.1 schematic,
->> where VDDIO_EMMC and VDDIO_VIVO are 3.3 V and VDDIO_RTC is 1.8 V.
->> This avoids a voltage mismatch when probing mmc1.
->>=20
->> Fixes: 66153532fb18 ("riscv64: dts: sophgo: add initial Milk-V Duo S boa=
-rd support")
->> Signed-off-by: Shuwei Wu <shuwei.wu@mailbox.org>
->> ---
->>  arch/riscv/boot/dts/sophgo/sg2000-milkv-duo-s.dts | 14 +++++++-------
->>  1 file changed, 7 insertions(+), 7 deletions(-)
->>=20
->> diff --git a/arch/riscv/boot/dts/sophgo/sg2000-milkv-duo-s.dts b/arch/ri=
-scv/boot/dts/sophgo/sg2000-milkv-duo-s.dts
->> index 78a257839f6f..99169198b859 100644
->> --- a/arch/riscv/boot/dts/sophgo/sg2000-milkv-duo-s.dts
->> +++ b/arch/riscv/boot/dts/sophgo/sg2000-milkv-duo-s.dts
->> @@ -40,21 +40,21 @@ emmc-rstn-pins {
->>  			pinmux =3D <PINMUX(PIN_EMMC_RSTN, 0)>;
->>  			bias-pull-up;
->>  			drive-strength-microamp =3D <10800>;
->> -			power-source =3D <1800>;
->> +			power-source =3D <3300>;
->>  		};
->> =20
->>  		emmc-clk-pins {
->>  			pinmux =3D <PINMUX(PIN_EMMC_CLK, 0)>;
->>  			bias-pull-up;
->>  			drive-strength-microamp =3D <10800>;
->> -			power-source =3D <1800>;
->> +			power-source =3D <3300>;
->>  		};
->> =20
->>  		emmc-cmd-pins {
->>  			pinmux =3D <PINMUX(PIN_EMMC_CMD, 0)>;
->>  			bias-pull-up;
->>  			drive-strength-microamp =3D <10800>;
->> -			power-source =3D <1800>;
->> +			power-source =3D <3300>;
->>  		};
->> =20
->>  		emmc-data-pins {
->> @@ -64,7 +64,7 @@ emmc-data-pins {
->>  				 <PINMUX(PIN_EMMC_DAT3, 0)>;
->>  			bias-pull-up;
->>  			drive-strength-microamp =3D <10800>;
->> -			power-source =3D <1800>;
->> +			power-source =3D <3300>;
->>  		};
->>  	};
->> =20
->> @@ -74,7 +74,7 @@ i2c4-pins {
->>  				 <PINMUX(PIN_VIVO_D0, 7)>;
->>  			bias-pull-up;
->>  			drive-strength-microamp =3D <4000>;
->> -			power-source =3D <1800>;
->> +			power-source =3D <3300>;
->>  		};
->>  	};
->> =20
->> @@ -152,7 +152,7 @@ uart4-data-pins {
->>  			pinmux =3D <PINMUX(PIN_UART2_TX, 5)>,
->>  				 <PINMUX(PIN_UART2_RX, 5)>;
->>  			drive-strength-microamp =3D <10800>;
->> -			power-source =3D <3300>;
->> +			power-source =3D <1800>;
->>  		};
->> =20
->>  		uart4-control-pins {
->> @@ -160,7 +160,7 @@ uart4-control-pins {
->>  				 <PINMUX(PIN_UART2_RTS, 5)>;
->>  			bias-pull-up;
->>  			drive-strength-microamp =3D <10800>;
->> -			power-source =3D <3300>;
->> +			power-source =3D <1800>;
->>  		};
->>  	};
->>  };
->>=20
->> --=20
->> 2.55.0
->>=20
->
-> I think you need an extra check, IIRC 3.3V and 1.8V pin have different
-> drive strength. This means changing the power-souce may not be enough,
-> as the same strength value may lead to different hardware strength.
-> Please do a double check. Thanks.
+diff --git a/Documentation/devicetree/bindings/mfd/syscon.yaml b/Documentation/devicetree/bindings/mfd/syscon.yaml
+index 80ff0e1caca2..af5bc012f156 100644
+--- a/Documentation/devicetree/bindings/mfd/syscon.yaml
++++ b/Documentation/devicetree/bindings/mfd/syscon.yaml
+@@ -123,6 +123,7 @@ properties:
+               - rockchip,rk3576-qos
+               - rockchip,rk3588-qos
+               - rockchip,rv1126-qos
++              - sophgo,sg2000-vip-sys
+               - st,spear1340-misc
+               - stericsson,nomadik-pmu
+               - starfive,jh7100-sysmain
 
-I checked the pin groups against pinctrl-sg2000.c and the pinconf-pins
-output on the board:
+-- 
+2.55.0
 
-- emmc_cfg on VDDIO_EMMC, IO_TYPE_1V8_OR_3V3, 1800 -> 3300mV:
-  Before the fix, emmc_cfg failed to bind due to the VDDIO_EMMC voltage
-  conflict, so the pins stayed at their hardware reset default of
-  reg =3D 2, which is 10800uA at 3.3V. After changing to 3300mV,
-  drive-strength-microamp =3D 10800 matches sg2000_18od33_3v3_oc_map[2]
-  exactly, so the hardware setting stays at reg =3D 2 and 10800uA.
-- i2c4_cfg on VDDIO_VIVO, IO_TYPE_1V8_OR_3V3, 1800 -> 3300mV:
-  drive-strength-microamp is 4000, which is below the minimum of both
-  sg2000_18od33_1v8_oc_map at 7800 and sg2000_18od33_3v3_oc_map at 5500.
-  Both select reg =3D 0, so the actual drive strength on the 3.3V rail is
-  5500uA.
-- uart4_cfg on VDDIO_RTC, IO_TYPE_1V8_ONLY, 3300 -> 1800mV:
-  PIN_UART2_* are IO_TYPE_1V8_ONLY, so sg2000_get_oc_map() always uses
-  sg2000_1v8_oc_map regardless of power-source. 10800 is below the
-  minimum 12800 and selects reg =3D 0 at 12800uA.
-
-Although the hardware register values stay unchanged, I will update i2c4_cf=
-g
-to 5500 and uart4_cfg to 12800 in v2 so the DT matches the actual table ent=
-ries.
-
->
-> Regards,
-> Inochi
-
---=20
-Best regards,
-Shuwei Wu
