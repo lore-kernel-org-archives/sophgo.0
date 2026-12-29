@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798544676;
-	b=UAIeY9yp1rkRdlfZAEU3xwi6r4473KLx/bjaTBJAH+77N00ceIf0nZXvIYdUybc1wfS6
-	 X9ABN5W5OCT0KTU0FjiET5P53N+cmzFlVZq0xWQU0kL8sSn7mJSvxQZUVmMVXxZ6Z+mjq
-	 ODDDGQfA1bB2dkP8FBil8CdVD2IINDEm/2dbTzzIP67yM+C/ekA/o08e1eJsnd9WXuemX
-	 q2GKuepnCAoBJKY9Y0Vrv1Phz8eVkqyTCl/NZ/gPumz/vGX7MsGWwwH/kyoMbF0ZwaydV
-	 7EXWZvqmXz60Rils64mehujzwIqB//8Ly35mFnZPCQWu8BzOa8t9OOUpCJ3u+8Je3Rg==
+	t=1798544678;
+	b=keWvWoqB2ETL43oc9wmkiLVo+aI6T6ldtDWkrDxVdJPSTmnQ7kv6jqKBAkw0qH5yRl/J
+	 jLSsHf3azAmlDb9mZneASsIqjCsNjw7buzB/Xvag/G3OKGhEhLOLeq8rvsLPlu6ATTz7k
+	 /J+SSXBx1pAKGhW2Ok2dF2fMp8J664iVbL5dFyQgKynDNP6hamIsBufSywtZ4GOiAHZ18
+	 VGUzm8UDUoBpIbHboo08Fl6iXheYkML6IUU/BIlQF06NqUjXejaz5DNmmHj6Uzl8LSqBq
+	 zk9zrXjHcYs+LKoGrub1I5UgJF6HKu8qgiUoSZXTpYyiUrI91TmgxSWUfUbybrYRQNw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798544676;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798544678;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=9/GLlFQXFxHTSqQJtCHDN2AuneXmK5OwEXMPKK3FjYc=;
-	b=CvZ7b6uNRUQiaGZLwR1Y7hkBObzJHxsbJhljMpHd0dPqZKKwhchlxPNNdIxDktB6qpkA
-	 qk+KRk+z+A4BE53q/zrNvoFF+uV7OBzhW/1lpENR2B35MaWV1M5oHStESX8DUJtlSsVU7
-	 Fb/e8G9AbFMLOvOzHQw8ARbUjgOn5GeXMXZUVwt508B3AdjOxWz50Rpw/YOiS9FrYynPU
-	 lbfkFs869EQZyyWd8gk+Ni8EFybaGmbN5rFyANxu3EVxje52dTFUQu98d2jevWr144CgI
-	 fxTwhxwVSTTBqyb51DKBNVbqO/EBbcLx3ZTjVZLkBdK5du1JsbL4W5uA4hvsPn8TdzQ==
+	bh=yVXKC1uAXJJEaX+tCtaYs4/77ehWGtgpV1u4k+2HYMU=;
+	b=bDBphFb9w+aj25x5WhMIbdd6q6jiKs3+Lid48OlChgAvggk02Va3fQw+tvt/BRXD8WiL
+	 2rZpVj0BSxTwhmTkENf55Ie3XVF1wYWNlvXVWyEUE/cKpmgqGrZysgyicw7nH1cw5WJxQ
+	 1H/Du9nv0GP1mj0phy1Gfn4d0VEc7H+VG/jv7FqgdAZiwdrpOvDzKCMyJa+lJ7O1UNIqz
+	 LlCtnhaCDP5dOPyg2fweuu/KrN7+XGtaTfEZzlnYOAf7Oh8D3ekp8SoaApTn8jQm05WTn
+	 Cji/i/2D+bLAL5SbMtmVMuRQdJNCKbXJn+UTDPXFc9aboQygeVawur19hiPnMF7n5Xg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mTW76iQ7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VycRIdMB;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB692606A683;
-	Tue, 29 Dec 2026 11:44:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58279606A68C;
+	Tue, 29 Dec 2026 11:44:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mTW76iQ7
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VycRIdMB
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798544676;
-	b=pbVPzg8R4ABiIIdccoxZeARsdFAIjerANP17wdd4iziEfJuq1Ti0qRO0N+CgdYZsLr+O
-	 Nx4otaeKDT8lXkSLVBTTMWIhYVfXdA+xSz5fliIiPoiVzDtjy+d5Nb7ZfEO2PVfxZiOAk
-	 yHUX1eLUbS9V3eEy6DxFnt8Y+ZbjNjR8y0rDhnbqrNBDYXgQ/HtQGrMoHNEcoQXSd9MYk
-	 Rqy5J1zJ2LKpXfcZpiHNYVf8GuoBhWSUy2oczMcnb1UqfVkfZhtRxcLCbWEX6s/u+v11n
-	 o0qz8/aDYNwuIjXMghfkfcVQ+Hs9oxHWfRz+rNKru7ZFuLO9ih/dBTvGqr5jTqfMchA==
+	t=1798544677;
+	b=SmdnOoHl0Y3v8iKwBO5Ipp9H868t75LIu3V46zBeRc3g7Z8CkPBKqDmBwRQoWJOO1qhF
+	 UQ+9mBqM2mT4+unyXZx0qRSVSwu6/TaQ74JaXbTDI1sVrd+0e2+fQH9MuELkX9SEavPey
+	 pmRx01wZD//rnCPHWcfCUX87QhevTReBNvuOIkYcVNR6QRom2T27KLmaXwaXqrgN1AD4J
+	 Gxn/SF+GbdUkfd1WlgmTeoiikZtRTs/saTNjMKCo8sSQOH4+WFvp/FDmU44GCS9Poq5vw
+	 QcmdMq6qXq2cFtZehJAkuDPzx01sw514rc9ujSYkWRMprhFnOzyBT4RfBTPiwkgywig==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798544676;
+	c=relaxed/relaxed; t=1798544677;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=9/GLlFQXFxHTSqQJtCHDN2AuneXmK5OwEXMPKK3FjYc=;
-	b=aDFp/bXUjV7irwgmW8/rUf5M6hNUQs7qvxrlerpddpUCSCdsTcq4uv0S/RvIPg254xSz
-	 RtrupJLjqwXhA6l22Cs2ERLP2FyCrKc1YSBKrSL548mrBZYRs2qewW4whkyFIrw+eq+it
-	 TtnnJnq96hVSjMVkbod5RRaAIpE9zEu3WC74ou5gAligbgR5hvZsRoXESn9R/OtlwoLcn
-	 wWam+Z986iU89R1rwRMuEo/2L9PX34tZVs2Ix+7d9OFCBHByXGtZUXOPii3V+Lcoimauv
-	 YjnVp1PMVJFMueK710nSMUM+m2dywPmI9JCl+lsSkzuoMP3g/u/nl6w1xJFf43yYogw==
+	bh=yVXKC1uAXJJEaX+tCtaYs4/77ehWGtgpV1u4k+2HYMU=;
+	b=wrIC9yK/1MPBQxA8t/6yodI0ix30/AaQ++iZTe8/PNHr1B+XePoTty/ZYY41D3UYtSmX
+	 WZQEWOJRO6M58Qd3IqzCSmoV1KpC+yxd1KTmk3aFLrEp3OmuIzqdDOkAaWT3I6nmrmPEy
+	 SzjWPBuIb5uwHhCSuXS1+10B8KWKiHsV7r5Fz6UNndqf4ZgUKUniKR4mt44jiXqB+jnyx
+	 zK2nTp+2c+ehvOuiPkhtOqloL14jXlc/a1qbEUQTneItU6cOZULd7f11wsYvF3k6nQRZ8
+	 eSIgyeryv+BNz5nYrCrVCNDJjeOyNmWe6YNDmCml6qnc8e3f4t2GYfC4TTkUK76OrvA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4894E1F00AEF;
+	by smtp.kernel.org (Postfix) with ESMTPS id B6CD31F000DC;
 	Tue, 29 Dec 2026 11:44:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798544676;
-	bh=9/GLlFQXFxHTSqQJtCHDN2AuneXmK5OwEXMPKK3FjYc=;
+	s=k20260515; t=1798544677;
+	bh=yVXKC1uAXJJEaX+tCtaYs4/77ehWGtgpV1u4k+2HYMU=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=mTW76iQ7zZImX0oInrZPBWdIGxq2Hrogm6Ama4HEgxR1ts2f1TlZhHtKykitJcO2f
-	 Q6cGT3f/BrB7bX5h9kDfo/k/kZlAPq58X6nLoEy2kWyqNP0gDDuB9xquWVEmnmP/ya
-	 aJKCO/YqmobjpTVbOaesGcxb7Vjjk00M7lWaKyC9eHSAQxyicvrv0D++aUb+hvye47
-	 M9g0wTsqEPgzi6XkNc34DguwgTfxV06Gw6Thi30W2rGUGp9jCZVZxXs8x2m912d4Up
-	 ECj2NC+fdovlJjTRLbICdcVm7olsFqg70zgkSh3moXhdx7ZbobA7xRDZgR8af74jdH
-	 sXuKSMH8QD+xw==
+	b=VycRIdMBXFd3H8WvDiz/garCDf+0t+Uys+HpmrdT5kQ9Ye8SQq4ZSWlvZ4/wf6cKc
+	 80vGBkrda4Kpf7cS39Epe/6IeeYBO008b9RaPP74Z5I8BXkl7zkQtI1mnmYrXAmMQG
+	 C+Fd+61WE+SzjfnNE9vCA6074GAc0fHaobmS/i2UtiEo5+EEr0wgvuGpijO/moJVLB
+	 w6Sd1h90S/kA81YW675LKtF2F7GalFHBcyHMdVD5aeQLWkqlqin8QLstWEScbvXwx2
+	 BmT/PtpWToxiW2NyPcnFIewE+aK7bM79tvvCpdaRQmxjy07Kwb8i32anfusZ5wgtSG
+	 CyRNm9DC3731A==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5C5F55863B;
+	by lkml.kernel.org (Postfix) with ESMTP id 9E4DF5863F;
 	Tue, 29 Dec 2026 11:44:32 +0000 (UTC)
 From: Jian Hu via B4 Relay <devnull+jian.hu.amlogic.com@kernel.org>
-Date: Tue, 29 Dec 2026 19:44:30 +0800
-Subject: [PATCH 06/12] clk: renesas: rzg2l: Handle divider_get_val() errors
+Date: Tue, 29 Dec 2026 19:44:31 +0800
+Subject: [PATCH 07/12] clk: sophgo: cv18xx-ip: Handle divider_get_val()
+ errors
 X-Mailing-List: sophgo@lists.linux.dev
 List-Id: <sophgo.lists.linux.dev>
 List-Post: <mailto:sophgo@lists.linux.dev>
@@ -83,7 +84,7 @@ List-Owner: <mailto:sophgo+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-clk-divider-get-val-checks-v1-6-7a2384e5ab56@amlogic.com>
+Message-Id: <20261229-clk-divider-get-val-checks-v1-7-7a2384e5ab56@amlogic.com>
 References: <20261229-clk-divider-get-val-checks-v1-0-7a2384e5ab56@amlogic.com>
 In-Reply-To: <20261229-clk-divider-get-val-checks-v1-0-7a2384e5ab56@amlogic.com>
 To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
@@ -124,11 +125,11 @@ Cc: linux-clk@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
  freedreno@lists.freedesktop.org, Jian Hu <jian.hu@amlogic.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798544668; l=1364;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798544668; l=2304;
  i=jian.hu@amlogic.com; s=20261225; h=from:subject:message-id;
- bh=Wtz7s6MkouGD80iZIEIP97EVSKRXxm3R2fScNNxgs50=;
- b=lgytKlviWulS+ToKYG3rfgeBU7kHsjnZnTQCSSNTPBz7D9mFZptyU66lQso4Cj10oV7E+0+yp
- Li8lzccwwqoB+2jZKDik4ip6dEIxEO85yqB3uSMYd5pw9mBXHdVPtL3
+ bh=zMlGg9+z+8Fh/zH3TNO8gQ/vLGvU3QnUloDgNUpyhZY=;
+ b=dPOWT1awMS75noUWz85nMQPfyw5ChxMJwz2yMyjhJEX0l0q1mtoDpORDbdxrpu7nyRx3wjr1X
+ 4aDrIqXPaZLBFmDvDzCCba0klo0HgP9gHocBtbhw9SXBMWGjARn1OOp
 X-Developer-Key: i=jian.hu@amlogic.com; a=ed25519;
  pk=s0vLpX6fGNATP1IjsnrN0QwjwQX4WKz+dLjyhwULRvU=
 X-Endpoint-Received: by B4 Relay for jian.hu@amlogic.com/20261225 with
@@ -140,39 +141,70 @@ Content-Transfer-Encoding: 7bit
 From: Jian Hu <jian.hu@amlogic.com>
 
 divider_get_val() returns -EINVAL when the requested rate cannot be
-represented by the divider table or flags. rzg3s_div_clk_set_rate()
-stores the result in a u32 and writes it with CPG_WEN_BIT shifted into
-the register without checking for an error, so an invalid rate programs
-a corrupted divider value instead of failing.
+represented by the divider table or flags. div_set_rate(), mux_set_rate()
+and mmux_set_rate() store the result in an unsigned long and pass it to
+div_helper_set_rate() without checking for an error, so an invalid rate
+programs a corrupted divider value instead of failing.
 
 Store the result in an int and return the error before updating the
-register.
+divider in all three functions.
 
-Fixes: 62b1feac4858 ("clk: renesas: rzg2l: Add divider clock for RZ/G3S")
+Fixes: 80fd61ec4612 ("clk: sophgo: Add clock support for CV1800 SoC")
 Signed-off-by: Jian Hu <jian.hu@amlogic.com>
 ---
- drivers/clk/renesas/rzg2l-cpg.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/clk/sophgo/clk-cv18xx-ip.c | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/clk/renesas/rzg2l-cpg.c b/drivers/clk/renesas/rzg2l-cpg.c
-index f6293c968bcf..50837f003475 100644
---- a/drivers/clk/renesas/rzg2l-cpg.c
-+++ b/drivers/clk/renesas/rzg2l-cpg.c
-@@ -389,11 +389,13 @@ static int rzg3s_div_clk_set_rate(struct clk_hw *hw, unsigned long rate,
- 	u32 off = GET_REG_OFFSET(clk_hw_data->conf);
- 	u32 shift = GET_SHIFT(clk_hw_data->conf);
- 	unsigned long flags;
--	u32 val;
+diff --git a/drivers/clk/sophgo/clk-cv18xx-ip.c b/drivers/clk/sophgo/clk-cv18xx-ip.c
+index e936e3154003..0cc6463abad6 100644
+--- a/drivers/clk/sophgo/clk-cv18xx-ip.c
++++ b/drivers/clk/sophgo/clk-cv18xx-ip.c
+@@ -281,10 +281,12 @@ static int div_set_rate(struct clk_hw *hw, unsigned long rate,
+ 			 unsigned long parent_rate)
+ {
+ 	struct cv1800_clk_div *div = hw_to_cv1800_clk_div(hw);
+-	unsigned long val;
 +	int val;
- 	int ret;
  
- 	val = divider_get_val(rate, parent_rate, div_hw_data->dtable, div_hw_data->width,
- 			      CLK_DIVIDER_ROUND_CLOSEST);
+ 	val = divider_get_val(rate, parent_rate, NULL,
+ 			      div->div.width, div->div.flags);
 +	if (val < 0)
 +		return val;
  
- 	spin_lock_irqsave(&priv->rmw_lock, flags);
- 	writel((CPG_WEN_BIT | val) << shift, priv->base + off);
+ 	return div_helper_set_rate(&div->common, &div->div, val);
+ }
+@@ -458,10 +460,12 @@ static int mux_set_rate(struct clk_hw *hw, unsigned long rate,
+ 			unsigned long parent_rate)
+ {
+ 	struct cv1800_clk_mux *mux = hw_to_cv1800_clk_mux(hw);
+-	unsigned long val;
++	int val;
+ 
+ 	val = divider_get_val(rate, parent_rate, NULL,
+ 			      mux->div.width, mux->div.flags);
++	if (val < 0)
++		return val;
+ 
+ 	return div_helper_set_rate(&mux->common, &mux->div, val);
+ }
+@@ -715,7 +719,7 @@ static int mmux_set_rate(struct clk_hw *hw, unsigned long rate,
+ {
+ 	struct cv1800_clk_mmux *mmux = hw_to_cv1800_clk_mmux(hw);
+ 	struct cv1800_clk_regfield *div;
+-	unsigned long val;
++	int val;
+ 
+ 	if (cv1800_clk_checkbit(&mmux->common, &mmux->bypass))
+ 		return parent_rate;
+@@ -727,6 +731,8 @@ static int mmux_set_rate(struct clk_hw *hw, unsigned long rate,
+ 
+ 	val = divider_get_val(rate, parent_rate, NULL,
+ 			      div->width, div->flags);
++	if (val < 0)
++		return val;
+ 
+ 	return div_helper_set_rate(&mmux->common, div, val);
+ }
 
 -- 
 2.53.0
