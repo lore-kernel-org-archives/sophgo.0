@@ -1,60 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798533305;
-	b=E4UpXtfKhXJ478ODyOUxmZi+hn4wA+kSGd+wX+jAkptgPTppMvjsZReNod0M9400XiYo
-	 Bus1cbsA2ZHyI/SmcvvihRPqAd4pruoTps8/3+5VUJYjKxAzBYFvKhkc5V5O9FDEXxVsP
-	 PL55yFYCU8hUOS5gZ27xvyOQePwo+xP9PPOhC8eUuG6G4XqabJE7WpRTMKokt4MM7BRo1
-	 Ywhk4wioMVf+9oljKYYcmTZ23507I4LuJ7Qa4eu8oCvM+UepuaTkZQwWsrKkGHT0vAPMV
-	 RaZ8LJezIWd/07tSp0ObB8UiPJlrkYNlXsIJhjUf+dm5wiUaO9CEFEZl8qswJ39+PkA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798533305;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=iV/C8z6LhGlZVnCraAgZe9VDWiupUbEH8zSnnFn7eXw=;
-	b=kKnwUCps49/140Qci+nIDwLXFfA1dWbWzvQVQ+mmB9y9cKfUaUiR+6tRMgnLGvUaWdSZ
-	 TZFcQXfDCEKxkBi3Dg93Ug6WbgmunFHx0hxN3lbEJblCpxZHm8dLWEl2hrs7HvS6o9Pyu
-	 wNBjs6lcJJKLn2ZJaNcYw+TqNsqhdPn5Wv4/VFjW+EMiuyz8VPcgc2SqEhUyHiesxee0O
-	 PCr7MNecIKdpggAlAmLyNHH+ahkgxFHuq+G+YaP+xuHR36P0MqQkVEF7OEitHG8GQ9/Qg
-	 9v/xZQzdKn+drAPEb+myYLRVMZxCNo3uyqvKwqTDDa2s+8GKagOlPMiJPXbZI/uBYuA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TKETljXw;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798544672;
+	b=0Je8KrdtVsD7mlsISwXt54e9QZEKDmE2k1+GrSBaKa9RsgZlm0mZmIt2PROcLKI3PcNO
+	 LYlv0BF3YSqzgslTfcUCnT75lsG9ru3jKOQ1mnrAFokWfskSK977OOjMtouXuQYpTK5pG
+	 yu2speFqI7Cr2O7x3nIGaS46jEKcwYeNfD7YC5wOA0RuSWw8BCOGrPXYR03U6s6xxIy1F
+	 1dCxmTierzg7RKzLkFw0yMXgYDvNttGwsjXT1rx6MySPtNCcA4xLlMp3w7LYpPr9szD5X
+	 k6druEPejOSexcdroTHDnqggxPO6XTv3vpDw74aRITOFEKbVCyYgirUpuf5vBnSPa/g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798544672;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=1Br6dAuJxzvx9RLecYteLg5rzwKW0toFO8bCygcWqvU=;
+	b=BVhqa3JY8LsPnl/L+nQAqSZUS1H3AfU3rMbu0gZ9dgP2ddERMOvrqkLERcV0Rrl7Y8OB
+	 O1RpvfDoU57dFo07MqcowKAZNPmCCQtbQ5BvuzVT/EagkpPi8/6f4t3zjiAK74ZSlmUqP
+	 fhRbikyQN+psfh7GO9YLEcUHI8qE46tU3NogcreED/tbHJPqFXx6doqCGqND5iB4SPt73
+	 bMpUMV+jNpa/I/gIB8qhI+zXa4CLeZrp8b+CwEo4TO9iCZpu+Yttj3UXp01h1R+TPa646
+	 kJNOWcjQzHfs7vQizob22s0sX2uqv3NG4YwqT2r3C/oTeXrseQWT641uVq+94/hpKgg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VCepaXtY;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7052606A31F;
-	Tue, 29 Dec 2026 08:35:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E8D3606A682;
+	Tue, 29 Dec 2026 11:44:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TKETljXw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3FA671F000DA;
-	Tue, 29 Dec 2026 08:35:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VCepaXtY
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798544672;
+	b=I35EwKp6NFWQLBRPGVb2PRz1ZLURoNsE909MnPggMweg3uUaxKTdEp8dILJh1CVOERon
+	 gyjDolAFFgU7+hzD+SuCKgnAFp5j8htfkwk0Hut8TjKPthtLDOCEY21JW4JTpiabz8j38
+	 iomBuruZbyX0aszPrTkBlSsms266ghIWpnXToy7l5OI9HSsAPF8KbISV4vth1VvEhjEaj
+	 w4QO8ZiTwElvshtWlFRUL97LYymS+Yq5xl9hfN/n9TOVinttC1fRdcFBQBDUJv2yeg9PL
+	 AKgKa4lf6pupH0T7h2jX+9mSvdd00DdyUrWGS0Kl3PHbAY38vw9t0FKuh/syU3acz7g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798544672;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=1Br6dAuJxzvx9RLecYteLg5rzwKW0toFO8bCygcWqvU=;
+	b=hx3gGYJsvWGsJW09jNlZynu/Vf5mNCUz6y9+rWzutcEuAICIL3t9YRI41m1lVnxNAJGm
+	 wMVmlRjuWaDTfPKUz03XiV5jLYpy527E9rzdjT94ZXf+S86nbi++FkZ9UvZi3QpmHnl+u
+	 GlU7/1wMRUZLWCQ+4mN0e4+9ZBrytqrHQknK6f6Q3c0XGLGaeRqAEVGxfakQ8j41GHP34
+	 BuufyrFbRGSvwbfNXp4r0x9vGbnmQ78zWdMaUzLGrdeuExqZE7YdZFXcdYXHICDhRCDi+
+	 uO3Qt9cA5I+T3OCNvHpN9OSuEgTuId7x+S/pt5VT0CKyiNATYbNjO4Siq/WAJN4vAHA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 575151F000DA;
+	Tue, 29 Dec 2026 11:44:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798533305;
-	bh=iV/C8z6LhGlZVnCraAgZe9VDWiupUbEH8zSnnFn7eXw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=TKETljXwSAdcxL5blAeMvRHjTHK4DHQx87aLtNheD/kIH2cXKonNXgixBlmzJMA+L
-	 KpR/nq7YED0gqdCegIXeiDW4wufjH81VqRtvci57Il8gx6I/TIxDuowoogZT02f5Vz
-	 JbnsD/moQPcXrtrq2ZVmhdlXbikRMrawZnUAAL2nB+aVNjeQ6h8C4MgFAPZyTOSajA
-	 UFj1IoNN5lU86cXYZ1zzYoTD/xOQpFkoc5lQfNo83Y6wPTwtlMmFqzLtskLr1FyRtk
-	 5tGV8WSjAmmVzOvXmMNSJy/eSObTbj3MhgP11SJc1OsSIosiETJKDxy8oKAOKunYfn
-	 7gwTGuWjM7Q3Q==
-Date: Tue, 29 Dec 2026 09:35:00 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Shuwei Wu <shuwei.wu@mailbox.org>
-Cc: linux-riscv@lists.infradead.org, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Inochi Amaoto <inochiama@gmail.com>, Palmer Dabbelt <palmer@dabbelt.com>, 
-	Alexandre Ghiti <alex@ghiti.fr>, Paul Walmsley <pjw@kernel.org>, devicetree@vger.kernel.org, 
-	mfd@lists.linux.dev, linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Albert Ou <aou@eecs.berkeley.edu>, Chen Wang <chen.wang@linux.dev>, Rob Herring <robh@kernel.org>, 
-	Philipp Zabel <p.zabel@pengutronix.de>, Lee Jones <lee@kernel.org>, 
-	Mauro Carvalho Chehab <mchehab@kernel.org>, sophgo@lists.linux.dev
-Subject: Re: [PATCH 1/7] dt-bindings: mfd: syscon: Add Sophgo SG2000 VIP
- syscon
-Message-ID: <20261229-lumpy-hoatzin-of-feminism-acbfa3@quoll>
-References: <20261228-sg2000-camera-v1-0-f5e7c5b5377e@mailbox.org>
- <20261228-sg2000-camera-v1-1-f5e7c5b5377e@mailbox.org>
+	s=k20260515; t=1798544672;
+	bh=1Br6dAuJxzvx9RLecYteLg5rzwKW0toFO8bCygcWqvU=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=VCepaXtYCpazfiFCd6ThqBwn99e3mUfkNBqNtOY62uNyZXtdxhNAkednJQgq1Fvzl
+	 0RnkQLncXwflLzEF5rpiQIjuSF09Rt/xmYpQVaJBWeyH0xy85/oUr2PO7Q8N2J4bwf
+	 u59c1HH9YSnqXhFeGbwyWef44PVPDtrVgzxN5BcKQbS4wzP6hMFtGaBb1JSe4qK7KK
+	 381et0IvWd862owWTj4HLf+HwzAQeTjV6KDOQv3gjvCL6CF50aYAUM97H3rC9qLpuH
+	 baj4vYwtAVxhX8Jdpd1GY8ky1OQgniVNKYWX/ARNZxCS5zEtLnQAD3Dos7m1+5/JZu
+	 SvD4uirITFHWQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id A618E58627;
+	Tue, 29 Dec 2026 11:44:30 +0000 (UTC)
+From: Jian Hu via B4 Relay <devnull+jian.hu.amlogic.com@kernel.org>
+Subject: [PATCH 00/12] clk: Fix unchecked divider_get_val() errors
+Date: Tue, 29 Dec 2026 19:44:24 +0800
+Message-Id: <20261229-clk-divider-get-val-checks-v1-0-7a2384e5ab56@amlogic.com>
 X-Mailing-List: sophgo@lists.linux.dev
 List-Id: <sophgo.lists.linux.dev>
 List-Post: <mailto:sophgo@lists.linux.dev>
@@ -64,26 +83,111 @@ List-Unsubscribe: <mailto:sophgo+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sophgo+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261228-sg2000-camera-v1-1-f5e7c5b5377e@mailbox.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MQQqDMBAF0KvIrB3QoWraq0gXkvwkg2JLUkJBv
+ LvB5du8gzKSItOrOSihaNbPXtG3Ddm47AGsrpqkk7EXebLdVnZa1CFxwI/LsrGNsGtmP03GPCC
+ D6TzV4Jvg9X/n8/s8L3eQ2lVsAAAA
+X-Change-ID: 20261229-clk-divider-get-val-checks-f77884e2580f
+To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, 
+ =?utf-8?q?Andreas_F=C3=A4rber?= <afaerber@suse.de>, 
+ Manivannan Sadhasivam <mani@kernel.org>, 
+ Biju Das <biju.das.jz@bp.renesas.com>, 
+ Zhangfei Gao <zhangfei.gao@linaro.org>, 
+ Haojian Zhuang <haojian.zhuang@linaro.org>, 
+ Jorge Ramirez-Ortiz <jorge.ramirez@oss.qualcomm.com>, 
+ Bintian Wang <bintian.wang@huawei.com>, 
+ Michael Turquette <mturquette@linaro.org>, 
+ Jacky Huang <ychuang3@nuvoton.com>, Shan-Chun Hung <schung@nuvoton.com>, 
+ Krzysztof Kozlowski <krzk@kernel.org>, Arnd Bergmann <arnd@arndb.de>, 
+ Vladimir Zapolskiy <vz@mleia.com>, 
+ Piotr Wojtaszczyk <piotr.wojtaszczyk@timesys.com>, 
+ Michael Turquette <mturquette@baylibre.com>, 
+ Geert Uytterhoeven <geert+renesas@glider.be>, 
+ Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>, 
+ Chen Wang <chen.wang@linux.dev>, Inochi Amaoto <inochiama@gmail.com>, 
+ Orson Zhai <orsonzhai@gmail.com>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Chunyan Zhang <zhang.lyra@gmail.com>, Chen-Yu Tsai <wens@kernel.org>, 
+ Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Samuel Holland <samuel@sholland.org>, Maxime Ripard <mripard@kernel.org>, 
+ Rob Clark <robin.clark@oss.qualcomm.com>, 
+ Dmitry Baryshkov <lumag@kernel.org>, 
+ Abhinav Kumar <abhinav.kumar@linux.dev>, 
+ Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>, 
+ Marijn Suijten <marijn.suijten@somainline.org>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Archit Taneja <architt@codeaurora.org>
+Cc: linux-clk@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-actions@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ linux-renesas-soc@vger.kernel.org, Inochi Amaoto <inochiama@outlook.com>, 
+ sophgo@lists.linux.dev, Chen Wang <unicorn_wang@outlook.com>, 
+ Stephen Boyd <sboyd@codeaurora.org>, linux-sunxi@lists.linux.dev, 
+ linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ freedreno@lists.freedesktop.org, Jian Hu <jian.hu@amlogic.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798544668; l=2412;
+ i=jian.hu@amlogic.com; s=20261225; h=from:subject:message-id;
+ bh=TXFVI3lDucqQCJLzygRNpFTjduk8ifh5CkFQh9Rt+5A=;
+ b=rFbpd3c7uDvaty7tXxr5vf89Khr97im1vPU4Jc5BmUm8EZRh862qM5OXkSSsUr6Fj4ze0CrRF
+ lDJzt0+SIhnBExwHk6pXxLkwtug8WNlHYxk+GKKBQYOXi8MPcGDmkLb
+X-Developer-Key: i=jian.hu@amlogic.com; a=ed25519;
+ pk=s0vLpX6fGNATP1IjsnrN0QwjwQX4WKz+dLjyhwULRvU=
+X-Endpoint-Received: by B4 Relay for jian.hu@amlogic.com/20261225 with
+ auth_id=1994
+X-Original-From: Jian Hu <jian.hu@amlogic.com>
+Reply-To: jian.hu@amlogic.com
 
+divider_get_val() returns -EINVAL when the requested rate cannot be
+represented by the divider table or flags. Several clock drivers store
+that return value in an unsigned variable and program it into the
+divider register without checking for an error. An invalid rate then
+corrupts the divider field instead of making set_rate() fail.
 
-On Mon, 28 Dec 2026 09:24:56 +0800, Shuwei Wu wrote:
-> Allow sophgo,sg2000-vip-sys as a syscon for the shared video subsystem
-> control registers on SG2000, including the per-MAC CSI-2 resets.
-> 
-> Signed-off-by: Shuwei Wu <shuwei.wu@mailbox.org>
-> ---
->  Documentation/devicetree/bindings/mfd/syscon.yaml | 1 +
->  1 file changed, 1 insertion(+)
-> 
+Fix the remaining unchecked callers in drivers/clk and in the MSM DSI
+PHY driver by storing the divider_get_val() result in a signed
+variable, returning the error before touching the register, and casting
+the value to unsigned when shifting it into the register field.
 
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+The callers are split by driver so each fix can go through the
+corresponding subsystem maintainer.
+
+Signed-off-by: Jian Hu <jian.hu@amlogic.com>
+---
+Jian Hu (12):
+      clk: actions: Handle divider_get_val() errors
+      clk: versaclock3: Handle divider_get_val() errors
+      clk: hisilicon: clkdivider-hi6220: Handle divider_get_val() errors
+      clk: nuvoton: ma35d1-divider: Handle divider_get_val() errors
+      clk: lpc32xx: Handle divider_get_val() errors
+      clk: renesas: rzg2l: Handle divider_get_val() errors
+      clk: sophgo: cv18xx-ip: Handle divider_get_val() errors
+      clk: sophgo: sg2042-clkgen: Handle divider_get_val() errors
+      clk: sophgo: sg2044: Handle divider_get_val() errors
+      clk: sprd: Handle divider_get_val() errors
+      clk: sunxi-ng: Handle divider_get_val() errors
+      drm/msm/dsi: Handle divider_get_val() errors
+
+ drivers/clk/actions/owl-divider.c          |  6 ++++--
+ drivers/clk/clk-versaclock3.c              |  6 ++++--
+ drivers/clk/hisilicon/clkdivider-hi6220.c  |  4 +++-
+ drivers/clk/nuvoton/clk-ma35d1-divider.c   |  4 +++-
+ drivers/clk/nxp/clk-lpc32xx.c              |  6 ++++--
+ drivers/clk/renesas/rzg2l-cpg.c            |  4 +++-
+ drivers/clk/sophgo/clk-cv18xx-ip.c         | 12 +++++++++---
+ drivers/clk/sophgo/clk-sg2042-clkgen.c     |  7 +++++--
+ drivers/clk/sophgo/clk-sg2044.c            |  4 +++-
+ drivers/clk/sprd/div.c                     |  6 ++++--
+ drivers/clk/sunxi-ng/ccu_div.c             |  6 ++++--
+ drivers/gpu/drm/msm/dsi/phy/dsi_phy_14nm.c |  6 ++++--
+ 12 files changed, 50 insertions(+), 21 deletions(-)
+---
+base-commit: 65cf6d500df204cd5bb487773b26c9221d73a247
+change-id: 20261229-clk-divider-get-val-checks-f77884e2580f
 
 Best regards,
-Krzysztof
-
-
+-- 
+Jian Hu <jian.hu@amlogic.com>
 
 
